@@ -1,0 +1,32 @@
+{
+  "id": "./",
+  "name": "주말의 발견",
+  "short_name": "주말의 발견",
+  "lang": "ko",
+  "description": "주말 플래너와 나를 위한 여행 코스",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f7f7ef",
+  "theme_color": "#245c47",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
