@@ -476,6 +476,23 @@ $('autoInboxBtn').onclick=async()=>{
  select.add(new Option('결제수단 선택',''));
  for(const p of state.paymentMethods||[])if(method==='credit'?p.type==='credit':method==='debit'&&['debit','account'].includes(p.type))select.add(new Option(p.name,p.id));
  select.value=state.autoPaymentMappings?.[t.source]||'';
+ const categorySelect=document.createElement('select');
+ categorySelect.add(new Option('미분류 · 선택 필요',''));
+ for(const cat of [{id:'allowance',name:'용돈'},...(state.budgetCategories||[])])categorySelect.add(new Option(cat.name,cat.id));
+ categorySelect.value=t.category_id||'';
+ const categorySave=document.createElement('button');categorySave.type='button';categorySave.textContent='분류 저장';
+ categorySave.onclick=async()=>{
+ if(request!==autoInboxRequest||epoch!==accountEpoch||cloudUser?.id!==owner||!accountReady||!categorySelect.value)return;
+ const chosen=categorySelect.value;
+ if(!['allowance',...(state.budgetCategories||[]).map(x=>x.id)].includes(chosen))return;
+ categorySave.disabled=true;
+ try{
+ const {data,error}=await cloudClient.from('money_pending_transactions').update({category_id:chosen}).eq('id',t.id).eq('user_id',owner).eq('status','pending').eq('category_id',t.category_id).select('id');
+ if(error||data?.length!==1)throw Error('CATEGORY_CONFLICT');
+ if(request===autoInboxRequest&&epoch===accountEpoch&&cloudUser?.id===owner&&modal.classList.contains('show'))$('autoInboxBtn').click();
+ }catch{if(request===autoInboxRequest&&epoch===accountEpoch&&cloudUser?.id===owner)status.textContent='분류 저장 실패 또는 거래 변경 · 다시 열어 주세요.';}
+ finally{categorySave.disabled=false;}
+ };
  const preview=document.createElement('span');
  select.onchange=()=>{
  if(epoch!==accountEpoch||cloudUser?.id!==owner)return;
@@ -512,7 +529,7 @@ $('autoInboxBtn').onclick=async()=>{
  if(cloudUser)setTimeout(()=>syncCloud(),0);
  }
  };
- row.append(select,preview,register);
+ row.append(select,categorySelect,categorySave,preview,register);
  rows.append(row);
  }
  status.textContent=rows.children.length>1?'최대 100건 · 결제수단을 선택해 반영 예정 내용을 확인하세요. 아직 저장되지 않습니다.':'대기 거래가 없습니다.';
