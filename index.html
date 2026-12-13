@@ -444,9 +444,24 @@ $('autoInboxBtn').onclick=async()=>{
  if(t.user_id!==owner)continue;
  const row=document.createElement('p');
  row.textContent=[t.transaction_date,t.source==='shinhan'?'신한카드':'농협',t.merchant||'거래처 미확인',won(Number(t.amount))].join(' · ');
+ const method=t.source==='shinhan'?'credit':t.source==='nh'?'debit':null;
+ const select=document.createElement('select');
+ select.add(new Option('결제수단 선택',''));
+ for(const p of state.paymentMethods||[])if(method==='credit'?p.type==='credit':method==='debit'&&['debit','account'].includes(p.type))select.add(new Option(p.name,p.id));
+ const preview=document.createElement('span');
+ select.onchange=()=>{
+ if(epoch!==accountEpoch||cloudUser?.id!==owner)return;
+ const p=(state.paymentMethods||[]).find(x=>x.id===select.value);
+ const amount=Number(t.amount);
+ if(!p||!Number.isSafeInteger(amount)||amount<=0){preview.textContent='';return;}
+ const validCategories=new Set(['allowance',...(state.budgetCategories||[]).map(x=>x.id)]);
+ const category=validCategories.has(t.category_id)?t.category_id:null;
+ preview.textContent=' · '+(method==='credit'?'결제 예정월 '+newCreditMonth(t.transaction_date,p):'잔액 차감 '+won(amount))+' · '+(category==='allowance'?'용돈':(state.budgetCategories||[]).find(x=>x.id===category)?.name||'미분류')+(method==='credit'&&creditLocked(newCreditMonth(t.transaction_date,p),p.id)?' · 상환 완료된 결제월: 등록 불가':'');
+ };
+ row.append(select,preview);
  rows.append(row);
  }
- status.textContent=rows.children.length?'최대 100건 표시 · 현재 조회 전용이며 잔액에는 반영되지 않습니다.':'대기 거래가 없습니다.';
+ status.textContent=rows.children.length?'최대 100건 · 결제수단을 선택해 반영 예정 내용을 확인하세요. 아직 저장되지 않습니다.':'대기 거래가 없습니다.';
  }catch{if(epoch===accountEpoch&&cloudUser?.id===owner)status.textContent='거래 조회 실패 · 다시 열어 주세요.';}
 };
 let categoryRulesOwner=null;
