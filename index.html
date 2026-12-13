@@ -464,6 +464,32 @@ $('autoInboxBtn').onclick=async()=>{
  status.textContent=rows.children.length?'최대 100건 · 결제수단을 선택해 반영 예정 내용을 확인하세요. 아직 저장되지 않습니다.':'대기 거래가 없습니다.';
  }catch{if(epoch===accountEpoch&&cloudUser?.id===owner)status.textContent='거래 조회 실패 · 다시 열어 주세요.';}
 };
+// Pure staging: no persistence until the server-side atomic import is available.
+function stageAutoLedgerEntry(profile,t,payment){
+ const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+ if(!uuid.test(t.id)||t.status!=='pending')throw Error('거래 식별 정보 오류');
+ const entryId='auto:'+t.id;
+ if((profile.autoImportedIds||[]).includes(t.id)||(profile.ledgerEntries||[]).some(e=>e.id===entryId))throw Error('이미 등록된 거래');
+ const method=t.source==='shinhan'?'credit':t.source==='nh'?'debit':null;
+ const amount=Number(t.amount),date=t.transaction_date;
+ if(!method||t.payment_method!==method||!Number.isSafeInteger(amount)||amount<=0||!/^\d{4}-\d{2}-\d{2}$/.test(date)||!Number.isFinite(Date.parse(date))||new Date(date).toISOString().slice(0,10)!==date)throw Error('거래 형식 오류');
+ const p=(profile.paymentMethods||[]).find(x=>x.id===payment.id);
+ if(!p||!(method==='credit'?p.type==='credit':['account','debit'].includes(p.type)))throw Error('결제수단 오류');
+ const categories=new Set(['allowance',...(profile.budgetCategories||[]).map(x=>x.id)]);
+ if(!categories.has(t.category_id))throw Error('분류 확인 필요');
+ const entry={id:entryId,date,type:'expense',method,amount,categoryId:t.category_id,memo:String(t.merchant||'').slice(0,100),paymentMethodId:p.id,paymentMethodName:p.name,paymentMethodType:p.type};
+ if(method==='credit'){
+ entry.creditBillingMonth=newCreditMonth(date,p);
+ if(profile.creditPayments?.[entry.creditBillingMonth]||(profile.cardCreditPayments?.[entry.creditBillingMonth]||[]).some(x=>x.id===p.id))throw Error('상환 완료된 결제월');
+ }
+ const next=JSON.parse(JSON.stringify(profile));
+ const delta=ledgerCashDelta(entry);
+ if(!Number.isSafeInteger(next.settings.balance+delta)||next.settings.balance+delta<0)throw Error('잔액 확인 필요');
+ next.settings.balance+=delta;
+ next.ledgerEntries??=[];next.ledgerEntries.push(entry);
+ next.autoImportedIds??=[];next.autoImportedIds.push(t.id);
+ return next;
+}
 let categoryRulesOwner=null;
 function categoryRuleOptions(){return [{id:'allowance',name:'용돈'},...(state.budgetCategories||[])]}
 function addCategoryRuleRow(rule={}){
