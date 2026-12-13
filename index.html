@@ -432,7 +432,9 @@ function renderStats(){const m=statsMonth,a=monthlyStats(m),p=monthlyStats(month
 $('statsCsv').onclick=exportStatsCsv;$('statsTab').onclick=()=>showPage('stats');$('statsPrev').onclick=()=>{statsMonth=monthAdd(statsMonth,-1);renderStats()};$('statsNext').onclick=()=>{statsMonth=monthAdd(statsMonth,1);renderStats()};$('statsMonth').onchange=e=>{if(e.target.value){statsMonth=e.target.value;renderStats()}};
 
 $('viewMonth').value=selectedMonth;initCloud();
+let autoInboxRequest=0;
 $('autoInboxBtn').onclick=async()=>{
+ const request=++autoInboxRequest;
  if(!cloudUser||!accountReady)return;
  const owner=cloudUser.id,epoch=accountEpoch;
  const modal=$('autoInboxModal'),rows=$('autoInboxRows'),status=$('autoInboxStatus');
@@ -451,10 +453,19 @@ $('autoInboxBtn').onclick=async()=>{
  };
  field.append(choice);settings.append(field);
  }
+ const monthSync=document.createElement('button');monthSync.type='button';monthSync.textContent='기준월 및 예산 동기화';
+ monthSync.onclick=()=>{
+ if(request!==autoInboxRequest||epoch!==accountEpoch||cloudUser?.id!==owner||!accountReady||cloudBusy)return;
+ const previous=JSON.parse(JSON.stringify(state));
+ syncAnchor();
+ if(saveDestructiveChange(previous))status.textContent='기준월 및 예산 저장 요청 완료 · 서버 동기화 완료 후 다시 열어 주세요.';
+ };
+ settings.append(monthSync);
+ const autoLabel=document.createElement('label');const autoToggle=document.createElement('input');autoToggle.type='checkbox';autoToggle.checked=false;autoToggle.disabled=true;autoLabel.append(autoToggle,document.createTextNode('백그라운드 자동 등록 (검증 중)'));settings.append(autoLabel);
  rows.append(settings);
  try{
  const {data,error}=await cloudClient.from('money_pending_transactions').select('id,user_id,source,transaction_date,amount,merchant,payment_method,category_id,status').eq('user_id',owner).eq('status','pending').order('transaction_date',{ascending:false}).limit(100);
- if(epoch!==accountEpoch||cloudUser?.id!==owner||!modal.classList.contains('show'))return;
+ if(request!==autoInboxRequest||epoch!==accountEpoch||cloudUser?.id!==owner||!modal.classList.contains('show'))return;
  if(error)throw error;
  for(const t of data||[]){
  if(t.user_id!==owner)continue;
@@ -505,7 +516,7 @@ $('autoInboxBtn').onclick=async()=>{
  rows.append(row);
  }
  status.textContent=rows.children.length>1?'최대 100건 · 결제수단을 선택해 반영 예정 내용을 확인하세요. 아직 저장되지 않습니다.':'대기 거래가 없습니다.';
- }catch{if(epoch===accountEpoch&&cloudUser?.id===owner)status.textContent='거래 조회 실패 · 다시 열어 주세요.';}
+ }catch{if(request===autoInboxRequest&&epoch===accountEpoch&&cloudUser?.id===owner)status.textContent='거래 조회 실패 · 다시 열어 주세요.';}
 };
 const AUTO_IMPORT_READY=false;
 // Validate a candidate before calling the atomic server import.
