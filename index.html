@@ -446,7 +446,7 @@ $('autoInboxBtn').onclick=async()=>{
  for(const p of state.paymentMethods||[])if(source==='shinhan'?p.type==='credit':['debit','account'].includes(p.type))choice.add(new Option(p.name,p.id));
  choice.value=state.autoPaymentMappings?.[source]||'';
  choice.onchange=()=>{
- if(epoch!==accountEpoch||cloudUser?.id!==owner||!accountReady)return;
+ if(request!==autoInboxRequest||epoch!==accountEpoch||cloudUser?.id!==owner||!accountReady||cloudBusy||!modal.classList.contains('show'))return;
  const previous=JSON.parse(JSON.stringify(state));
  state.autoPaymentMappings??={};state.autoPaymentMappings[source]=choice.value;
  if(saveDestructiveChange(previous))$('autoInboxBtn').click();
@@ -461,7 +461,7 @@ $('autoInboxBtn').onclick=async()=>{
  if(saveDestructiveChange(previous))status.textContent='기준월 및 예산 저장 요청 완료 · 서버 동기화 완료 후 다시 열어 주세요.';
  };
  settings.append(monthSync);
- const autoLabel=document.createElement('label');const autoToggle=document.createElement('input');autoToggle.type='checkbox';autoToggle.checked=false;autoToggle.disabled=true;autoLabel.append(autoToggle,document.createTextNode('백그라운드 자동 등록 (검증 중)'));settings.append(autoLabel);
+ const autoLabel=document.createElement('label');const autoToggle=document.createElement('input');autoToggle.type='checkbox';autoToggle.checked=state.autoRegistrationEnabled===true;autoToggle.disabled=true;autoLabel.append(autoToggle,document.createTextNode('백그라운드 자동 등록 (검증 중)'));settings.append(autoLabel);
  rows.append(settings);
  try{
  const {data,error}=await cloudClient.from('money_pending_transactions').select('id,user_id,source,transaction_date,amount,merchant,payment_method,category_id,status').eq('user_id',owner).eq('status','pending').order('transaction_date',{ascending:false}).limit(100);
@@ -479,7 +479,7 @@ $('autoInboxBtn').onclick=async()=>{
  const categorySelect=document.createElement('select');
  categorySelect.add(new Option('미분류 · 선택 필요',''));
  for(const cat of [{id:'allowance',name:'용돈'},...(state.budgetCategories||[])])categorySelect.add(new Option(cat.name,cat.id));
- categorySelect.value=t.category_id||'';
+ categorySelect.value=['allowance',...(state.budgetCategories||[]).map(x=>x.id)].includes(t.category_id)?t.category_id:'';
  const categorySave=document.createElement('button');categorySave.type='button';categorySave.textContent='분류 저장';
  categorySave.onclick=async()=>{
  if(request!==autoInboxRequest||epoch!==accountEpoch||cloudUser?.id!==owner||!accountReady||!categorySelect.value)return;
