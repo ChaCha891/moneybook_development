@@ -481,18 +481,28 @@ $('autoInboxBtn').onclick=async()=>{
  for(const cat of [{id:'allowance',name:'용돈'},...(state.budgetCategories||[])])categorySelect.add(new Option(cat.name,cat.id));
  categorySelect.value=['allowance',...(state.budgetCategories||[]).map(x=>x.id)].includes(t.category_id)?t.category_id:'';
  const categorySave=document.createElement('button');categorySave.type='button';categorySave.textContent='분류 저장';
+ const updateCategoryButton=()=>{categorySave.disabled=!categorySelect.value||categorySelect.value===t.category_id;};
  categorySave.onclick=async()=>{
- if(request!==autoInboxRequest||epoch!==accountEpoch||cloudUser?.id!==owner||!accountReady||!categorySelect.value)return;
+ if(request!==autoInboxRequest||epoch!==accountEpoch||cloudUser?.id!==owner||!accountReady||!modal.classList.contains('show')||categorySave.disabled)return;
  const chosen=categorySelect.value;
  if(!['allowance',...(state.budgetCategories||[]).map(x=>x.id)].includes(chosen))return;
  categorySave.disabled=true;
+ categorySelect.disabled=true;
  try{
- const {data,error}=await cloudClient.from('money_pending_transactions').update({category_id:chosen}).eq('id',t.id).eq('user_id',owner).eq('status','pending').eq('category_id',t.category_id).select('id');
+ const update=cloudClient.from('money_pending_transactions').update({category_id:chosen}).eq('id',t.id).eq('user_id',owner).eq('status','pending');
+ const unchanged=t.category_id===null?update.is('category_id',null):update.eq('category_id',t.category_id);
+ const {data,error}=await unchanged.select('id');
  if(error||data?.length!==1)throw Error('CATEGORY_CONFLICT');
- if(request===autoInboxRequest&&epoch===accountEpoch&&cloudUser?.id===owner&&modal.classList.contains('show'))$('autoInboxBtn').click();
+ t.category_id=chosen;
+ if(request===autoInboxRequest&&epoch===accountEpoch&&cloudUser?.id===owner&&modal.classList.contains('show')){
+ select.onchange();
+ status.textContent='거래 분류를 저장했습니다.';
+ }
  }catch{if(request===autoInboxRequest&&epoch===accountEpoch&&cloudUser?.id===owner)status.textContent='분류 저장 실패 또는 거래 변경 · 다시 열어 주세요.';}
- finally{categorySave.disabled=false;}
+ finally{categorySelect.disabled=false;updateCategoryButton();}
  };
+ categorySelect.onchange=updateCategoryButton;
+ updateCategoryButton();
  const preview=document.createElement('span');
  select.onchange=()=>{
  if(epoch!==accountEpoch||cloudUser?.id!==owner)return;
