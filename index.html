@@ -476,13 +476,39 @@ $('autoInboxBtn').onclick=async()=>{
  preview.textContent=' · '+(method==='credit'?'결제 예정월 '+newCreditMonth(t.transaction_date,p):'잔액 차감 '+won(amount))+' · '+(category==='allowance'?'용돈':(state.budgetCategories||[]).find(x=>x.id===category)?.name||'미분류')+(method==='credit'&&creditLocked(newCreditMonth(t.transaction_date,p),p.id)?' · 상환 완료된 결제월: 등록 불가':'');
  };
  select.onchange();
- row.append(select,preview);
+ const register=document.createElement('button');register.textContent='등록 (검증 중)';register.disabled=true;
+ register.onclick=async()=>{
+ if(!AUTO_IMPORT_READY||epoch!==accountEpoch||cloudUser?.id!==owner||!accountReady||cloudBusy||cloudDirty||!syncHealthy||cloudUploadBlocked||recoveryMode)return;
+ const p=(state.paymentMethods||[]).find(x=>x.id===select.value);
+ if(!p)return;
+ try{stageAutoLedgerEntry(state,t,p);}catch(e){status.textContent=e.message;return;}
+ if(!confirm('선택한 결제수단으로 '+won(Number(t.amount))+' 거래를 등록할까요?'))return;
+ const revision=cloudRevision;
+ register.disabled=true;cloudBusy=true;status.textContent='서버 등록 중…';
+ gate(false);
+ try{
+ const {error}=await cloudClient.rpc('money_import_pending_v1',{p_id:t.id,p_revision:revision,p_payment_id:p.id});
+ if(epoch!==accountEpoch||cloudUser?.id!==owner)return;
+ if(error)throw error;
+ const fresh=await readCloud(owner);
+ if(epoch!==accountEpoch||cloudUser?.id!==owner)return;
+ if(!fresh)throw Error('PROFILE_REQUIRED');
+ applyCloudState(fresh);
+ }catch{
+ if(epoch===accountEpoch&&cloudUser?.id===owner){syncStatus('자동 거래 등록 결과 확인 필요 · 다시 동기화해 주세요.');}
+ }finally{
+ cloudBusy=false;
+ if(cloudUser)setTimeout(()=>syncCloud(),0);
+ }
+ };
+ row.append(select,preview,register);
  rows.append(row);
  }
  status.textContent=rows.children.length>1?'최대 100건 · 결제수단을 선택해 반영 예정 내용을 확인하세요. 아직 저장되지 않습니다.':'대기 거래가 없습니다.';
  }catch{if(epoch===accountEpoch&&cloudUser?.id===owner)status.textContent='거래 조회 실패 · 다시 열어 주세요.';}
 };
-// Pure staging: no persistence until the server-side atomic import is available.
+const AUTO_IMPORT_READY=false;
+// Validate a candidate before calling the atomic server import.
 function stageAutoLedgerEntry(profile,t,payment){
  const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
  if(!uuid.test(t.id)||t.status!=='pending')throw Error('거래 식별 정보 오류');
