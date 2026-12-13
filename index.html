@@ -526,6 +526,8 @@ function stageAutoLedgerEntry(profile,t,payment){
  entry.creditBillingMonth=newCreditMonth(date,p);
  if(profile.creditPayments?.[entry.creditBillingMonth]||(profile.cardCreditPayments?.[entry.creditBillingMonth]||[]).some(x=>x.id===p.id))throw Error('상환 완료된 결제월');
  }
+ const currentMonth=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit'}).format(new Date());
+ if(profile.settings?.baseMonth!==currentMonth||profile.currentRemaining?.month!==currentMonth)throw Error('기준월 및 잔여 예산 동기화가 필요합니다. 거래는 대기 상태로 유지됩니다.');
  const next=JSON.parse(JSON.stringify(profile));
  const delta=ledgerCashDelta(entry);
  if(!Number.isSafeInteger(next.settings.balance+delta)||next.settings.balance+delta<0)throw Error('잔액 확인 필요');
