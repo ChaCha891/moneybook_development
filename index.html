@@ -326,6 +326,7 @@ async function setCloudUser(user){
  if(user&&cloudUser?.id===user.id){cloudUser=user;$("accountName").value=user.user_metadata?.full_name||"";syncStatus($("syncStatus").textContent);return;}
  if(!user&&!cloudUser&&$("syncStatus").textContent.startsWith("로그인 연결 끊김"))return;
  const sessionLost=Boolean(!user&&cloudUser&&!explicitSignOut);if(user)explicitSignOut=false;
+ $('autoInboxModal').classList.remove('show');$('autoInboxRows').replaceChildren();$('autoInboxStatus').textContent='';
  accountEpoch++;deferredConflictRevision=null;clearTimeout(cloudTimer);gate(false);cloudUser=user||null;cloudUserId=user?.id||null;cloudRevision=0;cloudDirty=false;cloudLinkDecisionPending=false;cloudUploadBlocked=false;cloudPriorUserId=null;
  state=makeDefault();state.allowanceOverrides={};state.fixedDetails=[];state.fixedPayments={};state.ledgerEntries=[];state.creditPayments={};state.budgetCategories=[];state.emergencyOverrides={};state.emergencyTransfers=[];ensureTransportCategory(state);chosenItemMonths={};editingId=null;receiptDraft=null;
  if(user)authMode(false);$('authForms').hidden=Boolean(user);$('accountName').value=user?.user_metadata?.full_name||'';$('syncSignedOut').style.display=user?'none':'flex';$('syncSignedIn').style.display=user?'flex':'none';$('syncAccount').textContent=user?.email||'';$('gateMessage').textContent=user?'계정 데이터 확인 중…':'이메일로 로그인해 주세요.';
@@ -436,6 +437,21 @@ $('autoInboxBtn').onclick=async()=>{
  const owner=cloudUser.id,epoch=accountEpoch;
  const modal=$('autoInboxModal'),rows=$('autoInboxRows'),status=$('autoInboxStatus');
  rows.replaceChildren();status.textContent='거래 불러오는 중…';modal.classList.add('show');
+ const settings=document.createElement('div');
+ for(const [source,label] of [['shinhan','신한카드'],['nh','농협']]){
+ const field=document.createElement('label');field.textContent=label+' 기본 결제수단 ';
+ const choice=document.createElement('select');choice.add(new Option('지정 안 함',''));
+ for(const p of state.paymentMethods||[])if(source==='shinhan'?p.type==='credit':['debit','account'].includes(p.type))choice.add(new Option(p.name,p.id));
+ choice.value=state.autoPaymentMappings?.[source]||'';
+ choice.onchange=()=>{
+ if(epoch!==accountEpoch||cloudUser?.id!==owner||!accountReady)return;
+ const previous=JSON.parse(JSON.stringify(state));
+ state.autoPaymentMappings??={};state.autoPaymentMappings[source]=choice.value;
+ if(saveDestructiveChange(previous))$('autoInboxBtn').click();
+ };
+ field.append(choice);settings.append(field);
+ }
+ rows.append(settings);
  try{
  const {data,error}=await cloudClient.from('money_pending_transactions').select('id,user_id,source,transaction_date,amount,merchant,payment_method,category_id,status').eq('user_id',owner).eq('status','pending').order('transaction_date',{ascending:false}).limit(100);
  if(epoch!==accountEpoch||cloudUser?.id!==owner||!modal.classList.contains('show'))return;
@@ -448,6 +464,7 @@ $('autoInboxBtn').onclick=async()=>{
  const select=document.createElement('select');
  select.add(new Option('결제수단 선택',''));
  for(const p of state.paymentMethods||[])if(method==='credit'?p.type==='credit':method==='debit'&&['debit','account'].includes(p.type))select.add(new Option(p.name,p.id));
+ select.value=state.autoPaymentMappings?.[t.source]||'';
  const preview=document.createElement('span');
  select.onchange=()=>{
  if(epoch!==accountEpoch||cloudUser?.id!==owner)return;
@@ -458,10 +475,11 @@ $('autoInboxBtn').onclick=async()=>{
  const category=validCategories.has(t.category_id)?t.category_id:null;
  preview.textContent=' · '+(method==='credit'?'결제 예정월 '+newCreditMonth(t.transaction_date,p):'잔액 차감 '+won(amount))+' · '+(category==='allowance'?'용돈':(state.budgetCategories||[]).find(x=>x.id===category)?.name||'미분류')+(method==='credit'&&creditLocked(newCreditMonth(t.transaction_date,p),p.id)?' · 상환 완료된 결제월: 등록 불가':'');
  };
+ select.onchange();
  row.append(select,preview);
  rows.append(row);
  }
- status.textContent=rows.children.length?'최대 100건 · 결제수단을 선택해 반영 예정 내용을 확인하세요. 아직 저장되지 않습니다.':'대기 거래가 없습니다.';
+ status.textContent=rows.children.length>1?'최대 100건 · 결제수단을 선택해 반영 예정 내용을 확인하세요. 아직 저장되지 않습니다.':'대기 거래가 없습니다.';
  }catch{if(epoch===accountEpoch&&cloudUser?.id===owner)status.textContent='거래 조회 실패 · 다시 열어 주세요.';}
 };
 // Pure staging: no persistence until the server-side atomic import is available.
