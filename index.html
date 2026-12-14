@@ -186,6 +186,14 @@ html[data-night=true] .calendar-day.saturday .calendar-day-heading,html[data-nig
 #treePicture{display:block;width:100%;height:auto;border-radius:16px}
 #treeProgress{margin:13px 0}.tree-actions{margin-top:8px}
 #treeHistoryPanel{max-width:700px}.tree-actions button{min-height:42px}
+</style><style>
+.tree-picker{justify-content:space-between;margin-bottom:12px}
+.tree-picker select{width:auto;max-width:65%}
+.tree-panel summary,#treeHistoryPanel summary{cursor:pointer;font-weight:700;margin-bottom:10px}
+.tree-month{border-top:1px solid var(--line);padding:10px 0}
+.tree-month summary{font-size:14px}
+.tree-deposit{flex-wrap:wrap;gap:6px}
+.tree-deposit button{padding:6px 8px}
 </style></head>
 <body><div id="startupScreen" role="status" aria-label="가계부를 불러오는 중">
 <img src="./treemoney-192.png" width="112" height="112" alt=""><p aria-hidden="true">가계부를 불러오는중<span class="loader-dots"><span>.</span><span>.</span><span>.</span></span></p></div><div class="test-banner">개발 전용 · 테스트 데이터 사용</div><section id="accountGate" class="wrap"><h1>트리머니가계부</h1><p id="gateMessage">로그인 확인 중…</p><div id="gateMount"></div></section><main class="wrap" id="privateMain" hidden>
@@ -213,16 +221,16 @@ html[data-night=true] .calendar-day.saturday .calendar-day-heading,html[data-nig
 <button class="ghost" id="ledgerMonthButton" aria-label="달력 연월 선택"></button>
 <button class="secondary" id="ledgerNext" aria-label="다음 달">›</button></div>
 <div class="ledger-calendar" id="ledgerCalendar"></div></section><section class="panel" id="ledgerInline" hidden><div class="head"><h2 id="ledgerInlineTitle"></h2><button id="ledgerInlineAdd">+ 입출금 입력</button></div><div id="ledgerInlineEntries"></div></section></div><div id="statsPage" hidden><section class="panel"><div class="head"><h2>월간 수입·지출 통계 <span id="statsPeriod" style="display:inline-block;font-size:.72em;color:var(--blue);margin-left:8px"></span></h2><div class="ledger-controls"><button class="secondary" id="statsPrev">◀</button><input type="month" lang="ko-KR" id="statsMonth" aria-label="통계 조회 월"><button class="secondary" id="statsNext">▶</button><button class="secondary" id="statsRangeBtn">기간 선택</button><button class="secondary" id="statsResetRange">이번 달</button><button id="statsCsv" type="button">CSV 저장</button></div></div><div class="ledger-summary"><div class="card"><label>총수입</label><strong class="positive" id="statsIncome"></strong></div><div class="card"><label>총지출</label><strong class="negative" id="statsExpense"></strong></div><div class="card"><label>수입 − 지출</label><strong id="statsNet"></strong></div></div><p id="statsChange" class="muted"></p></section><section class="panel"><h2>카테고리별 지출</h2><div id="statsPie" style="display:flex;flex-wrap:wrap;gap:20px;align-items:center"></div></section><section class="panel"><h2>카드 · 계좌별 거래 통계</h2><p class="muted">가계부에 등록된 거래만 집계합니다. 선택한 조회 기간을 적용하며 카드 대금 납부는 중복 집계하지 않습니다.</p><div id="statsPaymentMethods"></div></section><section class="panel" id="statsTrendPanel"><h2>최근 6개월 수입·지출 비교</h2><p class="muted">수입과 지출의 월별 합계</p><div id="statsTrend"></div></section><div class="notice">등록된 거래와 완료된 급여·고정비·항목만 집계합니다. 카드와 후불 교통비는 사용일 기준이며 납부 시 중복 집계하지 않습니다. 비상금 이동은 제외합니다. 완료 날짜가 없는 과거 기록은 해당 통계 기간 시작일로 처리합니다. 과거 고정비 금액 및 삭제된 항목의 종류가 저장되지 않은 경우 정확한 복원이 제한됩니다.</div></div><section id="treePage" hidden aria-label="트리머니">
-  <section class="panel tree-panel">
+  <section class="panel tree-panel"><div class="actions tree-picker"><select id="treeGoals" aria-label="저축 목표" hidden></select><button id="createTreeGoal" class="secondary">+ 목표 만들기</button></div><details id="treeScene" open><summary>목표 진행률</summary>
     <div class="tree-heading"><div><h2 id="treeTitle">트리머니</h2><p id="treeProgressLabel" class="muted">저축 목표를 만들어 나무를 키워보세요.</p></div><strong id="treeStage"></strong></div>
     <canvas id="treePicture" width="600" height="380" role="img" aria-label="아직 씨앗을 심지 않은 땅">트리머니 나무</canvas>
     <div id="treeProgress"></div>
-    <div class="actions tree-actions"><button id="createTreeGoal" class="icon-button"><svg class="ui-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22v-9m0 3c-4 0-7-2.5-7-7 4.5 0 7 2 7 7Zm0-3c0-5 2.5-8 7-8 0 5-2.6 8-7 8ZM8 22h8"/></svg>목표 설정</button><button id="addTreeSavings" class="icon-button" hidden><svg class="ui-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>저축 기록</button><button id="downloadTree" class="secondary icon-button" hidden><svg class="ui-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-4-4 4 4 4-4M5 16v4h14v-4"/></svg>나무 사진 저장</button></div>
+    <div class="actions tree-actions"><button id="addTreeSavings" class="icon-button" hidden><svg class="ui-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>저축 기록</button><button id="downloadTree" class="secondary icon-button" hidden><svg class="ui-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-4-4 4 4 4-4M5 16v4h14v-4"/></svg>완료 사진 저장</button></div></details>
   </section>
-  <section id="treeHistoryPanel" class="panel" hidden><h2>월별 저축 기록</h2><div id="treeHistory"></div></section>
+  <details id="treeHistoryPanel" class="panel" hidden open><summary>월별 저축 기록</summary><div id="treeHistory"></div></details>
 </section></main>
-<div class="modal" id="treeGoalModal"><div class="dialog" aria-labelledby="treeGoalTitle"><div class="dialog-head"><h2 id="treeGoalTitle">저축 목표 설정</h2><footer><button class="secondary" data-close="treeGoalModal">닫기</button><button id="saveTreeGoal">확인</button></footer></div><div class="dialog-body fields"><div class="field"><label for="treeGoalName">목표 이름</label><input id="treeGoalName" maxlength="40" placeholder="예: 여행 적금"></div><div class="field"><label for="treeGoalAmount">목표 금액</label><input id="treeGoalAmount" inputmode="numeric" data-money-input></div></div></div></div>
-<div class="modal" id="treeDepositModal"><div class="dialog" aria-labelledby="treeDepositTitle"><div class="dialog-head"><h2 id="treeDepositTitle">저축 기록</h2><footer><button class="secondary" data-close="treeDepositModal">닫기</button><button id="saveTreeSavings">저장</button></footer></div><div class="dialog-body fields"><div class="field"><label for="treeDepositMonth">저축한 달</label><input id="treeDepositMonth" type="month"></div><div class="field"><label for="treeDepositAmount">저축 금액</label><input id="treeDepositAmount" inputmode="numeric" data-money-input></div><small>목표 진행률에만 반영됩니다.</small></div></div></div>
+<div class="modal" id="treeGoalModal"><div class="dialog" aria-labelledby="treeGoalTitle"><div class="dialog-head"><h2 id="treeGoalTitle">저축 목표 설정</h2><footer><button class="secondary" data-close="treeGoalModal">닫기</button><button id="saveTreeGoal">확인</button></footer></div><div class="dialog-body fields"><div class="field"><label for="treeGoalKind">분류</label><select id="treeGoalKind"><option value="travel">여행</option><option value="savings">적금</option><option value="other">기타</option></select></div><div class="field"><label for="treeGoalName">목표 이름</label><input id="treeGoalName" maxlength="40" placeholder="예: 여행 적금"></div><div class="field"><label for="treeGoalAmount">목표 금액</label><input id="treeGoalAmount" inputmode="numeric" data-money-input></div></div></div></div>
+<div class="modal" id="treeDepositModal"><div class="dialog" aria-labelledby="treeDepositTitle"><div class="dialog-head"><h2 id="treeDepositTitle">저축 기록</h2><footer><button class="secondary" data-close="treeDepositModal">닫기</button><button id="saveTreeSavings">저장</button></footer></div><div class="dialog-body fields"><div class="field"><label for="treeDepositDate">입금일</label><input id="treeDepositDate" type="date"></div><div class="field"><label for="treeDepositAmount">저축 금액</label><input id="treeDepositAmount" inputmode="numeric" data-money-input></div><p class="field full muted" id="treeDepositName"></p></div></div></div>
 <div class="modal" id="flowDetailModal"><div class="dialog" role="dialog" aria-modal="true" aria-labelledby="flowDetailModalTitle"><div class="dialog-head"><h2 id="flowDetailModalTitle">월별 예산</h2><footer><button class="secondary" data-close="flowDetailModal">닫기</button></footer></div><div class="dialog-body"><div id="monthDetail"></div></div></div></div><div class="modal" id="ledgerDayModal"><div class="dialog" role="dialog" aria-modal="true" aria-labelledby="ledgerDayModalTitle"><div class="dialog-head"><h2 id="ledgerDayModalTitle">날짜별 내역</h2><footer><button class="secondary" data-close="ledgerDayModal">닫기</button></footer></div><div class="dialog-body"><div id="ledgerEntries"></div><button id="ledgerAdd">+ 수입·지출 입력</button></div></div></div><div class="modal" id="ledgerMonthModal"><div class="dialog" role="dialog" aria-modal="true" aria-labelledby="ledgerMonthModalTitle"><div class="dialog-head"><h2 id="ledgerMonthModalTitle">달력 이동</h2><footer><button class="secondary" data-close="ledgerMonthModal">닫기</button><button id="ledgerMonthApply">이동</button></footer></div><div class="dialog-body"><label for="ledgerMonth">연월</label><input type="month" id="ledgerMonth" lang="ko-KR"></div></div></div><div class="modal" id="statsRangeModal"><div class="dialog" role="dialog" aria-modal="true" aria-labelledby="statsRangeModalTitle"><div class="dialog-head"><h2 id="statsRangeModalTitle">통계 기간 선택</h2><footer><button class="secondary" data-close="statsRangeModal">닫기</button><button id="statsApplyRange">적용</button></footer></div><div class="dialog-body"><label for="statsFrom">시작일</label><input id="statsFrom" type="date"><label for="statsTo">종료일</label><input id="statsTo" type="date"><p id="statsRangeError" class="error" role="status"></p></div></div></div><div class="modal" id="ledgerModal"><div class="dialog"><div class="dialog-head"><h2>가계부 내역 입력</h2><footer><button class="secondary" data-close="ledgerModal">취소</button><button id="ledgerSave">저장</button></footer></div><div class="dialog-body"><div class="fields"><div class="field"><label for="lDate">날짜</label><input type="date" lang="ko-KR" id="lDate" aria-describedby="ledgerDateDisplay"><small id="ledgerDateDisplay"></small></div><div class="field"><label for="lType">구분</label><select id="lType"><option value="expense">지출</option><option value="income">수입</option></select></div><div class="field" id="lMethodWrap"><label for="lMethod">결제수단</label><select id="lMethod"><option value="debit">체크카드</option><option value="credit">신용카드</option><option value="postpaid">후불 교통카드</option></select></div><div class="field" id="lPaymentMethodWrap"><label for="lPaymentMethod">등록 카드 · 계좌</label><select id="lPaymentMethod"></select></div><div class="field"><label for="lAmount">금액</label><input type="text" inputmode="numeric" data-money-input id="lAmount"></div><div class="field" id="lCategoryWrap"><label for="lCategory">카테고리</label><select id="lCategory"></select></div><div class="field" id="lTransportWrap" style="display:none"><label for="lTransportType">교통비 구분</label><select id="lTransportType"><option value="fuel">기름값</option><option value="postpaid">후불 교통비</option></select></div><div class="field full"><label for="lMemo">내용</label><input id="lMemo" maxlength="120" placeholder="거래 내용 입력 (선택)"></div></div></div></div></div>
 <div class="modal" id="ledgerCategoriesModal"><div class="dialog" aria-labelledby="ledgerCategoriesModalTitle"><div class="dialog-head"><h2 id="ledgerCategoriesModalTitle">카테고리 지정</h2><footer><button class="secondary" data-close="ledgerCategoriesModal">닫기</button><button id="saveLedgerCategory">저장</button></footer></div><div class="dialog-body"><div id="ledgerCategoryList"></div><div class="fields">
 <div class="field"><label for="categoryParent">대분류</label><select id="categoryParent"></select></div>
@@ -513,7 +521,7 @@ function updateReceiptPreview(){
  else{let last=future.at(-1)||d.month,target=item.type==='recurring'?monthAdd(d.month,1):monthAdd(last,1);result=`${monthName(target)}에 부족분 ${won(short)} 추가`}
  $('receiptPreview').textContent=`실제 처리 ${won(actual)} · 부족분 ${won(short)}. ${result} · 처리 후 잔액 ${won(balance)}`;
 }
-function saveReceipt(){let d=receiptDraft;if(!d)return;if(d.kind==='item'&&state.itemPayments[d.itemId]?.[d.month]){$('receiptError').textContent='이미 처리된 월입니다.';return}let raw=readMoneyInput($('receiptActual')),item=state.items.find(x=>x.id===d.itemId),actual=d.kind==='salary'||d.status==='short'?nonneg(raw):d.due,income=d.kind==='salary'||isIncomeType(item?.type),balance=Number(state.settings.balance)+(income?actual:-actual),err='';if((d.kind==='salary'||d.status==='short')&&(raw===''||!Number.isSafeInteger(Number(raw))||Number(raw)<0))err='실제 입금·납부 금액을 0원 이상의 정수로 입력해 주세요.';else if(d.kind==='salary'&&actual<=0)err='실제로 입금된 급여를 입력해 주세요.';else if(d.status==='short'&&actual===d.due)err='예정액과 같으면 차액없음을 선택해 주세요.';else if(isFlexiblePayment(item)&&d.status==='paid'&&actual<d.due)err='예정액과 다르면 차액 발생을 선택해 주세요.';else if(isFlexiblePayment(item)&&actual>paymentRemaining(item,d.month))err='남은 빚 또는 목표 금액을 초과할 수 없습니다.';else if(balance<0)err='현재 잔액보다 처리할 금액이 큽니다. 실제 잔액을 먼저 갱신해 주세요.';let policy=document.querySelector('input[name="receiptPolicy"]:checked')?.value||'extend';if(d.kind==='item'&&Object.keys(state.itemPayments[d.itemId]||{}).some(k=>k>d.month))err='이후 월의 처리 기록이 있습니다. 최근 기록부터 취소한 뒤 이 월을 처리해 주세요.';if(!err&&d.kind==='item'&&d.status==='short'&&actual<d.due&&!['income','expense','recurringIncome'].includes(item.type)&&policy==='within'){let future=Object.keys(adjustedSchedule(item,d.month)).filter(k=>k>d.month&&nonneg(adjustedSchedule(item,d.month)[k])>0);if(!future.length)err='남은 납부 월이 없습니다. 상환일 연장을 선택해 주세요.'}if(err){$('receiptError').textContent=err;return}syncAnchor();state.settings.balance=balance;if(d.kind==='salary')state.salaryReceipts[d.month]={actual,autoApplied:true,recordedAt:new Date().toISOString()};else{state.itemPayments[d.itemId]??={};state.itemPayments[d.itemId][d.month]={actual,itemType:item.type,itemName:item.name,policy:['income','expense','recurringIncome'].includes(item.type)?'none':policy,status:d.status==='short'&&actual<d.due?'short':'paid',expected:d.due,autoApplied:true,recordedAt:new Date().toISOString()};chosenItemMonths[d.itemId]=''}closeModal($('receiptModal'));receiptDraft=null;save()}
+function saveReceipt(){let d=receiptDraft;if(!d)return;if(d.kind==='item'&&state.itemPayments[d.itemId]?.[d.month]){$('receiptError').textContent='이미 처리된 월입니다.';return}let raw=readMoneyInput($('receiptActual')),item=state.items.find(x=>x.id===d.itemId),actual=d.kind==='salary'||d.status==='short'?nonneg(raw):d.due,income=d.kind==='salary'||isIncomeType(item?.type),balance=Number(state.settings.balance)+(income?actual:-actual),err='';if((d.kind==='salary'||d.status==='short')&&(raw===''||!Number.isSafeInteger(Number(raw))||Number(raw)<0))err='실제 입금·납부 금액을 0원 이상의 정수로 입력해 주세요.';else if(d.kind==='salary'&&actual<=0)err='실제로 입금된 급여를 입력해 주세요.';else if(d.status==='short'&&actual===d.due)err='예정액과 같으면 차액없음을 선택해 주세요.';else if(isFlexiblePayment(item)&&d.status==='paid'&&actual<d.due)err='예정액과 다르면 차액 발생을 선택해 주세요.';else if(isFlexiblePayment(item)&&actual>paymentRemaining(item,d.month))err='남은 빚 또는 목표 금액을 초과할 수 없습니다.';else if(balance<0)err='현재 잔액보다 처리할 금액이 큽니다. 실제 잔액을 먼저 갱신해 주세요.';let policy=document.querySelector('input[name="receiptPolicy"]:checked')?.value||'extend';if(d.kind==='item'&&Object.keys(state.itemPayments[d.itemId]||{}).some(k=>k>d.month))err='이후 월의 처리 기록이 있습니다. 최근 기록부터 취소한 뒤 이 월을 처리해 주세요.';if(!err&&d.kind==='item'&&d.status==='short'&&actual<d.due&&!['income','expense','recurringIncome'].includes(item.type)&&policy==='within'){let future=Object.keys(adjustedSchedule(item,d.month)).filter(k=>k>d.month&&nonneg(adjustedSchedule(item,d.month)[k])>0);if(!future.length)err='남은 납부 월이 없습니다. 상환일 연장을 선택해 주세요.'}if(err){$('receiptError').textContent=err;return}syncAnchor();state.settings.balance=balance;if(d.kind==='salary')state.salaryReceipts[d.month]={actual,autoApplied:true,recordedAt:new Date().toISOString()};else{state.itemPayments[d.itemId]??={};state.itemPayments[d.itemId][d.month]={actual,itemType:item.type,itemName:item.name,policy:['income','expense','recurringIncome'].includes(item.type)?'none':policy,status:d.status==='short'&&actual<d.due?'short':'paid',expected:d.due,autoApplied:true,date:statsDate(new Date()),recordedAt:new Date().toISOString()};chosenItemMonths[d.itemId]=''}closeModal($('receiptModal'));receiptDraft=null;save()}
 function undoItemPayment(itemId,month){let events=state.itemPayments[itemId]||{},last=Object.keys(events).sort().at(-1),record=events[month],item=state.items.find(x=>x.id===itemId);if(last!==month){alert('이후 납부 기록을 먼저 취소해 주세요.');return}if(!confirm('처리 기록을 취소할까요? 자동 반영한 금액도 현재 잔액에서 되돌립니다.'))return;if(record?.autoApplied){let next=Number(state.settings.balance)+(isIncomeType(item.type)?-nonneg(record.actual):nonneg(record.actual));if(next<0){alert('현재 잔액보다 되돌릴 수입이 큽니다. 잔액을 확인해 주세요.');return}state.settings.balance=next}delete events[month];chosenItemMonths[itemId]=month;save()}
 const homeDisplayDefaults=['emergency'];
 let homeDisplayDraft=null;
@@ -529,6 +537,10 @@ function homeDisplayOptions(){
     ['living','생활비',livingBudget(month)-livingSpent(month)],
     ['credit','이번 달 신용카드 사용액',ledger.credit]
   ];
+  for(const item of state.items){
+    const actual=Object.values(state.itemPayments[item.id]||{}).reduce((sum,record)=>sum+nonneg(record.actual),0);
+    options.push(['plan:'+item.id,item.name,actual]);
+  }
   for(const method of state.paymentMethods||[]){
     const balance=accountBalance(method);
     if(balance!==null&&method.type!=='credit')options.push(['account:'+method.id,method.name+' 잔액',balance]);
@@ -621,6 +633,13 @@ function renderHome(){
     if(id==='fixed'||id==='living'){
       const total=id==='fixed'?fixedTotal():livingBudget(month),used=id==='fixed'?fixedPaidTotal(month):livingSpent(month);
       return `<button type="button" class="panel home-card home-budget" data-home-budget="${id}"><span class="line"><strong>${label}</strong><strong>${formatSigned(amount)}</strong></span>${budgetProgress(used,total,id==='living')}<span class="line"><span>${id==='fixed'?'납부':'사용'} ${won(used)}</span><span>남음 ${formatSigned(amount)}</span></span></button>`;
+    }
+    if(id.startsWith('plan:')){
+      const item=state.items.find(row=>row.id===id.slice(5));
+      const paid=nonneg(item.paid)+amount,schedule=adjustedSchedule(item);
+      const remaining=Object.keys(schedule).reduce((sum,key)=>sum+itemForecastAmount(item,key),0);
+      return `<section class="panel home-card"><div class="line"><strong>${esc(label)}</strong><b>${isIncomeType(item.type)?'수입':'지출'}</b></div>
+        ${budgetProgress(paid,paid+remaining)}<div class="line"><span>반영 ${won(paid)}</span><span>남은 예정 ${won(remaining)}</span></div></section>`;
     }
     return `<section class="panel home-card"><div class="line"><span>${esc(label)}</span><strong>${formatSigned(amount)}</strong></div></section>`;
   }).join('');
@@ -868,7 +887,7 @@ async function setCloudUser(user){
  state=makeDefault();state.allowanceOverrides={};state.fixedDetails=[];state.fixedPayments={};state.ledgerEntries=[];state.creditPayments={};state.budgetCategories=[];state.emergencyOverrides={};state.emergencyTransfers=[];ensureTransportCategory(state);chosenItemMonths={};editingId=null;receiptDraft=null;
  if(user)authMode(false);$('authForms').hidden=Boolean(user);$('accountName').value=user?.user_metadata?.full_name||'';$('syncSignedOut').style.display=user?'none':'flex';$('syncSignedIn').style.display=user?'flex':'none';$('syncAccount').textContent=user?.email||'';$('gateMessage').textContent=user?'계정 데이터 확인 중…':'이메일로 로그인해 주세요.';
  if(!user){hideStartup();syncStatus(sessionLost?'로그인 연결 끊김 · 다시 로그인해 주세요.':'로그인 필요');return;}
- showStartup();emergencySelecting=false;emergencySelection.clear();emergencyOpenMonths.clear();openPlannedItems.clear();selectedFlowRow='';selectedLedgerDay='';statsRange=null;let meta=null;try{meta=JSON.parse(localStorage.getItem(SYNC_META_KEY+':'+user.id)||'null');let cached=JSON.parse(localStorage.getItem(KEY+':'+user.id)||'null');if(meta?.userId===user.id&&cached?.version===1&&cached.settings&&Array.isArray(cached.items)){state=cached;cloudRevision=Number(meta.revision)||0;cloudDirty=meta.dirty===true;}}catch{}
+ showStartup();emergencySelecting=false;emergencySelection.clear();emergencyOpenMonths.clear();openPlannedItems.clear();chosenTreeGoal='';treeEdit=null;openTreeMonths.clear();selectedFlowRow='';selectedLedgerDay='';statsRange=null;let meta=null;try{meta=JSON.parse(localStorage.getItem(SYNC_META_KEY+':'+user.id)||'null');let cached=JSON.parse(localStorage.getItem(KEY+':'+user.id)||'null');if(meta?.userId===user.id&&cached?.version===1&&cached.settings&&Array.isArray(cached.items)){state=cached;cloudRevision=Number(meta.revision)||0;cloudDirty=meta.dirty===true;}}catch{}
  selectedMonth=state.settings.baseMonth;$('viewMonth').value=selectedMonth;ledgerViewedMonth=todayMonth();ledgerSelectedDate=statsDate(new Date());statsMonth=statsCurrentMonth();
  syncStatus('클라우드 확인 중…');await syncCloud();
  if(cloudUser?.id===user.id){if(syncHealthy){gate(true);render();}else if(!cloudBusy&&!navigator.onLine)hideStartup();}
@@ -1059,7 +1078,30 @@ function showPage(page){
   window.scrollTo(0,0);
 }
 let selectedLedgerDay='';
-function calendarLedgerEntries(month){return [...ledgerMonthEntries(month),...fixedLedgerEntries(month)];}
+function plannedLedgerEntries(){
+  const entries=[];
+  for(const [id,records] of Object.entries(state.itemPayments||{})){
+    const item=state.items.find(row=>row.id===id);
+    for(const [month,record] of Object.entries(records||{})){
+      const type=record?.itemType||item?.type;
+      if(!record||!type)continue;
+      entries.push({source:'plan',date:statsRecordDate(record,month),type:isIncomeType(type)?'income':'expense',
+        amount:nonneg(record.actual),memo:record.itemName||item?.name||'입출금 예정 항목',categoryName:'입출금 예정 항목'});
+    }
+  }
+  return entries;
+}
+function treeLedgerEntries(){
+  return treeGoals().flatMap(goal=>goal.deposits.map(row=>({
+    source:'tree',goalId:goal.id,id:row.id,date:row.date,type:'expense',
+    amount:nonneg(row.amount),memo:goal.name,categoryName:'트리머니'
+  })));
+}
+function calendarLedgerEntries(month){
+  return [...ledgerMonthEntries(month),...fixedLedgerEntries(month),
+    ...plannedLedgerEntries().filter(row=>row.date.startsWith(month+'-')),
+    ...treeLedgerEntries().filter(row=>row.date.startsWith(month+'-'))];
+}
 const koreanFixedHolidays={'01-01':'신정','03-01':'삼일절','05-05':'어린이날','06-06':'현충일','08-15':'광복절','10-03':'개천절','10-09':'한글날','12-25':'크리스마스'};
 // Confirmed lunar dates, election day and substitute holidays for 2026–2027.
 const koreanDatedHolidays={
@@ -1135,7 +1177,8 @@ function renderLedgerDay(){
     groups.get(label).push(entry);
   }
   const groupRank=label=>label==='수입'?0:label==='지출'?1:2;
-  $('ledgerEntries').innerHTML=$('ledgerInlineEntries').innerHTML=[...groups].sort(([a],[b])=>groupRank(a)-groupRank(b)).map(([label,rows])=>`<section class="detail-block"><div class="line detail-total"><strong>${esc(label)}</strong><strong>${won(rows.reduce((sum,entry)=>sum+nonneg(entry.amount),0))}</strong></div>${rows.map(x=>`<div class="ledger-entry"><div><strong>${esc(x.memo||'내역')}</strong>${x.paymentMethodName?`<small> · ${esc(x.paymentMethodName)}</small>`:''}${x.categoryName?`<small> · ${esc(x.categoryName)}</small>`:''}${x.postpaidDueDate?`<small> · ${statsDateLabel(x.postpaidDueDate)} 출금</small>`:''}</div><div><b>${won(x.amount)}</b> ${x.fixed?'':`<button class="secondary" data-ledger-edit="${esc(x.id)}">수정</button> <button class="danger" data-ledger-delete="${esc(x.id)}">삭제</button>`}</div></div>`).join('')}</section>`).join('')||'<div class="empty">이 날짜에 등록된 내역이 없습니다.</div>';
+  $('ledgerEntries').innerHTML=$('ledgerInlineEntries').innerHTML=[...groups].sort(([a],[b])=>groupRank(a)-groupRank(b)).map(([label,rows])=>`<section class="detail-block"><div class="line detail-total"><strong>${esc(label)}</strong><strong>${won(rows.reduce((sum,entry)=>sum+nonneg(entry.amount),0))}</strong></div>${rows.map(x=>`<div class="ledger-entry"><div><strong>${esc(x.memo||'내역')}</strong>${x.paymentMethodName?`<small> · ${esc(x.paymentMethodName)}</small>`:''}${x.categoryName?`<small> · ${esc(x.categoryName)}</small>`:''}${x.postpaidDueDate?`<small> · ${statsDateLabel(x.postpaidDueDate)} 출금</small>`:''}</div><div><b>${won(x.amount)}</b> ${x.source==='tree'?treeRecordButtons(x.goalId,x.id):x.fixed||x.source==='plan'?'':`<button class="secondary" data-ledger-edit="${esc(x.id)}">수정</button> <button class="danger" data-ledger-delete="${esc(x.id)}">삭제</button>`}</div></div>`).join('')}</section>`).join('')||'<div class="empty">이 날짜에 등록된 내역이 없습니다.</div>';
+  for(const container of [$('ledgerEntries'),$('ledgerInlineEntries')])bindTreeRecordButtons(container);
   document.querySelectorAll('[data-ledger-edit]').forEach(b=>b.onclick=()=>editLedgerEntry(b.dataset.ledgerEdit));document.querySelectorAll('[data-ledger-assign]').forEach(b=>b.onclick=()=>{const e=state.ledgerEntries.find(x=>x.id===b.dataset.ledgerAssign);if(!e||!accountReady)return;const key=creditMonthFor(e);if(e.method==='credit'&&creditLocked(key,e.paymentMethodId)){alert('상환 완료를 먼저 취소해 주세요.');return}const allowed=e.type==='income'?['account','cash']:e.method==='credit'?['credit']:e.method==='postpaid'?['credit','debit']:['debit','account','cash'];const list=(state.paymentMethods||[]).filter(p=>allowed.includes(p.type));const choice=prompt('결제수단 번호를 입력해 주세요.\\n0. 미지정\\n'+list.map((p,i)=>(i+1)+'. '+p.name).join('\\n'));if(choice===null||!/^\\d+$/.test(choice)||Number(choice)>list.length)return;const p=list[Number(choice)-1];if(e.method==='credit'&&creditLocked(key,p?.id)){alert('선택한 카드의 상환 완료를 먼저 취소해 주세요.');return}const previous=JSON.parse(JSON.stringify(state));delete e.paymentMethodId;delete e.paymentMethodName;delete e.paymentMethodType;if(p){e.paymentMethodId=p.id;e.paymentMethodName=p.name;e.paymentMethodType=p.type;}saveDestructiveChange(previous);});document.querySelectorAll('[data-ledger-delete]').forEach(b=>b.onclick=()=>{let entry=state.ledgerEntries.find(x=>x.id===b.dataset.ledgerDelete);if(!entry||!confirm(entry.date+' · '+(entry.memo||'거래 내역')+' · '+won(entry.amount)+'\n이 거래를 삭제할까요? 실제 잔액에도 반영됩니다.'))return;const previous=JSON.parse(JSON.stringify(state));if(entry?.method==='postpaid'&&postpaidPosted(entry)){alert('다음 달 후불 교통비 납부 완료를 먼저 취소해 주세요.');return}if(entry?.method==='credit'&&entry.type==='expense'&&creditLocked(creditMonthFor(entry),entry.paymentMethodId)){alert('다음 달 카드 상환 완료를 먼저 취소해야 카드 사용 내역을 수정할 수 있습니다.');return}if(entry){const delta=ledgerCashDelta(entry);if(state.settings.balance-delta<0){alert('이 내역을 취소하면 실제 잔액이 음수가 됩니다. 잔액을 확인해 주세요.');return}state.settings.balance-=delta}state.ledgerEntries=state.ledgerEntries.filter(x=>x.id!==b.dataset.ledgerDelete);saveDestructiveChange(previous)})}
 const postpaidCategoryGroup={id:'postpaid',name:'후불 카드'};
 const livingCategoryGroup={id:'living',name:'생활비'};
@@ -1340,7 +1383,7 @@ function statsDateLabel(date){const [y,m,d]=date.split('-').map(Number);return `
 function statsCurrentMonth(){return todayMonth();}
 let statsMonth=statsCurrentMonth();
 function statsRecordDate(r,month){if(/^\d{4}-\d{2}-\d{2}$/.test(r?.date||''))return r.date;const raw=r?.recordedAt||r?.paidAt;if(raw){const d=new Date(raw);if(!Number.isNaN(d.getTime()))return statsDate(d)}return statsPeriod(month).start}
-function monthlyStats(month,period=statsPeriod(month)){const rows=[];const add=(date,type,category,memo,amount)=>{const n=nonneg(amount);if(n&&date>=period.start&&date<period.next)rows.push({date,type,category,memo,amount:n})};for(const e of state.ledgerEntries||[]){const category=e.categoryName||(e.categoryId?ledgerCategoryLabel(e.categoryId):e.type==='income'?'기타 수입':'용돈');add(e.date,e.type,category,e.memo||'',e.amount)}for(const [key,r] of Object.entries(state.salaryReceipts||{})){add(statsRecordDate(r,key),'income','급여',monthName(key)+' 급여',r.actual)}for(const [key,events] of Object.entries(state.fixedPayments||{})){for(const [id,r] of Object.entries(events||{})){if(!r)continue;const detail=(state.fixedDetails||[]).find(x=>x.id===id);add(statsRecordDate(r,key),'expense','고정비',r.name||detail?.name||'고정비',r.amount??detail?.amount)}}for(const [key,events] of Object.entries(state.itemPayments||{})){for(const [m,r] of Object.entries(events||{})){const item=state.items.find(x=>x.id===key),type=r.itemType||item?.type;if(!type)continue;add(statsRecordDate(r,m),isIncomeType(type)?'income':'expense',type==='recurringIncome'?'반복 수입':type==='income'?'기타 수입':type==='debt'?'빚 상환':type==='goal'?'저축·투자':type==='recurring'?'반복 지출':'일회성 지출',r.itemName||item?.name||'',r.actual)}}let income=0,expense=0,groups=new Map();for(const r of rows){if(r.type==='income')income+=r.amount;else{expense+=r.amount;groups.set(r.category,(groups.get(r.category)||0)+r.amount)}}return {income,expense,groups:[...groups].sort((a,b)=>b[1]-a[1]),rows:rows.sort((a,b)=>a.date.localeCompare(b.date))}}
+function monthlyStats(month,period=statsPeriod(month)){const rows=[];const add=(date,type,category,memo,amount)=>{const n=nonneg(amount);if(n&&date>=period.start&&date<period.next)rows.push({date,type,category,memo,amount:n})};for(const e of state.ledgerEntries||[]){const category=e.categoryName||(e.categoryId?ledgerCategoryLabel(e.categoryId):e.type==='income'?'기타 수입':'용돈');add(e.date,e.type,category,e.memo||'',e.amount)}for(const [key,r] of Object.entries(state.salaryReceipts||{})){add(statsRecordDate(r,key),'income','급여',monthName(key)+' 급여',r.actual)}for(const [key,events] of Object.entries(state.fixedPayments||{})){for(const [id,r] of Object.entries(events||{})){if(!r)continue;const detail=(state.fixedDetails||[]).find(x=>x.id===id);add(statsRecordDate(r,key),'expense','고정비',r.name||detail?.name||'고정비',r.amount??detail?.amount)}}for(const entry of treeLedgerEntries())add(entry.date,'expense','트리머니',entry.memo,entry.amount);for(const [key,events] of Object.entries(state.itemPayments||{})){for(const [m,r] of Object.entries(events||{})){const item=state.items.find(x=>x.id===key),type=r.itemType||item?.type;if(!type)continue;add(statsRecordDate(r,m),isIncomeType(type)?'income':'expense',type==='recurringIncome'?'반복 수입':type==='income'?'기타 수입':type==='debt'?'빚 상환':type==='goal'?'저축·투자':type==='recurring'?'반복 지출':'일회성 지출',r.itemName||item?.name||'',r.actual)}}let income=0,expense=0,groups=new Map();for(const r of rows){if(r.type==='income')income+=r.amount;else{expense+=r.amount;groups.set(r.category,(groups.get(r.category)||0)+r.amount)}}return {income,expense,groups:[...groups].sort((a,b)=>b[1]-a[1]),rows:rows.sort((a,b)=>a.date.localeCompare(b.date))}}
 function exportStatsCsv(){const p=activeStatsPeriod(),a=monthlyStats(statsMonth,p);const cell=v=>{let t=String(v??'');if(typeof v==='string'&&/^[=+@\-\t\r]/.test(t))t="'"+t;return '"'+t.replaceAll('"','""')+'"'};const rows=[['조회 시작일','조회 종료일','총수입','총지출','순수입'],[p.start,p.end,a.income,a.expense,a.income-a.expense],[],['거래일','구분','카테고리','내용','금액'],...a.rows.map(r=>[r.date,r.type==='income'?'수입':'지출',r.category,r.memo,r.amount])];const blob=new Blob(['\uFEFF'+rows.map(r=>r.map(cell).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8;'}),url=URL.createObjectURL(blob),link=document.createElement('a');link.href=url;link.download=`월간통계_${p.start}_${p.end}.csv`;document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)}
 function renderPaymentStats(period){const groups=new Map(),registered=Array.isArray(state.paymentMethods)?state.paymentMethods:[];const labels={credit:'신용카드',debit:'체크카드',account:'은행 계좌',cash:'현금',postpaid:'후불 교통비'};for(const p of registered)groups.set('id:'+p.id,{name:p.name,type:p.type,income:0,expense:0,count:0});for(const e of (state.ledgerEntries||[])){if(e.date<period.start||e.date>=period.next)continue;const key=e.paymentMethodId?'id:'+e.paymentMethodId:'unassigned:'+e.method;let g=groups.get(key);if(!g){g={name:e.paymentMethodId?(e.paymentMethodName||'삭제된 결제수단'):'미지정',type:e.paymentMethodType||e.method,income:0,expense:0,count:0};groups.set(key,g);}g[e.type==='income'?'income':'expense']+=nonneg(e.amount);g.count++;}const rows=[...groups.values()].sort((a,b)=>b.expense-a.expense||b.income-a.income),total=rows.reduce((s,g)=>s+g.expense,0);$('statsPaymentMethods').innerHTML=rows.length?rows.map(g=>`<div style="padding:12px 0;border-bottom:1px solid #e2e8f0"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><strong>${esc(g.name)} · ${esc(labels[g.type]||'기타')}</strong><span>${g.count}건</span></div><div style="margin:6px 0">지출 <b>${won(g.expense)}</b> · 수입 ${won(g.income)}</div><div style="height:8px;background:var(--soft);border-radius:5px"><div style="height:100%;width:${total?g.expense/total*100:0}%;background:#2563eb;border-radius:5px"></div></div></div>`).join('')+`<p><strong>가계부 지출 합계 ${won(total)}</strong></p>`:'<div class="empty">등록된 결제수단 및 거래가 없습니다.</div>';}
 function renderStats(){const m=statsMonth,period=activeStatsPeriod(),a=monthlyStats(m,period),p=monthlyStats(monthAdd(m,-1)),delta=a.expense-p.expense; $('statsMonth').value=m;renderPaymentStats(period);$('statsPeriod').textContent=statsDateLabel(period.start)+' ~ '+statsDateLabel(period.end);$('statsIncome').textContent=won(a.income);$('statsExpense').textContent=won(a.expense);$('statsNet').textContent=formatSigned(a.income-a.expense);$('statsNet').className=a.income<a.expense?'negative':'positive';$('statsChange').hidden=Boolean(statsRange);$('statsChange').textContent='전월 대비 지출 '+formatSigned(delta)+(p.expense?' ('+(delta/p.expense*100).toFixed(1)+'%)':' · 전월 지출 0원');const rootStyle=document.documentElement.style,accent=rootStyle.getPropertyValue('--blue')||'#315ff4';
@@ -1366,8 +1409,36 @@ $('statsApplyRange').onclick=()=>{
   closeModal($('statsRangeModal'));
   renderStats();
 };
-const treeStages=['흙','새싹','어린 나무','큰 나무','열매 맺은 나무'];
+const treeThemes={
+  travel:{name:'여행',stages:['빈 캐리어','짐 챙기기','절반쯤 채운 캐리어','여행 준비 중','여행 준비 완료']},
+  savings:{name:'적금',stages:['빈 지갑','첫 동전','동전 더미','두둑한 저금통','저축 목표 달성']},
+  other:{name:'기타',stages:['흙','새싹','어린 나무','큰 나무','열매 맺은 나무']}
+};
+let chosenTreeGoal='',treeEdit=null;
+const openTreeMonths=new Set();
+function treeGoals(){
+  const old=state.settings.treeMoney;
+  const saved=state.settings.treeMoneyGoals;
+  const goals=Array.isArray(saved)?saved:old?[old]:[];
+  return goals.map((goal,index)=>({...goal,id:goal.id||'legacy-goal-'+index,kind:Object.hasOwn(treeThemes,goal.kind)?goal.kind:'other',
+    deposits:(Array.isArray(goal.deposits)?goal.deposits:[]).map((row,position)=>({...row,id:row.id||'legacy-deposit-'+position,date:row.date||row.month+'-01'}))
+  }));
+}
+function writableTreeGoals(){
+  state.settings.treeMoneyGoals=treeGoals();
+  delete state.settings.treeMoney;
+  return state.settings.treeMoneyGoals;
+}
 function treeTotal(goal){return (goal?.deposits||[]).reduce((sum,row)=>sum+nonneg(row.amount),0);}
+function currentTreeGoal(){const goals=treeGoals();return goals.find(goal=>goal.id===chosenTreeGoal)||goals[0];}
+function refreshTreeCompletion(goal){
+  const rows=goal.deposits.slice().sort((a,b)=>a.date.localeCompare(b.date));
+  let running=0;goal.completedMonth='';
+  for(const row of rows){
+    running+=nonneg(row.amount);
+    if(running>=goal.target){goal.completedMonth=row.date.slice(0,7);break;}
+  }
+}
 function treeStage(total,target){
   if(total===0)return 0;
   if(total>=target)return 4;
@@ -1375,13 +1446,27 @@ function treeStage(total,target){
   return total/target>=.25?2:1;
 }
 function treeMonths(goal){
-  const totals=new Map();
-  for(const row of goal.deposits||[])totals.set(row.month,(totals.get(row.month)||0)+nonneg(row.amount));
-  const end=goal.completedMonth||todayMonth(),months=[];
-  for(let month=goal.start;month<=end&&months.length<1200;month=monthAdd(month,1))months.push([month,totals.get(month)||0]);
+  const byMonth=new Map();
+  for(const row of goal.deposits){
+    const month=row.date.slice(0,7);
+    if(!byMonth.has(month))byMonth.set(month,[]);
+    byMonth.get(month).push(row);
+  }
+  const latest=[...byMonth.keys()].sort().at(-1)||goal.start;
+  const end=[latest,goal.completedMonth||todayMonth()].sort().at(-1),months=[];
+  for(let month=goal.start;month<=end&&months.length<1200;month=monthAdd(month,1)){
+    months.push([month,(byMonth.get(month)||[]).slice().sort((a,b)=>b.date.localeCompare(a.date))]);
+  }
   return months;
 }
-function paintTree(canvas,stage,caption=null){
+function treeRecordButtons(goalId,id){
+  return `<button class="secondary" data-tree-edit="${esc(id)}" data-tree-goal="${esc(goalId)}">수정</button> <button class="danger" data-tree-delete="${esc(id)}" data-tree-goal="${esc(goalId)}">삭제</button>`;
+}
+function bindTreeRecordButtons(container){
+  container.querySelectorAll('[data-tree-edit]').forEach(button=>button.onclick=()=>openTreeDeposit(button.dataset.treeGoal,button.dataset.treeEdit));
+  container.querySelectorAll('[data-tree-delete]').forEach(button=>button.onclick=()=>deleteTreeDeposit(button.dataset.treeGoal,button.dataset.treeDelete));
+}
+function paintTree(canvas,stage,caption=null,kind=caption?.kind||'other'){
   const ctx=canvas.getContext('2d'),width=canvas.width,height=canvas.height;
   if(!ctx)return;
   const style=getComputedStyle(document.documentElement),theme=color=>style.getPropertyValue(color).trim();
@@ -1397,6 +1482,9 @@ function paintTree(canvas,stage,caption=null){
   oval(457,75,28,28,mixTheme(bg,'#ffd37d',.55));
   oval(152,340,205,49,mixTheme(bg,leaf,.87),-.11);
   oval(454,347,218,61,mixTheme(bg,leaf,.82),.09);
+  if(kind==='travel')paintTravelProgress(ctx,stage,leaf,pale,deep,oval);
+  else if(kind==='savings')paintSavingsProgress(ctx,stage,leaf,pale,deep,oval);
+  else{
   oval(300,329,119,21,'#936546');
   oval(300,324,108,11,'#b0805c');
   const branch=(x,y,endX,endY,width,color)=>{
@@ -1419,6 +1507,16 @@ function paintTree(canvas,stage,caption=null){
     }
     ctx.restore();
   }
+  }
+  if(stage===4){
+    ctx.fillStyle='#f7bb43';
+    for(const [x,y,size] of [[124,115,14],[451,137,16],[482,52,10],[151,230,9],[455,253,12],[310,68,12]]){
+      ctx.beginPath();ctx.moveTo(x,y-size);ctx.quadraticCurveTo(x+2,y-2,x+size,y);ctx.quadraticCurveTo(x+2,y+2,x,y+size);
+      ctx.quadraticCurveTo(x-2,y+2,x-size,y);ctx.quadraticCurveTo(x-2,y-2,x,y-size);ctx.fill();
+    }
+    ctx.fillStyle=ink;ctx.textAlign='center';ctx.font='700 19px system-ui,sans-serif';
+    ctx.fillText('목표 달성!',300,365);
+  }
   ctx.restore();
   if(caption){
     ctx.fillStyle=ink;ctx.textAlign='center';ctx.font='700 26px system-ui,sans-serif';
@@ -1429,53 +1527,122 @@ function paintTree(canvas,stage,caption=null){
     ctx.fillText(`${monthName(caption.start)} 시작 · ${monthName(caption.completedMonth)} 달성`,width/2,477,width-48);
   }
 }
+function paintTravelProgress(ctx,stage,leaf,pale,deep,oval){
+  const box=(x,y,w,h,r,c)=>{ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fillStyle=c;ctx.fill();};
+  oval(300,329,132,14,'#78654a');
+  box(171,133,259,172,22,deep);box(185,148,231,145,14,'#f7eedb');
+  box(171,111,259,35,13,leaf);box(269,87,63,29,8,deep);box(282,94,37,16,5,pale);
+  box(192,294,18,22,5,deep);box(393,294,18,22,5,deep);
+  const luggage=[[204,244,91,34,pale],[207,208,85,33,leaf],[306,218,69,58,'#dc9e67'],[204,172,88,30,'#e1b76d'],[306,174,65,39,'#b37e87'],[378,182,23,94,deep]];
+  for(const [x,y,w,h,c] of luggage.slice(0,[0,1,2,4,6][stage])){
+    box(x,y,w,h,7,c);box(x+7,y+7,w-14,3,1,'#f3e8ce');
+  }
+}
+function paintSavingsProgress(ctx,stage,leaf,pale,deep,oval){
+  oval(300,327,131,16,'#78654a');
+  if(!stage){
+    ctx.beginPath();ctx.roundRect(202,201,196,100,16);ctx.fillStyle=deep;ctx.fill();
+    ctx.beginPath();ctx.roundRect(209,187,181,46,12);ctx.fillStyle=leaf;ctx.fill();
+    oval(364,216,7,7,pale);
+    return;
+  }
+  const stack=(x,count)=>{for(let i=0;i<count;i++){
+    oval(x,302-i*10,33,8,'#9d6b27');oval(x,298-i*10,33,8,'#eab85f');
+  }};
+  stack(300,[0,1,4,7,10][stage]);
+  if(stage>=2)stack(222,[0,0,2,4,8][stage]);
+  if(stage>=3)stack(378,stage===4?9:4);
+  if(stage===4){
+    oval(300,155,32,36,'#b77920');oval(296,151,29,33,'#f1c76b');oval(296,151,19,23,'#dea342');
+  }
+}
 function renderTreeMoney(){
-  const goal=state.settings.treeMoney,total=treeTotal(goal),stage=goal?treeStage(total,goal.target):0;
+  const goals=treeGoals(),goal=currentTreeGoal(),total=treeTotal(goal),stage=goal?treeStage(total,goal.target):0;
+  const theme=treeThemes[goal?.kind||'other'];
+  $('treeGoals').hidden=goals.length===0;
+  $('treeGoals').replaceChildren(...goals.map(row=>new Option(treeThemes[row.kind].name+' · '+row.name,row.id)));
+  if(goal)$('treeGoals').value=goal.id;
   $('treeTitle').textContent=goal?.name||'트리머니';
-  $('treeProgressLabel').textContent=goal?`${won(total)} / ${won(goal.target)}`:'저축 목표를 만들어 나무를 키워보세요.';
-  $('treeStage').textContent=goal?treeStages[stage]:'';
-  $('treePicture').setAttribute('aria-label',treeStages[stage]);
-  paintTree($('treePicture'),stage);
+  $('treeProgressLabel').textContent=goal?`${won(total)} / ${won(goal.target)}`:'저축 목표를 만들어 보세요.';
+  $('treeStage').textContent=goal?(stage===4?'✦ 목표 달성':theme.stages[stage]):'';
+  $('treePicture').setAttribute('aria-label',theme.stages[stage]);
+  paintTree($('treePicture'),stage,null,goal?.kind);
   $('treeProgress').innerHTML=goal?budgetProgress(total,goal.target):'';
-  $('createTreeGoal').hidden=Boolean(goal);
   $('addTreeSavings').hidden=!goal||Boolean(goal.completedMonth);
   $('downloadTree').hidden=!goal?.completedMonth;
   $('treeHistoryPanel').hidden=!goal;
-  $('treeHistory').innerHTML=goal?treeMonths(goal).reverse().map(([month,amount])=>`<div class="line"><span>${monthName(month)}</span><strong>${won(amount)}</strong></div>`).join(''):'';
+  $('treeHistory').innerHTML=goal?treeMonths(goal).reverse().map(([month,rows])=>{
+    const sum=rows.reduce((value,row)=>value+nonneg(row.amount),0);
+    const openKey=goal.id+':'+month;
+    return `<details class="tree-month" data-tree-month="${esc(openKey)}" ${openTreeMonths.has(openKey)?'open':''}><summary>${monthName(month)} · ${won(sum)}</summary>${rows.map(row=>`<div class="line tree-deposit"><span>${statsDateLabel(row.date)}</span><b>${won(row.amount)}</b><div>${treeRecordButtons(goal.id,row.id)}</div></div>`).join('')||'기록 없음'}</details>`;
+  }).join(''):'';
+  $('treeHistory').querySelectorAll('[data-tree-month]').forEach(details=>details.ontoggle=()=>{
+    const key=details.dataset.treeMonth;
+    if(details.open)openTreeMonths.add(key);else openTreeMonths.delete(key);
+  });
+  bindTreeRecordButtons($('treeHistory'));
 }
 $('treeTab').onclick=()=>showPage('tree');
+$('treeGoals').onchange=()=>{chosenTreeGoal=$('treeGoals').value;renderTreeMoney();};
 $('createTreeGoal').onclick=()=>{
-  $('treeGoalName').value='';$('treeGoalAmount').value='';openProtectedModal('treeGoalModal');
+  $('treeGoalKind').value='travel';$('treeGoalName').value='';$('treeGoalAmount').value='';openProtectedModal('treeGoalModal');
 };
 $('saveTreeGoal').onclick=()=>{
-  if(!accountReady||state.settings.treeMoney)return;
-  const name=$('treeGoalName').value.trim(),target=Number(readMoneyInput($('treeGoalAmount')));
-  if(!name||!Number.isSafeInteger(target)||target<=0){alert('목표 이름과 1원 이상의 목표 금액을 입력해 주세요.');return;}
-  const previous=JSON.parse(JSON.stringify(state));
-  state.settings.treeMoney={name,target,start:todayMonth(),deposits:[]};
+  if(!accountReady)return;
+  const name=$('treeGoalName').value.trim(),target=Number(readMoneyInput($('treeGoalAmount'))),kind=$('treeGoalKind').value;
+  if(!Object.hasOwn(treeThemes,kind)||!name||!Number.isSafeInteger(target)||target<=0){alert('분류와 목표 이름, 1원 이상의 목표 금액을 입력해 주세요.');return;}
+  const previous=JSON.parse(JSON.stringify(state)),idValue=id();
+  writableTreeGoals().push({id:idValue,name,kind,target,start:todayMonth(),deposits:[]});
+  chosenTreeGoal=idValue;
   if(saveDestructiveChange(previous))closeModal($('treeGoalModal'));
 };
-$('addTreeSavings').onclick=()=>{
-  const goal=state.settings.treeMoney;
-  if(!goal||goal.completedMonth)return;
-  $('treeDepositMonth').min=goal.start;$('treeDepositMonth').max=todayMonth();
-  $('treeDepositMonth').value=todayMonth();$('treeDepositAmount').value='';
+function openTreeDeposit(goalId,depositId=''){
+  const goal=treeGoals().find(row=>row.id===goalId),deposit=goal?.deposits.find(row=>row.id===depositId);
+  if(!goal||(depositId?!deposit:goal.completedMonth))return;
+  treeEdit={goalId,depositId};
+  $('treeDepositDate').min=goal.start+'-01';
+  $('treeDepositDate').value=deposit?.date||statsDate(new Date());
+  $('treeDepositAmount').value=deposit?formatMoneyInput(deposit.amount):'';
+  $('treeDepositName').textContent=goal.name;
   openProtectedModal('treeDepositModal');
-};
+}
+$('addTreeSavings').onclick=()=>openTreeDeposit(currentTreeGoal()?.id);
 $('saveTreeSavings').onclick=()=>{
-  const goal=state.settings.treeMoney;
-  if(!accountReady||!goal||goal.completedMonth)return;
-  const month=$('treeDepositMonth').value,amount=Number(readMoneyInput($('treeDepositAmount')));
-  if(!/^\d{4}-(0[1-9]|1[0-2])$/.test(month)||month<goal.start||month>todayMonth()||!Number.isSafeInteger(amount)||amount<=0||!Number.isSafeInteger(treeTotal(goal)+amount)){
-    alert('목표 시작 월부터 이번 달 사이의 날짜와 1원 이상의 금액을 입력해 주세요.');return;
+  if(!accountReady||!treeEdit)return;
+  const goal=treeGoals().find(row=>row.id===treeEdit.goalId),deposit=goal?.deposits.find(row=>row.id===treeEdit.depositId);
+  if(!goal||(treeEdit.depositId?!deposit:goal.completedMonth))return;
+  const input=$('treeDepositDate'),date=input.value,amount=Number(readMoneyInput($('treeDepositAmount')));
+  const original=nonneg(deposit?.amount);
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(date)||!input.validity.valid||date<goal.start+'-01'||!Number.isSafeInteger(amount)||amount<=0||
+    !Number.isSafeInteger(treeTotal(goal)-original+amount)){
+    alert('목표 시작 월 이후의 입금일과 1원 이상의 금액을 입력해 주세요.');return;
   }
+  const cashApplied=deposit?deposit.cashApplied===true:true;
+  const delta=cashApplied?original-amount:0;
+  if(delta<0&&state.settings.balance+delta<0){alert('현재 잔액보다 저축 금액이 큽니다.');return;}
   const previous=JSON.parse(JSON.stringify(state));
-  goal.deposits.push({month,amount});
-  if(treeTotal(goal)>=goal.target)goal.completedMonth=goal.deposits.reduce((latest,row)=>row.month>latest?row.month:latest,goal.start);
+  const updated=writableTreeGoals().find(row=>row.id===goal.id);
+  const entry={id:deposit?.id||id(),date,amount,cashApplied};
+  if(deposit)updated.deposits=updated.deposits.map(row=>row.id===deposit.id?entry:row);
+  else updated.deposits.push(entry);
+  refreshTreeCompletion(updated);
+  if(delta){syncAnchor();state.settings.balance+=delta;}
+  openTreeMonths.add(goal.id+':'+date.slice(0,7));
   if(saveDestructiveChange(previous))closeModal($('treeDepositModal'));
 };
+function deleteTreeDeposit(goalId,depositId){
+  if(!accountReady)return;
+  const goal=treeGoals().find(row=>row.id===goalId),deposit=goal?.deposits.find(row=>row.id===depositId);
+  if(!deposit||!confirm(`${goal.name} 입금 기록을 삭제할까요?`))return;
+  const previous=JSON.parse(JSON.stringify(state));
+  const updated=writableTreeGoals().find(row=>row.id===goalId);
+  updated.deposits=updated.deposits.filter(row=>row.id!==depositId);
+  refreshTreeCompletion(updated);
+  if(deposit.cashApplied===true){syncAnchor();state.settings.balance+=nonneg(deposit.amount);}
+  saveDestructiveChange(previous);
+}
 $('downloadTree').onclick=()=>{
-  const goal=state.settings.treeMoney;
+  const goal=currentTreeGoal();
   if(!goal?.completedMonth)return;
   const image=document.createElement('canvas');
   image.width=600;image.height=510;
