@@ -136,6 +136,34 @@ button.ghost{color:var(--ink)}
 .calendar-day.holiday .calendar-day-heading,.week-day.holiday{color:var(--red)}
 .calendar-day.saturday .calendar-day-heading,.week-day.saturday{color:#2563eb}
 html[data-night=true] .calendar-day.saturday .calendar-day-heading,html[data-night=true] .week-day.saturday{color:#92baff}
+</style><style>
+.ledger-calendar .calendar-day{container-type:inline-size}
+.ledger-calendar .calendar-day .calendar-amount{
+  width:100%;
+  font-weight:650;
+  font-size:min(13px,calc(153cqw / var(--amount-length)));
+  line-height:1.23;
+  letter-spacing:0;
+  font-variant-numeric:tabular-nums lining-nums;
+  white-space:nowrap;
+  text-overflow:clip;
+}
+@media(max-width:600px){
+  .ledger-month-panel{padding:10px 0 5px}
+  .ledger-month-panel .calendar-header{margin-inline:10px}
+  .ledger-month-panel .ledger-calendar{gap:0}
+  .ledger-calendar .calendar-day{
+    min-height:61px;
+    padding:4px 2px 3px;
+    background:transparent;
+    border:1px solid transparent;
+    border-top-color:var(--line);
+    border-radius:0;
+  }
+  .ledger-calendar .calendar-day[aria-pressed=true]{background:var(--light);border-color:var(--blue);border-radius:5px}
+  .ledger-calendar .calendar-day .day-number{font-size:13px}
+  .ledger-calendar .calendar-day .calendar-amount{font-size:min(13px,calc(153cqw / var(--amount-length)))}
+}
 </style></head>
 <body><div id="startupScreen" role="status" aria-label="가계부를 불러오는 중">
 <img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%23315ff4%22%2F%3E%3Crect%20x%3D%2213%22%20y%3D%2216%22%20width%3D%2238%22%20height%3D%2234%22%20rx%3D%225%22%20fill%3D%22white%22%2F%3E%3Cpath%20d%3D%22M20%2025h24M20%2033h24M20%2041h14%22%20stroke%3D%22%23315ff4%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E" width="112" height="112" alt=""><p aria-hidden="true">가계부를 불러오는중<span class="loader-dots"><span>.</span><span>.</span><span>.</span></span></p></div><div class="test-banner">개발 전용 · 테스트 데이터 사용</div><section id="accountGate" class="wrap"><h1>내 자금관리</h1><p id="gateMessage">로그인 확인 중…</p><div id="gateMount"></div></section><main class="wrap" id="privateMain" hidden>
@@ -1012,6 +1040,12 @@ function koreanHoliday(date){
     (year>=2026&&day==='05-01'?'노동절':year>=2026&&day==='07-17'?'제헌절':'');
 }
 
+const calendarMoneyFormatter=new Intl.NumberFormat('ko-KR');
+function calendarAmountMarkup(amount,expense=false){
+  if(!amount)return '';
+  const label=(expense?'−':'+')+calendarMoneyFormatter.format(amount);
+  return `<small class="calendar-amount ${expense?'negative':'positive'}" style="--amount-length:${label.length}" title="${label}원">${label}</small>`;
+}
 function renderLedger(){
   const month=ledgerViewedMonth;
   if(selectedLedgerDay&&!selectedLedgerDay.startsWith(month))selectedLedgerDay='';
@@ -1027,7 +1061,7 @@ function renderLedger(){
   let html=['일','월','화','수','목','금','토'].map(day=>`<div class="week-day ${day==='일'?'holiday':day==='토'?'saturday':''}">${day}</div>`).join('')+'<div></div>'.repeat(start);
   for(let day=1;day<=days;day++){
     const date=`${month}-${String(day).padStart(2,'0')}`,totals=daily.get(date)||{},holiday=koreanHoliday(date),weekday=(start+day-1)%7;
-    html+=`<button type="button" class="calendar-day ${holiday||weekday===0?'holiday':weekday===6?'saturday':''}" data-ledger-day="${date}" aria-pressed="${date===selectedLedgerDay}" aria-label="${ledgerDateLabel(date)}${holiday?' '+holiday:''}${totals.income?' 수입 '+won(totals.income):''}${totals.expense?' 지출 '+won(totals.expense):''}"><span class="calendar-day-heading"><span class="day-number">${day}</span>${holiday?`<span class="holiday-name" title="${holiday}">${holiday}</span>`:''}</span>${totals.income?`<small class="positive">+${won(totals.income)}</small>`:''}${totals.expense?`<small class="negative">−${won(totals.expense)}</small>`:''}</button>`;
+    html+=`<button type="button" class="calendar-day ${holiday||weekday===0?'holiday':weekday===6?'saturday':''}" data-ledger-day="${date}" aria-pressed="${date===selectedLedgerDay}" aria-label="${ledgerDateLabel(date)}${holiday?' '+holiday:''}${totals.income?' 수입 '+won(totals.income):''}${totals.expense?' 지출 '+won(totals.expense):''}"><span class="calendar-day-heading"><span class="day-number">${day}</span>${holiday?`<span class="holiday-name" title="${holiday}">${holiday}</span>`:''}</span>${calendarAmountMarkup(totals.income)}${calendarAmountMarkup(totals.expense,true)}</button>`;
   }
   $('ledgerCalendar').innerHTML=html;
   $('ledgerCalendar').querySelectorAll('[data-ledger-day]').forEach(button=>button.onclick=()=>{
