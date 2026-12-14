@@ -194,12 +194,19 @@ html[data-night=true] .calendar-day.saturday .calendar-day-heading,html[data-nig
 .tree-month summary{font-size:14px}
 .tree-deposit{flex-wrap:wrap;gap:6px}
 .tree-deposit button{padding:6px 8px}
+</style><style>
+.top:has(.header-page-action:not([hidden])){padding-right:110px}
+.header-actions{display:flex;align-items:center;gap:6px;flex-wrap:nowrap}
+.header-page-action{display:inline-grid;place-items:center;flex:none;width:44px;min-height:44px;padding:0}
+.settings-actions{display:grid;gap:8px}
+.settings-actions button{text-align:left}
+.living-dates{margin:10px 0}
 </style></head>
 <body><div id="startupScreen" role="status" aria-label="가계부를 불러오는 중">
 <img src="./treemoney-192.png" width="112" height="112" alt=""><p aria-hidden="true">가계부를 불러오는중<span class="loader-dots"><span>.</span><span>.</span><span>.</span></span></p></div><div class="test-banner">개발 전용 · 테스트 데이터 사용</div><section id="accountGate" class="wrap"><h1>트리머니가계부</h1><p id="gateMessage">로그인 확인 중…</p><div id="gateMount"></div></section><main class="wrap" id="privateMain" hidden>
-<header class="top"><div><h1>트리머니가계부</h1><p id="accountGreeting" role="status" aria-live="polite">로그인 확인 중…</p><p id="saveStatus" role="status" aria-live="polite" style="font-size:12px;margin:4px 0 0" hidden></p></div><div class="actions"><div class="utility-menu"><button class="secondary" id="utilityToggle" aria-expanded="false" aria-controls="utilityPanel" aria-label="메뉴">☰</button><div id="utilityPanel" hidden><button class="secondary" id="categoryRulesBtn">자동 분류 규칙</button><button class="secondary" id="autoInboxBtn">자동입력 대기 거래</button><button class="secondary" id="settingsBtn">설정</button><button class="secondary" id="accountBtn">계정 / 로그아웃</button><button class="secondary" id="exportBtn">백업 파일 저장</button><button class="secondary" id="importBtn">백업 불러오기</button><input id="importFile" class="visually-hidden" type="file" accept="application/json,.json"><button class="secondary" id="paymentMethodsBtn">카드 · 계좌 관리</button><button class="secondary" id="helpBtn">도움말</button><button class="secondary" id="themeBtn">배경색 및 테마 설정</button></div></div></div></header>
+<header class="top"><div><h1>트리머니가계부</h1><p id="accountGreeting" role="status" aria-live="polite">로그인 확인 중…</p><p id="saveStatus" role="status" aria-live="polite" style="font-size:12px;margin:4px 0 0" hidden></p></div><div class="actions header-actions"><button class="secondary header-page-action" id="homeSettingsBtn" type="button" aria-label="홈 화면 설정"><svg class="ui-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><button class="secondary header-page-action" hidden id="ledgerSettingsBtn" aria-label="가계부 카테고리 지정"><svg class="ui-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13 12 21 3 12V4h8l9 9ZM7 8h.01"/></svg></button><div class="utility-menu"><button class="secondary" id="utilityToggle" aria-expanded="false" aria-controls="utilityPanel" aria-label="메뉴">☰</button><div id="utilityPanel" hidden><button class="secondary" id="settingsBtn">설정</button><button class="secondary" id="accountBtn">계정 / 로그아웃</button><button class="secondary" id="paymentMethodsBtn">카드 · 계좌 관리</button><button class="secondary" id="helpBtn">도움말</button><button class="secondary" id="themeBtn">배경색 및 테마 설정</button></div></div></div></header>
 <nav class="tabs bottom-tabs" aria-label="주 메뉴"><button id="homeTab" class="active"><svg class="ui-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5M5.5 9v11h4v-5h5v5h4V9"/></svg><span>홈</span></button><button id="assetTab"><svg class="ui-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M7 7V5a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v2M4 7v12a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V7M4 12h16m-10 0v2h4v-2"/></svg><span>예산 관리</span></button><button id="ledgerTab"><svg class="ui-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v17H6a2 2 0 0 1-2-2V5Zm0 13a2 2 0 0 1 2-2h13M8 7h7m-7 4h7"/></svg><span>가계부</span></button><button id="statsTab"><svg class="ui-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19h16M7 16v-5m5 5V5m5 11V8"/></svg><span>통계</span></button><button id="treeTab"><svg class="ui-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22v-9m0 3c-4 0-7-2.5-7-7 4.5 0 7 2 7 7Zm0-3c0-5 2.5-8 7-8 0 5-2.6 8-7 8ZM8 22h8"/></svg><span>트리머니</span></button></nav>
-<section id="homePage" aria-label="홈"><div class="home-toolbar"><button id="homeSettingsBtn" type="button" aria-label="홈 화면 설정"><svg class="ui-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div>
+<section id="homePage" aria-label="홈">
 <div class="panel home-summary">
   <div class="line"><span>현재 잔액</span><strong id="balanceValue"></strong></div>
   <div class="line"><span>이번 달 예상 잔액</span><strong id="expectedValue"></strong></div>
@@ -216,21 +223,21 @@ html[data-night=true] .calendar-day.saturday .calendar-day-heading,html[data-nig
 <section class="panel"><div class="head"><div><h2><svg class="ui-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h14v18H5zM8 7h8m-8 5h8m-8 5h5"/></svg> 월별 예산</h2><button class="secondary" id="collapseFlow" type="button" hidden>접기</button></div><div class="actions"><input type="month" lang="ko-KR" id="viewMonth" aria-label="조회 시작 월" style="width:155px"><select id="monthsCount" aria-label="표시 개월 수" style="width:115px"><option value="6">6개월</option><option value="12">12개월</option></select></div></div><div class="monthly" id="monthlyTable"></div></section>
 
 <section class="panel"><div class="head"><div><h2>입출금 예정 항목</h2></div><button id="addBtn" class="icon-button"><svg class="ui-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>항목 추가</span></button></div><div class="item-list" id="itemList"></div></section>
-</div><div id="ledgerPage" hidden><div class="home-toolbar"><button id="ledgerSettingsBtn" aria-label="가계부 카테고리 지정"><svg class="ui-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13 12 21 3 12V4h8l9 9ZM7 8h.01"/></svg></button></div><section class="panel ledger-month-panel">
+</div><div id="ledgerPage" hidden><section class="panel ledger-month-panel">
 <div class="calendar-header"><button class="secondary" id="ledgerPrev" aria-label="이전 달">‹</button>
 <button class="ghost" id="ledgerMonthButton" aria-label="달력 연월 선택"></button>
 <button class="secondary" id="ledgerNext" aria-label="다음 달">›</button></div>
 <div class="ledger-calendar" id="ledgerCalendar"></div></section><section class="panel" id="ledgerInline" hidden><div class="head"><h2 id="ledgerInlineTitle"></h2><button id="ledgerInlineAdd">+ 입출금 입력</button></div><div id="ledgerInlineEntries"></div></section></div><div id="statsPage" hidden><section class="panel"><div class="head"><h2>월간 수입·지출 통계 <span id="statsPeriod" style="display:inline-block;font-size:.72em;color:var(--blue);margin-left:8px"></span></h2><div class="ledger-controls"><button class="secondary" id="statsPrev">◀</button><input type="month" lang="ko-KR" id="statsMonth" aria-label="통계 조회 월"><button class="secondary" id="statsNext">▶</button><button class="secondary" id="statsRangeBtn">기간 선택</button><button class="secondary" id="statsResetRange">이번 달</button><button id="statsCsv" type="button">CSV 저장</button></div></div><div class="ledger-summary"><div class="card"><label>총수입</label><strong class="positive" id="statsIncome"></strong></div><div class="card"><label>총지출</label><strong class="negative" id="statsExpense"></strong></div><div class="card"><label>수입 − 지출</label><strong id="statsNet"></strong></div></div><p id="statsChange" class="muted"></p></section><section class="panel"><h2>카테고리별 지출</h2><div id="statsPie" style="display:flex;flex-wrap:wrap;gap:20px;align-items:center"></div></section><section class="panel"><h2>카드 · 계좌별 거래 통계</h2><p class="muted">가계부에 등록된 거래만 집계합니다. 선택한 조회 기간을 적용하며 카드 대금 납부는 중복 집계하지 않습니다.</p><div id="statsPaymentMethods"></div></section><section class="panel" id="statsTrendPanel"><h2>최근 6개월 수입·지출 비교</h2><p class="muted">수입과 지출의 월별 합계</p><div id="statsTrend"></div></section><div class="notice">등록된 거래와 완료된 급여·고정비·항목만 집계합니다. 카드와 후불 교통비는 사용일 기준이며 납부 시 중복 집계하지 않습니다. 비상금 이동은 제외합니다. 완료 날짜가 없는 과거 기록은 해당 통계 기간 시작일로 처리합니다. 과거 고정비 금액 및 삭제된 항목의 종류가 저장되지 않은 경우 정확한 복원이 제한됩니다.</div></div><section id="treePage" hidden aria-label="트리머니">
-  <section class="panel tree-panel"><div class="actions tree-picker"><select id="treeGoals" aria-label="저축 목표" hidden></select><button id="createTreeGoal" class="secondary">+ 목표 만들기</button></div><details id="treeScene" open><summary>목표 진행률</summary>
+  <section class="panel tree-panel"><div class="actions tree-picker"><select id="treeGoals" aria-label="저축 목표" hidden></select><button id="createTreeGoal" class="secondary">+ 목표 만들기</button><button id="deleteTreeGoal" class="danger" hidden>목표 삭제</button></div><details id="treeScene" open><summary>목표 진행률</summary>
     <div class="tree-heading"><div><h2 id="treeTitle">트리머니</h2><p id="treeProgressLabel" class="muted">저축 목표를 만들어 나무를 키워보세요.</p></div><strong id="treeStage"></strong></div>
     <canvas id="treePicture" width="600" height="380" role="img" aria-label="아직 씨앗을 심지 않은 땅">트리머니 나무</canvas>
     <div id="treeProgress"></div>
     <div class="actions tree-actions"><button id="addTreeSavings" class="icon-button" hidden><svg class="ui-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>저축 기록</button><button id="downloadTree" class="secondary icon-button" hidden><svg class="ui-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-4-4 4 4 4-4M5 16v4h14v-4"/></svg>완료 사진 저장</button></div></details>
   </section>
-  <details id="treeHistoryPanel" class="panel" hidden open><summary>월별 저축 기록</summary><div id="treeHistory"></div></details>
+  <details id="treeHistoryPanel" class="panel" hidden open><summary>월별 저축 기록</summary><div id="treeCardTotals"></div><div id="treeHistory"></div></details>
 </section></main>
 <div class="modal" id="treeGoalModal"><div class="dialog" aria-labelledby="treeGoalTitle"><div class="dialog-head"><h2 id="treeGoalTitle">저축 목표 설정</h2><footer><button class="secondary" data-close="treeGoalModal">닫기</button><button id="saveTreeGoal">확인</button></footer></div><div class="dialog-body fields"><div class="field"><label for="treeGoalKind">분류</label><select id="treeGoalKind"><option value="travel">여행</option><option value="savings">적금</option><option value="other">기타</option></select></div><div class="field"><label for="treeGoalName">목표 이름</label><input id="treeGoalName" maxlength="40" placeholder="예: 여행 적금"></div><div class="field"><label for="treeGoalAmount">목표 금액</label><input id="treeGoalAmount" inputmode="numeric" data-money-input></div></div></div></div>
-<div class="modal" id="treeDepositModal"><div class="dialog" aria-labelledby="treeDepositTitle"><div class="dialog-head"><h2 id="treeDepositTitle">저축 기록</h2><footer><button class="secondary" data-close="treeDepositModal">닫기</button><button id="saveTreeSavings">저장</button></footer></div><div class="dialog-body fields"><div class="field"><label for="treeDepositDate">입금일</label><input id="treeDepositDate" type="date"></div><div class="field"><label for="treeDepositAmount">저축 금액</label><input id="treeDepositAmount" inputmode="numeric" data-money-input></div><p class="field full muted" id="treeDepositName"></p></div></div></div>
+<div class="modal" id="treeDepositModal"><div class="dialog" aria-labelledby="treeDepositTitle"><div class="dialog-head"><h2 id="treeDepositTitle">저축 기록</h2><footer><button class="secondary" data-close="treeDepositModal">닫기</button><button id="saveTreeSavings">저장</button></footer></div><div class="dialog-body fields"><div class="field"><label for="treeDepositDate">입금일</label><input id="treeDepositDate" type="date"></div><div class="field"><label for="treeDepositAmount">저축 금액</label><input id="treeDepositAmount" inputmode="numeric" data-money-input></div><div class="field full"><label for="treeDepositCard">입금한 카드·계좌</label><input id="treeDepositCard" list="treeDepositCards" maxlength="60" placeholder="직접 입력 또는 선택"><datalist id="treeDepositCards"></datalist></div><p class="field full muted" id="treeDepositName"></p></div></div></div>
 <div class="modal" id="flowDetailModal"><div class="dialog" role="dialog" aria-modal="true" aria-labelledby="flowDetailModalTitle"><div class="dialog-head"><h2 id="flowDetailModalTitle">월별 예산</h2><footer><button class="secondary" data-close="flowDetailModal">닫기</button></footer></div><div class="dialog-body"><div id="monthDetail"></div></div></div></div><div class="modal" id="ledgerDayModal"><div class="dialog" role="dialog" aria-modal="true" aria-labelledby="ledgerDayModalTitle"><div class="dialog-head"><h2 id="ledgerDayModalTitle">날짜별 내역</h2><footer><button class="secondary" data-close="ledgerDayModal">닫기</button></footer></div><div class="dialog-body"><div id="ledgerEntries"></div><button id="ledgerAdd">+ 수입·지출 입력</button></div></div></div><div class="modal" id="ledgerMonthModal"><div class="dialog" role="dialog" aria-modal="true" aria-labelledby="ledgerMonthModalTitle"><div class="dialog-head"><h2 id="ledgerMonthModalTitle">달력 이동</h2><footer><button class="secondary" data-close="ledgerMonthModal">닫기</button><button id="ledgerMonthApply">이동</button></footer></div><div class="dialog-body"><label for="ledgerMonth">연월</label><input type="month" id="ledgerMonth" lang="ko-KR"></div></div></div><div class="modal" id="statsRangeModal"><div class="dialog" role="dialog" aria-modal="true" aria-labelledby="statsRangeModalTitle"><div class="dialog-head"><h2 id="statsRangeModalTitle">통계 기간 선택</h2><footer><button class="secondary" data-close="statsRangeModal">닫기</button><button id="statsApplyRange">적용</button></footer></div><div class="dialog-body"><label for="statsFrom">시작일</label><input id="statsFrom" type="date"><label for="statsTo">종료일</label><input id="statsTo" type="date"><p id="statsRangeError" class="error" role="status"></p></div></div></div><div class="modal" id="ledgerModal"><div class="dialog"><div class="dialog-head"><h2>가계부 내역 입력</h2><footer><button class="secondary" data-close="ledgerModal">취소</button><button id="ledgerSave">저장</button></footer></div><div class="dialog-body"><div class="fields"><div class="field"><label for="lDate">날짜</label><input type="date" lang="ko-KR" id="lDate" aria-describedby="ledgerDateDisplay"><small id="ledgerDateDisplay"></small></div><div class="field"><label for="lType">구분</label><select id="lType"><option value="expense">지출</option><option value="income">수입</option></select></div><div class="field" id="lMethodWrap"><label for="lMethod">결제수단</label><select id="lMethod"><option value="debit">체크카드</option><option value="credit">신용카드</option><option value="postpaid">후불 교통카드</option></select></div><div class="field" id="lPaymentMethodWrap"><label for="lPaymentMethod">등록 카드 · 계좌</label><select id="lPaymentMethod"></select></div><div class="field"><label for="lAmount">금액</label><input type="text" inputmode="numeric" data-money-input id="lAmount"></div><div class="field" id="lCategoryWrap"><label for="lCategory">카테고리</label><select id="lCategory"></select></div><div class="field" id="lTransportWrap" style="display:none"><label for="lTransportType">교통비 구분</label><select id="lTransportType"><option value="fuel">기름값</option><option value="postpaid">후불 교통비</option></select></div><div class="field full"><label for="lMemo">내용</label><input id="lMemo" maxlength="120" placeholder="거래 내용 입력 (선택)"></div></div></div></div></div>
 <div class="modal" id="ledgerCategoriesModal"><div class="dialog" aria-labelledby="ledgerCategoriesModalTitle"><div class="dialog-head"><h2 id="ledgerCategoriesModalTitle">카테고리 지정</h2><footer><button class="secondary" data-close="ledgerCategoriesModal">닫기</button><button id="saveLedgerCategory">저장</button></footer></div><div class="dialog-body"><div id="ledgerCategoryList"></div><div class="fields">
 <div class="field"><label for="categoryParent">대분류</label><select id="categoryParent"></select></div>
@@ -243,12 +250,9 @@ html[data-night=true] .calendar-day.saturday .calendar-day-heading,html[data-nig
 <div class="field full"><label for="emergencyCard">카드 이름</label><input id="emergencyCard" maxlength="50" list="emergencyCardNames"><datalist id="emergencyCardNames"></datalist></div></div></div></div></div>
 <div class="modal" id="homeFixedModal"><div class="dialog" aria-labelledby="homeFixedModalTitle"><div class="dialog-head"><h2 id="homeFixedModalTitle">고정비</h2><footer><button class="secondary" data-close="homeFixedModal">닫기</button></footer></div><div class="dialog-body"><div id="homeFixedDetails"></div><button id="editHomeFixed" type="button">+ 고정비 추가·수정</button></div></div></div>
 <div class="modal" id="homeFixedEditModal"><div class="dialog" aria-labelledby="homeFixedEditTitle"><div class="dialog-head"><h2 id="homeFixedEditTitle">고정비 세부항목</h2><footer><button class="secondary" data-close="homeFixedEditModal">닫기</button><button id="saveHomeFixed">저장</button></footer></div><div class="dialog-body"><div class="field full"><label>고정비 세부항목</label><div id="fixedRows" class="fixed-editor"></div><button class="secondary" type="button" id="addFixedBtn">+ 고정비 추가</button><div class="fixed-total"><span>총 고정비</span><strong id="fixedTotalPreview">0원</strong></div></div></div></div></div>
-<div class="modal" id="livingModal"><div class="dialog" aria-labelledby="livingModalTitle"><div class="dialog-head"><h2 id="livingModalTitle">생활비</h2><footer><button class="secondary" data-close="livingModal">닫기</button><button id="saveLivingBudget">저장</button></footer></div><div class="dialog-body"><div class="field"><label for="livingBudget">이번 달 생활비 예산</label><input id="livingBudget" inputmode="numeric" data-money-input></div></div></div></div>
-<div class="modal" id="settingsModal"><div class="dialog"><div class="dialog-head"><h2>기본 설정</h2><footer><button class="secondary" data-close="settingsModal">취소</button><button id="saveSettingsBtn">저장</button></footer></div><div class="dialog-body"><div class="fields">
-<div class="field"><label for="sPayday">매달 급여일</label><span class="number-with-unit"><input id="sPayday" type="number" min="1" max="31" placeholder="1~31일"><span aria-hidden="true">일</span></span></div>
-
-
-</div></div></div></div>
+<div class="modal" id="livingModal"><div class="dialog" aria-labelledby="livingModalTitle"><div class="dialog-head"><h2 id="livingModalTitle">생활비</h2><footer><button class="secondary" data-close="livingModal">닫기</button><button id="saveLivingBudget">저장</button></footer></div><div class="dialog-body"><div class="field"><label for="livingBudget">이번 달 생활비 예산</label><input id="livingBudget" inputmode="numeric" data-money-input></div>
+<div class="fields living-dates"><div class="field"><label for="livingFrom">집계 시작일</label><input id="livingFrom" type="date"></div><div class="field"><label for="livingTo">집계 종료일</label><input id="livingTo" type="date"></div></div><button class="secondary" id="livingThisMonth">이번 달로 설정</button></div></div></div>
+<div class="modal" id="settingsModal"><div class="dialog" aria-labelledby="settingsTitle"><div class="dialog-head"><h2 id="settingsTitle">설정</h2><footer><button class="secondary" data-close="settingsModal">닫기</button></footer></div><div class="dialog-body settings-actions"><button class="secondary" id="exportBtn">백업 파일 저장</button><button class="secondary" id="importBtn">백업 불러오기</button><input id="importFile" class="visually-hidden" type="file" accept="application/json,.json"><button class="secondary" id="categoryRulesBtn">자동 분류 규칙</button><button class="secondary" id="autoInboxBtn">자동입력 대기 거래</button></div></div></div>
 <div class="modal" id="homeSettingsModal"><div class="dialog" role="dialog" aria-modal="true" aria-labelledby="homeSettingsTitle"><div class="dialog-head"><h2 id="homeSettingsTitle">홈 화면 설정</h2><footer><button class="secondary" data-close="homeSettingsModal">닫기</button><button id="saveHomeSettings">저장</button></footer></div><div class="dialog-body"><section class="home-settings"><h3>홈 화면 표시</h3><div id="homeDisplaySettings"></div>
 <div class="actions"><select id="homeDisplayChoices" aria-label="홈에 추가할 항목"></select><button class="secondary" id="homeDisplayAdd" type="button">+ 추가</button></div></section></div></div></div><div class="modal" id="receiptModal"><div class="dialog"><div class="dialog-head"><h2 id="receiptTitle">입금 확인</h2><footer><button class="secondary" data-close="receiptModal">취소</button><button id="saveReceiptBtn">저장</button></footer></div><div class="dialog-body"><p class="muted" id="receiptExplanation"></p><div class="actions" id="receiptModes"><label><input type="radio" name="receiptMode" value="paid" checked> 차액없음</label><label><input type="radio" name="receiptMode" value="short"> 차액 발생</label></div><div class="fields"><div class="field" id="receiptActualWrap"><label for="receiptActual">실제 입금·납부한 금액</label><input id="receiptActual" type="text" inputmode="numeric" data-money-input></div><div class="field full" id="receiptPolicyWrap"><label>부족한 금액 처리</label><label style="font-weight:400"><input type="radio" name="receiptPolicy" value="extend" checked style="width:auto"> 마지막 예정 월 뒤로 상환일 연장</label><label style="font-weight:400"><input type="radio" name="receiptPolicy" value="within" style="width:auto"> 원래 완료 월까지 남은 달에 나누어 추가</label><small id="receiptPolicyHint"></small></div></div><div class="preview" id="receiptPreview"></div><div class="error" id="receiptError" role="alert"></div></div></div></div>
 <div class="modal" id="itemModal"><div class="dialog"><div class="dialog-head"><h2 id="itemModalTitle">항목 추가</h2><footer><button class="secondary" data-close="itemModal">취소</button><button id="saveItemBtn">저장</button></footer></div><div class="dialog-body"><div class="fields">
@@ -263,7 +267,14 @@ html[data-night=true] .calendar-day.saturday .calendar-day-heading,html[data-nig
 <div class="field full" id="customWrap"><label for="iCustom">월별 금액 (한 줄에 한 달씩)</label><textarea id="iCustom" rows="4" placeholder="YYYY-MM: 금액&#10;한 줄에 한 달씩 입력"></textarea><small>합계가 남은 금액과 같아야 합니다.</small></div>
 <div class="field full"><label for="iNote">메모 (선택)</label><input id="iNote" maxlength="200"></div>
 </div><div class="preview" id="itemPreview"></div><div class="error" id="itemError" role="alert"></div></div></div></div>
-<div class="modal" id="autoInboxModal"><div class="dialog" role="dialog" aria-modal="true" aria-labelledby="autoInboxTitle"><div class="dialog-head"><h2 id="autoInboxTitle">자동입력 대기 거래</h2><footer><button class="secondary" data-close="autoInboxModal">닫기</button></footer></div><p id="autoInboxStatus" role="status"></p><div id="autoInboxRows"></div></div></div><div class="modal" id="categoryRulesModal"><div class="dialog" role="dialog" aria-modal="true" aria-labelledby="categoryRulesTitle"><div class="dialog-head"><h2 id="categoryRulesTitle">자동 분류 규칙</h2><footer><button class="secondary" data-close="categoryRulesModal">취소</button><button id="categoryRulesSave">저장</button></footer></div><div class="dialog-body"><p class="muted">가맹점 키워드와 생활예산을 연결합니다. 카드번호 등 개인정보는 입력하지 마세요. 실제 자동입력은 검증 후 활성화됩니다.</p><div id="categoryRulesRows"></div><button class="secondary" id="categoryRulesAdd">+ 규칙 추가</button></div></div></div><div class="modal" id="paymentMethodsModal"><div class="dialog" role="dialog" aria-modal="true" aria-labelledby="paymentMethodsTitle"><div class="dialog-head"><h2 id="paymentMethodsTitle">카드 · 계좌 관리</h2><footer><button class="secondary" data-close="paymentMethodsModal">취소</button><button id="paymentMethodsSave">저장</button></footer></div><div class="dialog-body"><p class="muted">사용하는 카드와 계좌를 등록하세요. 현재는 이름과 종류만 관리하며 기존 잔액 및 거래 계산에는 영향을 주지 않습니다. 카드번호나 계좌번호는 입력하지 마세요.</p><div id="paymentMethodsRows"></div><button class="secondary" id="paymentMethodsAdd">+ 결제수단 추가</button></div></div></div><div class="modal" id="themeModal"><div class="dialog" role="dialog" aria-modal="true" aria-labelledby="themeTitle"><div class="dialog-head"><h2 id="themeTitle">배경색 및 테마 설정</h2><footer><button class="secondary" id="themeClose">닫기</button><button id="themeSave">저장</button></footer></div><div class="dialog-body theme-form"><div id="themePresets" class="theme-grid"></div><label>사용자 지정 배경색<input type="color" id="themeCustom" value="#f4f7fb"></label><label>화면 모드<select id="themeMode"><option value="light">라이트</option><option value="dark">다크</option><option value="sun">일출·일몰 자동</option><option value="time">시간 지정 자동</option></select></label><div id="themeSunFields" hidden><label>지역<select id="themeRegion"><option value="35.54,129.31">울산</option><option value="37.57,126.98">서울</option><option value="35.18,129.08">부산</option><option value="35.87,128.60">대구</option><option value="35.16,126.85">광주</option><option value="36.35,127.38">대전</option><option value="33.50,126.53">제주</option><option value="37.46,126.70">인천</option><option value="37.88,127.73">춘천</option></select></label><small>선택 지역의 태양 위치를 기기에서 계산합니다. 위치 권한은 필요하지 않습니다.</small></div><div id="themeTimeFields" hidden><label>야간 시작<input type="time" id="themeStart" value="19:00"></label><label>야간 종료<input type="time" id="themeEnd" value="07:00"></label></div><p class="muted" id="themeStatus"></p><small>테마는 이 브라우저에 저장됩니다. 금융 데이터에는 영향을 주지 않습니다.</small></div></div></div><div class="modal" id="helpModal"><div class="dialog" role="dialog" aria-modal="true" aria-labelledby="helpTitle"><div class="dialog-head"><h2 id="helpTitle">가계부 도움말</h2><footer><button class="secondary" data-close="helpModal">닫기</button></footer></div><div class="dialog-body"><p class="muted">궁금한 기능을 선택하면 사용 방법을 확인할 수 있습니다.</p><details class="help-section"><summary>처음 시작하기</summary><p>기본 설정에서 실제 현금 잔액, 급여일, 월급, 고정비와 생활예산을 입력하고 저장하세요. 급여일이 주말이면 직전 금요일로 계산합니다. 월급 변동은 적용 시작 월별로 등록할 수 있습니다.</p></details><details class="help-section"><summary>예상 흐름표</summary><p>현재 잔액과 앞으로 예정된 수입·지출을 바탕으로 월별 예상 현금을 계산합니다. 표의 월을 선택하면 해당 월의 상세 내역을 확인할 수 있습니다. 예상 금액은 실제 통장 잔액과 다를 수 있습니다.</p></details><details class="help-section"><summary>급여·고정비 완료 처리</summary><p>실제 급여가 들어오거나 고정비를 납부했을 때 해당 항목의 완료 처리를 이용하세요. 이미 잔액에 반영된 금액을 중복으로 입력하지 않도록 주의하세요.</p></details><details class="help-section"><summary>빚·저축·투자 및 예정 항목</summary><p>항목 추가에서 저축·투자 목표, 일회성 지출·수입, 반복 지출·수입을 등록할 수 있습니다. 기존 빚 항목은 유지됩니다. 반복 수입은 매월 입금액과 반복 개월 수, 예정일을 설정하고 해당 월만 완료 처리합니다. 계획 방식은 자동 추천, 월 납입액, 완료 월 또는 월별 직접 입력 중 가능한 방식을 선택하세요. 실제 입금·납부 시 V/X로 처리합니다.</p></details><details class="help-section"><summary>현재 잔액 갱신</summary><p>실제 통장 잔액이 앱과 다를 때 현재 잔액 갱신을 이용하세요. 이번 달 앞으로 사용할 예산만 입력하고 이미 지출한 금액은 다시 차감하지 마세요.</p></details><details class="help-section"><summary>가계부 입력</summary><p>가계부 달력에서 날짜를 선택하고 수입·지출 입력을 누르세요. 금액, 결제수단, 사용 예산과 내용을 입력합니다. 체크카드·계좌·현금 지출은 현재 잔액에 반영되고 신용카드는 청구월 상환 예정액에 반영됩니다. 날짜별 내역의 수정 버튼으로 기존 거래를 변경할 수 있습니다. 금액 수정은 차액만 반영합니다.</p></details><details class="help-section"><summary>신용카드·후불 교통비</summary><p>신용카드는 청구 마감일에 따라 다음 달 또는 다다음 달 상환 예정입니다. 후불 교통비는 다음 달 납부 예정입니다. 실제 납부 후 카드별 완료 처리하세요. 완료된 거래를 수정하거나 삭제하려면 먼저 상환을 취소하세요.</p></details><details class="help-section"><summary>카드·계좌 등록 및 결제일</summary><p>카드·계좌 관리에서 이름과 종류를 등록하세요. 신용카드는 결제일, 전월 청구 마감일, 출금 계좌를 선택할 수 있습니다. 출금 계좌는 먼저 등록하고 저장하세요. 마감일 이후 사용액은 다다음 달에 배정됩니다. 기존 거래의 청구월은 자동 변경되지 않으며 카드사의 실제 청구서와 비교해야 합니다.</p></details><details class="help-section"><summary>개별 잔액 및 계좌 간 이체</summary><p>계좌·현금·체크카드에 개별 잔액을 선택적으로 입력할 수 있습니다. 지정 거래와 카드 상환 및 내부 이체만 반영하는 참고용 잔액이며 급여·고정비 등 다른 항목은 자동 배분되지 않습니다. 동일 계좌와 체크카드를 중복 설정하지 마세요. 내부 이체는 통합 잔액과 수입·지출 통계를 변경하지 않습니다.</p></details><details class="help-section"><summary>카드·계좌별 통계</summary><p>통계 탭에서 급여일 기준 기간의 가계부 거래를 결제수단별로 확인합니다. 미지정 및 삭제된 결제수단 거래도 집계합니다. 카드 대금 납부와 내부 이체는 중복 집계하지 않습니다.</p></details><details class="help-section"><summary>생활예산·용돈</summary><p>기본 설정에서 생활예산을 추가하거나 수정하세요. 교통비는 기본 항목입니다. 용돈 추천은 예정 수입에서 고정비·생활예산·빚·목표 등을 뺀 금액의 40%, 최대 30만 원을 1만 원 단위로 계산합니다.</p></details><details class="help-section"><summary>비상금 관리</summary><p>비상금 입금은 현금 잔액을 줄이고 출금은 늘립니다. 비상금 이동은 일반 수입·지출 통계에 포함되지 않습니다.</p></details><details class="help-section"><summary>월간 통계</summary><p>급여일 기준으로 등록 거래와 완료된 급여·고정비·항목을 집계합니다. 급여일 미설정 시 매월 1일 기준입니다. 카테고리별 지출과 최근 6개월 비교를 확인하고 CSV로 저장할 수 있습니다.</p></details><details class="help-section"><summary>계정 및 기기 동기화</summary><p>같은 이메일 계정으로 로그인하면 PC와 휴대폰에서 데이터를 동기화할 수 있습니다. 상단 저장 상태를 확인하세요. 인터넷 연결이 끊기면 재연결 후 동기화를 확인하고, 다른 기기 변경 충돌 안내가 나오면 어느 데이터를 유지할지 신중히 선택하세요.</p></details><details class="help-section"><summary>백업 및 복원</summary><p>백업 파일 저장으로 JSON 파일을 보관하세요. 백업 불러오기는 현재 계정의 데이터를 파일 내용으로 교체하므로 먼저 현재 데이터를 백업하세요. 백업 파일에는 금융 정보가 포함되므로 안전하게 보관하세요.</p></details><details class="help-section"><summary>비밀번호 찾기</summary><p>로그인 화면에서 이메일을 입력하고 비밀번호 찾기를 누르세요. 받은 재설정 메일을 이용해 새 비밀번호를 설정합니다. 비밀번호는 영문과 숫자를 포함한 8자리 이상입니다.</p></details></div></div></div><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<div class="modal" id="autoInboxModal"><div class="dialog" role="dialog" aria-modal="true" aria-labelledby="autoInboxTitle"><div class="dialog-head"><h2 id="autoInboxTitle">자동입력 대기 거래</h2><footer><button class="secondary" data-close="autoInboxModal">닫기</button></footer></div><p id="autoInboxStatus" role="status"></p><div id="autoInboxRows"></div></div></div><div class="modal" id="categoryRulesModal"><div class="dialog" role="dialog" aria-modal="true" aria-labelledby="categoryRulesTitle"><div class="dialog-head"><h2 id="categoryRulesTitle">자동 분류 규칙</h2><footer><button class="secondary" data-close="categoryRulesModal">취소</button><button id="categoryRulesSave">저장</button></footer></div><div class="dialog-body"><p class="muted">가맹점 키워드와 생활예산을 연결합니다. 카드번호 등 개인정보는 입력하지 마세요. 실제 자동입력은 검증 후 활성화됩니다.</p><div id="categoryRulesRows"></div><button class="secondary" id="categoryRulesAdd">+ 규칙 추가</button></div></div></div><div class="modal" id="paymentMethodsModal"><div class="dialog" role="dialog" aria-modal="true" aria-labelledby="paymentMethodsTitle"><div class="dialog-head"><h2 id="paymentMethodsTitle">카드 · 계좌 관리</h2><footer><button class="secondary" data-close="paymentMethodsModal">취소</button><button id="paymentMethodsSave">저장</button></footer></div><div class="dialog-body"><p class="muted">사용하는 카드와 계좌를 등록하세요. 현재는 이름과 종류만 관리하며 기존 잔액 및 거래 계산에는 영향을 주지 않습니다. 카드번호나 계좌번호는 입력하지 마세요.</p><div id="paymentMethodsRows"></div><button class="secondary" id="paymentMethodsAdd">+ 결제수단 추가</button></div></div></div><div class="modal" id="themeModal"><div class="dialog" role="dialog" aria-modal="true" aria-labelledby="themeTitle"><div class="dialog-head"><h2 id="themeTitle">배경색 및 테마 설정</h2><footer><button class="secondary" id="themeClose">닫기</button><button id="themeSave">저장</button></footer></div><div class="dialog-body theme-form"><div id="themePresets" class="theme-grid"></div><label>사용자 지정 배경색<input type="color" id="themeCustom" value="#f4f7fb"></label><label>화면 모드<select id="themeMode"><option value="light">라이트</option><option value="dark">다크</option><option value="sun">일출·일몰 자동</option><option value="time">시간 지정 자동</option></select></label><div id="themeSunFields" hidden><label>지역<select id="themeRegion"><option value="35.54,129.31">울산</option><option value="37.57,126.98">서울</option><option value="35.18,129.08">부산</option><option value="35.87,128.60">대구</option><option value="35.16,126.85">광주</option><option value="36.35,127.38">대전</option><option value="33.50,126.53">제주</option><option value="37.46,126.70">인천</option><option value="37.88,127.73">춘천</option></select></label><small>선택 지역의 태양 위치를 기기에서 계산합니다. 위치 권한은 필요하지 않습니다.</small></div><div id="themeTimeFields" hidden><label>야간 시작<input type="time" id="themeStart" value="19:00"></label><label>야간 종료<input type="time" id="themeEnd" value="07:00"></label></div><p class="muted" id="themeStatus"></p><small>테마는 이 브라우저에 저장됩니다. 금융 데이터에는 영향을 주지 않습니다.</small></div></div></div><div class="modal" id="helpModal"><div class="dialog" role="dialog" aria-modal="true" aria-labelledby="helpTitle"><div class="dialog-head"><h2 id="helpTitle">가계부 도움말</h2><footer><button class="secondary" data-close="helpModal">닫기</button></footer></div><div class="dialog-body">
+<details class="help-section" open><summary>홈과 생활비</summary><p>홈 오른쪽 위 +에서 표시할 카드를 고르세요. 고정비 카드를 누르면 항목을 추가하고 납부를 체크할 수 있습니다. 생활비 카드에서 예산과 집계 시작일·종료일을 설정하세요. 이 기간에 가계부의 생활비 대분류와 소분류에 입력한 지출이 집계됩니다.</p></details>
+<details class="help-section"><summary>가계부와 카테고리</summary><p>달력에서 빈 날짜를 누르면 거래 입력이 열립니다. 기록이 있는 날짜를 누르면 아래에 내역이 펼쳐지고, 한 번 더 누르면 상세창이 열립니다. 설정 메뉴 옆 아이콘에서 카테고리를 만들거나 삭제할 수 있습니다. 후불 카드 소분류에는 다음 달 출금일을 지정할 수 있습니다.</p></details>
+<details class="help-section"><summary>월별 예산과 입출금 예정 항목</summary><p>월별 예산을 한 번 누르면 수입·지출 합계, 두 번 누르면 상세 예산이 나옵니다. 입출금 예정 항목에서 체크 버튼으로 실제 입출금을 반영하면 가계부에 기록됩니다. 진행 상황을 홈에 표시하려면 홈 오른쪽 위 +에서 해당 항목을 추가하세요.</p></details>
+<details class="help-section"><summary>트리머니</summary><p>여행·적금·기타 중 분류를 고르고 이름과 목표액을 정하세요. 입금일, 금액, 카드·계좌를 기록하면 가계부에 지출로 표시됩니다. 트리머니와 달력에서 이 기록을 수정하거나 삭제할 수 있습니다. 목표를 삭제해도 지금까지의 저축 기록은 가계부에 남습니다. 목표를 달성하면 완료 그림을 PNG로 저장할 수 있습니다.</p></details>
+<details class="help-section"><summary>설정과 백업</summary><p>오른쪽 위 메뉴에서 설정을 열면 백업 파일 저장·불러오기, 자동 분류 규칙, 자동입력 대기 거래를 이용할 수 있습니다. 일반 메뉴에는 계정, 카드·계좌 관리, 배경색·테마 설정이 있습니다.</p></details>
+<details class="help-section"><summary>통계</summary><p>월이나 직접 선택한 기간의 수입·지출을 비교할 수 있습니다. 필요하면 조회 결과를 CSV로 저장하세요.</p></details>
+</div></div></div><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
 <script>
 'use strict';
 const KEY='moneybook_dev_personal_cash_plan_v1';
@@ -534,7 +545,7 @@ function homeDisplayOptions(){
   const options=[
     ['emergency','비상금',emergencySaved()],
     ['fixed','고정비',fixedRemaining(month)],
-    ['living','생활비',livingBudget(month)-livingSpent(month)],
+    ['living','생활비',livingBudget(month)-homeLivingSpent()],
     ['credit','이번 달 신용카드 사용액',ledger.credit]
   ];
   for(const item of state.items){
@@ -609,7 +620,25 @@ $('saveHomeFixed').onclick=()=>{
   if(state.currentRemaining)state.currentRemaining.fixed=fixedRemaining(state.currentRemaining.month);
   if(saveDestructiveChange(previous))closeModal($('homeFixedEditModal'));
 }
+function livingPeriod(){
+  const saved=state.settings.livingPeriod;
+  return saved?.from&&saved?.to?{from:saved.from,to:saved.to}:defaultLivingPeriod();
+}
+function defaultLivingPeriod(){
+  const {start,end}=statsPeriod(todayMonth());
+  return {from:start,to:end};
+}
+function homeLivingSpent(){
+  const {from,to}=livingPeriod();
+  return (state.ledgerEntries||[]).filter(entry=>entry.type==='expense'&&entry.date>=from&&entry.date<=to&&isLivingCategory(entry))
+    .reduce((sum,entry)=>sum+nonneg(entry.amount),0);
+}
+function setLivingPeriodInputs({from,to}){
+  $('livingFrom').value=from;$('livingTo').value=to;
+}
+$('livingThisMonth').onclick=()=>setLivingPeriodInputs(defaultLivingPeriod());
 function openLivingBudget(){
+  setLivingPeriodInputs(livingPeriod());
   $('livingBudget').value=formatMoneyInput(livingBudget(todayMonth()));
   openProtectedModal('livingModal');
 }
@@ -617,6 +646,11 @@ $('saveLivingBudget').onclick=()=>{
   const raw=readMoneyInput($('livingBudget')),amount=Number(raw);
   if(!raw||!Number.isSafeInteger(amount)||amount<0){alert('0원 이상의 금액을 입력해 주세요.');return;}
   const previous=JSON.parse(JSON.stringify(state));
+  const from=$('livingFrom').value,to=$('livingTo').value;
+  if(!from||!to||from>to){alert('집계 시작일과 종료일을 확인해 주세요.');return;}
+  const defaults=defaultLivingPeriod();
+  if(from===defaults.from&&to===defaults.to)delete state.settings.livingPeriod;
+  else state.settings.livingPeriod={from,to};
   (state.settings.livingBudgets??={})[todayMonth()]=amount;
   if(saveDestructiveChange(previous))closeModal($('livingModal'));
 };
@@ -631,8 +665,9 @@ function renderHome(){
   const month=todayMonth();
   $('homeExtraRows').innerHTML=rows.map(([id,label,amount])=>{
     if(id==='fixed'||id==='living'){
-      const total=id==='fixed'?fixedTotal():livingBudget(month),used=id==='fixed'?fixedPaidTotal(month):livingSpent(month);
-      return `<button type="button" class="panel home-card home-budget" data-home-budget="${id}"><span class="line"><strong>${label}</strong><strong>${formatSigned(amount)}</strong></span>${budgetProgress(used,total,id==='living')}<span class="line"><span>${id==='fixed'?'납부':'사용'} ${won(used)}</span><span>남음 ${formatSigned(amount)}</span></span></button>`;
+      const total=id==='fixed'?fixedTotal():livingBudget(month),used=id==='fixed'?fixedPaidTotal(month):homeLivingSpent();
+      const period=id==='living'?livingPeriod():null;
+      return `<button type="button" class="panel home-card home-budget" data-home-budget="${id}"><span class="line"><strong>${label}</strong><strong>${formatSigned(amount)}</strong></span>${period?`<small class="muted">${statsDateLabel(period.from)} ~ ${statsDateLabel(period.to)}</small>`:''}${budgetProgress(used,total,id==='living')}<span class="line"><span>${id==='fixed'?'납부':'사용'} ${won(used)}</span><span>남음 ${formatSigned(amount)}</span></span></button>`;
     }
     if(id.startsWith('plan:')){
       const item=state.items.find(row=>row.id===id.slice(5));
@@ -792,17 +827,7 @@ function renderItems(){
 function addFixedRow(name='',amount='',detailId=''){let row=document.createElement('div');row.className='fixed-row';row.dataset.detailId=detailId;row.innerHTML=`<input class="fixed-name" maxlength="60" placeholder="고정비 이름 입력" value="${esc(name)}"><input class="fixed-amount" type="text" inputmode="numeric" data-money-input placeholder="금액" value="${formatMoneyInput(amount===''?'':nonneg(amount))}"><button class="danger" type="button">삭제</button>`;row.querySelector('button').onclick=()=>{row.remove();updateFixedTotalPreview()};row.querySelectorAll('input').forEach(el=>el.addEventListener('input',()=>{updateFixedTotalPreview()}));$('fixedRows').appendChild(row);updateFixedTotalPreview()}
 function readFixedRows(){return [...$('fixedRows').querySelectorAll('.fixed-row')].map(row=>({id:row.dataset.detailId,name:row.querySelector('.fixed-name').value.trim(),raw:readMoneyInput(row.querySelector('.fixed-amount')),amount:nonneg(readMoneyInput(row.querySelector('.fixed-amount')))})).filter(x=>x.name||x.raw)}
 function updateFixedTotalPreview(){if(!$('fixedTotalPreview'))return;$('fixedTotalPreview').textContent=won(readFixedRows().reduce((a,b)=>a+b.amount,0))}
-function openSettings(){
-  $('sPayday').value=state.settings.payday??'';
-  openProtectedModal('settingsModal');
-}
-function saveSettings(){
-  const day=$('sPayday').value.trim();
-  if(day&&(!Number.isInteger(Number(day))||Number(day)<1||Number(day)>31)){alert('급여일은 1~31 사이의 날짜로 입력해 주세요.');return;}
-  const previous=JSON.parse(JSON.stringify(state));
-  state.settings.payday=day?Number(day):null;
-  if(saveDestructiveChange(previous))closeModal($('settingsModal'));
-}
+function openSettings(){openProtectedModal('settingsModal');}
 $('homeSettingsBtn').onclick=()=>{
   homeDisplayDraft=readHomeDisplay();
   renderHomeDisplaySettings();
@@ -930,7 +955,7 @@ async function initCloud(){
 }
 $('sendSyncLinkBtn').onclick=sendSyncLink;$('verifySyncCodeBtn').onclick=verifySyncCode;$('verifySyncLinkBtn').onclick=verifySyncLink;$('syncNowBtn').onclick=async()=>{if(cloudBusy)return;deferredConflictRevision=null;const b=$('syncNowBtn');b.disabled=true;b.textContent='동기화 중…';try{await syncCloud()}finally{b.disabled=false;b.textContent='지금 동기화'}};$('signOutBtn').onclick=async()=>{if(cloudDirty){await syncCloud();if(cloudDirty){syncStatus('저장되지 않은 변경이 있습니다. 동기화를 다시 시도해 주세요.');return}}explicitSignOut=true;let {error}=await cloudClient.auth.signOut();if(error){explicitSignOut=false;syncStatus('로그아웃 오류: '+error.message);return;}await setCloudUser(null)};
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){renderSalaryReceipt();syncCloud()}});window.addEventListener('focus',renderSalaryReceipt);setInterval(renderSalaryReceipt,60000);window.addEventListener('offline',()=>syncStatus('인터넷 연결 끊김 · 연결 복구 후 자동 동기화'));window.addEventListener('online',()=>syncCloud());setInterval(()=>{if(!document.hidden)syncCloud()},15000);
-$('settingsBtn').onclick=openSettings;$('saveSettingsBtn').onclick=saveSettings;
+$('settingsBtn').onclick=openSettings;
 $('salaryCheckMonth').value=state.settings.baseMonth;$('salaryCheckMonth').onchange=renderSalaryReceipt;
 $('saveReceiptBtn').onclick=saveReceipt;
 $('emergencyManageBtn').onclick=openEmergency;
@@ -1067,6 +1092,8 @@ window.addEventListener('beforeunload',e=>{if([...document.querySelectorAll('.mo
 let ledgerSelectedDate=new Date().toLocaleDateString('en-CA'),ledgerViewedMonth=todayMonth();
 const pages={home:['homePage','homeTab'],asset:['assetPage','assetTab'],ledger:['ledgerPage','ledgerTab'],stats:['statsPage','statsTab'],tree:['treePage','treeTab']};
 function showPage(page){
+  $('homeSettingsBtn').hidden=page!=='home';
+  $('ledgerSettingsBtn').hidden=page!=='ledger';
   for(const [name,[panel,tab]] of Object.entries(pages)){
     $(panel).hidden=name!==page;
     $(tab).classList.toggle('active',name===page);
@@ -1092,9 +1119,9 @@ function plannedLedgerEntries(){
   return entries;
 }
 function treeLedgerEntries(){
-  return treeGoals().flatMap(goal=>goal.deposits.map(row=>({
+  return allTreeGoals().flatMap(goal=>goal.deposits.map(row=>({
     source:'tree',goalId:goal.id,id:row.id,date:row.date,type:'expense',
-    amount:nonneg(row.amount),memo:goal.name,categoryName:'트리머니'
+    amount:nonneg(row.amount),memo:goal.name,categoryName:'트리머니',paymentMethodName:row.card||''
   })));
 }
 function calendarLedgerEntries(month){
@@ -1424,6 +1451,14 @@ function treeGoals(){
     deposits:(Array.isArray(goal.deposits)?goal.deposits:[]).map((row,position)=>({...row,id:row.id||'legacy-deposit-'+position,date:row.date||row.month+'-01'}))
   }));
 }
+function archivedTreeGoals(){
+  const archived=state.settings.archivedTreeMoneyGoals;
+  return Array.isArray(archived)?archived:[];
+}
+function allTreeGoals(){return [...treeGoals(),...archivedTreeGoals()];}
+function writableTreeGoal(goalId){
+  return writableTreeGoals().find(goal=>goal.id===goalId)||archivedTreeGoals().find(goal=>goal.id===goalId);
+}
 function writableTreeGoals(){
   state.settings.treeMoneyGoals=treeGoals();
   delete state.settings.treeMoney;
@@ -1568,13 +1603,20 @@ function renderTreeMoney(){
   $('treePicture').setAttribute('aria-label',theme.stages[stage]);
   paintTree($('treePicture'),stage,null,goal?.kind);
   $('treeProgress').innerHTML=goal?budgetProgress(total,goal.target):'';
+  $('deleteTreeGoal').hidden=!goal;
   $('addTreeSavings').hidden=!goal||Boolean(goal.completedMonth);
   $('downloadTree').hidden=!goal?.completedMonth;
   $('treeHistoryPanel').hidden=!goal;
+  const cards=new Map();
+  for(const deposit of goal?.deposits||[]){
+    const key=deposit.card||'미지정';
+    cards.set(key,(cards.get(key)||0)+nonneg(deposit.amount));
+  }
+  $('treeCardTotals').innerHTML=[...cards].map(([name,total])=>`<div class="line"><span>${esc(name)}</span><b>${won(total)}</b></div>`).join('');
   $('treeHistory').innerHTML=goal?treeMonths(goal).reverse().map(([month,rows])=>{
     const sum=rows.reduce((value,row)=>value+nonneg(row.amount),0);
     const openKey=goal.id+':'+month;
-    return `<details class="tree-month" data-tree-month="${esc(openKey)}" ${openTreeMonths.has(openKey)?'open':''}><summary>${monthName(month)} · ${won(sum)}</summary>${rows.map(row=>`<div class="line tree-deposit"><span>${statsDateLabel(row.date)}</span><b>${won(row.amount)}</b><div>${treeRecordButtons(goal.id,row.id)}</div></div>`).join('')||'기록 없음'}</details>`;
+    return `<details class="tree-month" data-tree-month="${esc(openKey)}" ${openTreeMonths.has(openKey)?'open':''}><summary>${monthName(month)} · ${won(sum)}</summary>${rows.map(row=>`<div class="line tree-deposit"><span>${statsDateLabel(row.date)}${row.card?' · '+esc(row.card):''}</span><b>${won(row.amount)}</b><div>${treeRecordButtons(goal.id,row.id)}</div></div>`).join('')||'기록 없음'}</details>`;
   }).join(''):'';
   $('treeHistory').querySelectorAll('[data-tree-month]').forEach(details=>details.ontoggle=()=>{
     const key=details.dataset.treeMonth;
@@ -1584,6 +1626,15 @@ function renderTreeMoney(){
 }
 $('treeTab').onclick=()=>showPage('tree');
 $('treeGoals').onchange=()=>{chosenTreeGoal=$('treeGoals').value;renderTreeMoney();};
+$('deleteTreeGoal').onclick=()=>{
+  if(!accountReady)return;
+  const goal=currentTreeGoal();
+  if(!goal||!confirm(`‘${goal.name}’ 목표를 삭제할까요? 기존 저축 기록은 가계부에 남습니다.`))return;
+  const previous=JSON.parse(JSON.stringify(state));
+  state.settings.treeMoneyGoals=writableTreeGoals().filter(row=>row.id!==goal.id);
+  if(goal.deposits.length)(state.settings.archivedTreeMoneyGoals??=[]).push(goal);
+  saveDestructiveChange(previous);
+};
 $('createTreeGoal').onclick=()=>{
   $('treeGoalKind').value='travel';$('treeGoalName').value='';$('treeGoalAmount').value='';openProtectedModal('treeGoalModal');
 };
@@ -1597,19 +1648,22 @@ $('saveTreeGoal').onclick=()=>{
   if(saveDestructiveChange(previous))closeModal($('treeGoalModal'));
 };
 function openTreeDeposit(goalId,depositId=''){
-  const goal=treeGoals().find(row=>row.id===goalId),deposit=goal?.deposits.find(row=>row.id===depositId);
+  const goal=(depositId?allTreeGoals():treeGoals()).find(row=>row.id===goalId),deposit=goal?.deposits.find(row=>row.id===depositId);
   if(!goal||(depositId?!deposit:goal.completedMonth))return;
   treeEdit={goalId,depositId};
   $('treeDepositDate').min=goal.start+'-01';
   $('treeDepositDate').value=deposit?.date||statsDate(new Date());
   $('treeDepositAmount').value=deposit?formatMoneyInput(deposit.amount):'';
+  $('treeDepositCard').value=deposit?.card||'';
+  const options=new Set([...(state.paymentMethods||[]).map(row=>row.name),...allTreeGoals().flatMap(row=>row.deposits.map(item=>item.card))].filter(Boolean));
+  $('treeDepositCards').replaceChildren(...[...options].map(name=>new Option(name,name)));
   $('treeDepositName').textContent=goal.name;
   openProtectedModal('treeDepositModal');
 }
 $('addTreeSavings').onclick=()=>openTreeDeposit(currentTreeGoal()?.id);
 $('saveTreeSavings').onclick=()=>{
   if(!accountReady||!treeEdit)return;
-  const goal=treeGoals().find(row=>row.id===treeEdit.goalId),deposit=goal?.deposits.find(row=>row.id===treeEdit.depositId);
+  const goal=(treeEdit.depositId?allTreeGoals():treeGoals()).find(row=>row.id===treeEdit.goalId),deposit=goal?.deposits.find(row=>row.id===treeEdit.depositId);
   if(!goal||(treeEdit.depositId?!deposit:goal.completedMonth))return;
   const input=$('treeDepositDate'),date=input.value,amount=Number(readMoneyInput($('treeDepositAmount')));
   const original=nonneg(deposit?.amount);
@@ -1621,8 +1675,8 @@ $('saveTreeSavings').onclick=()=>{
   const delta=cashApplied?original-amount:0;
   if(delta<0&&state.settings.balance+delta<0){alert('현재 잔액보다 저축 금액이 큽니다.');return;}
   const previous=JSON.parse(JSON.stringify(state));
-  const updated=writableTreeGoals().find(row=>row.id===goal.id);
-  const entry={id:deposit?.id||id(),date,amount,cashApplied};
+  const updated=writableTreeGoal(goal.id);
+  const entry={id:deposit?.id||id(),date,amount,cashApplied,card:$('treeDepositCard').value.trim()};
   if(deposit)updated.deposits=updated.deposits.map(row=>row.id===deposit.id?entry:row);
   else updated.deposits.push(entry);
   refreshTreeCompletion(updated);
@@ -1632,10 +1686,10 @@ $('saveTreeSavings').onclick=()=>{
 };
 function deleteTreeDeposit(goalId,depositId){
   if(!accountReady)return;
-  const goal=treeGoals().find(row=>row.id===goalId),deposit=goal?.deposits.find(row=>row.id===depositId);
+  const goal=(depositId?allTreeGoals():treeGoals()).find(row=>row.id===goalId),deposit=goal?.deposits.find(row=>row.id===depositId);
   if(!deposit||!confirm(`${goal.name} 입금 기록을 삭제할까요?`))return;
   const previous=JSON.parse(JSON.stringify(state));
-  const updated=writableTreeGoals().find(row=>row.id===goalId);
+  const updated=writableTreeGoal(goalId);
   updated.deposits=updated.deposits.filter(row=>row.id!==depositId);
   refreshTreeCompletion(updated);
   if(deposit.cashApplied===true){syncAnchor();state.settings.balance+=nonneg(deposit.amount);}
