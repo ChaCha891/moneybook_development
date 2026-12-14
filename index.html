@@ -201,6 +201,21 @@ html[data-night=true] .calendar-day.saturday .calendar-day-heading,html[data-nig
 .settings-actions{display:grid;gap:8px}
 .settings-actions button{text-align:left}
 .living-dates{margin:10px 0}
+</style><style>
+.expense-chart{display:grid;grid-template-columns:minmax(220px,310px) minmax(0,1fr);align-items:center;gap:20px}
+.expense-wheel{width:100%;max-width:310px;aspect-ratio:1;border-radius:50%;justify-self:center}
+.expense-choice{display:flex;justify-content:space-between;align-items:center;width:100%;gap:10px;text-align:left;margin:3px 0}
+.expense-choice[aria-pressed=true]{outline:2px solid var(--blue);outline-offset:-2px}
+.expense-choice small{color:var(--muted)}
+.expense-label{display:flex;align-items:center;gap:7px;overflow-wrap:anywhere}
+.expense-label i{flex:none;width:10px;height:10px;border-radius:50%}
+.expense-subcategories{padding:0 10px 8px}
+.stats-shortcuts{display:grid;gap:8px;margin:14px 0}
+.stats-shortcuts button{text-align:left;min-height:43px}
+.stats-comparison-row{margin:10px 0 18px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.stats-comparison-bar{height:7px;background:var(--soft);border-radius:6px;overflow:hidden}
+.stats-comparison-bar span{display:block;height:100%}
+@media(max-width:640px){.expense-chart{grid-template-columns:1fr;gap:14px}.expense-wheel{width:min(100%,270px)}}
 </style></head>
 <body><div id="startupScreen" role="status" aria-label="가계부를 불러오는 중">
 <img src="./treemoney-192.png" width="112" height="112" alt=""><p aria-hidden="true">가계부를 불러오는중<span class="loader-dots"><span>.</span><span>.</span><span>.</span></span></p></div><div class="test-banner">개발 전용 · 테스트 데이터 사용</div><section id="accountGate" class="wrap"><h1>트리머니가계부</h1><p id="gateMessage">로그인 확인 중…</p><div id="gateMount"></div></section><main class="wrap" id="privateMain" hidden>
@@ -227,7 +242,8 @@ html[data-night=true] .calendar-day.saturday .calendar-day-heading,html[data-nig
 <div class="calendar-header"><button class="secondary" id="ledgerPrev" aria-label="이전 달">‹</button>
 <button class="ghost" id="ledgerMonthButton" aria-label="달력 연월 선택"></button>
 <button class="secondary" id="ledgerNext" aria-label="다음 달">›</button></div>
-<div class="ledger-calendar" id="ledgerCalendar"></div></section><section class="panel" id="ledgerInline" hidden><div class="head"><h2 id="ledgerInlineTitle"></h2><button id="ledgerInlineAdd">+ 입출금 입력</button></div><div id="ledgerInlineEntries"></div></section></div><div id="statsPage" hidden><section class="panel"><div class="head"><h2>월간 수입·지출 통계 <span id="statsPeriod" style="display:inline-block;font-size:.72em;color:var(--blue);margin-left:8px"></span></h2><div class="ledger-controls"><button class="secondary" id="statsPrev">◀</button><input type="month" lang="ko-KR" id="statsMonth" aria-label="통계 조회 월"><button class="secondary" id="statsNext">▶</button><button class="secondary" id="statsRangeBtn">기간 선택</button><button class="secondary" id="statsResetRange">이번 달</button><button id="statsCsv" type="button">CSV 저장</button></div></div><div class="ledger-summary"><div class="card"><label>총수입</label><strong class="positive" id="statsIncome"></strong></div><div class="card"><label>총지출</label><strong class="negative" id="statsExpense"></strong></div><div class="card"><label>수입 − 지출</label><strong id="statsNet"></strong></div></div><p id="statsChange" class="muted"></p></section><section class="panel"><h2>카테고리별 지출</h2><div id="statsPie" style="display:flex;flex-wrap:wrap;gap:20px;align-items:center"></div></section><section class="panel"><h2>카드 · 계좌별 거래 통계</h2><p class="muted">가계부에 등록된 거래만 집계합니다. 선택한 조회 기간을 적용하며 카드 대금 납부는 중복 집계하지 않습니다.</p><div id="statsPaymentMethods"></div></section><section class="panel" id="statsTrendPanel"><h2>최근 6개월 수입·지출 비교</h2><p class="muted">수입과 지출의 월별 합계</p><div id="statsTrend"></div></section><div class="notice">등록된 거래와 완료된 급여·고정비·항목만 집계합니다. 카드와 후불 교통비는 사용일 기준이며 납부 시 중복 집계하지 않습니다. 비상금 이동은 제외합니다. 완료 날짜가 없는 과거 기록은 해당 통계 기간 시작일로 처리합니다. 과거 고정비 금액 및 삭제된 항목의 종류가 저장되지 않은 경우 정확한 복원이 제한됩니다.</div></div><section id="treePage" hidden aria-label="트리머니">
+<div class="ledger-calendar" id="ledgerCalendar"></div></section><section class="panel" id="ledgerInline" hidden><div class="head"><h2 id="ledgerInlineTitle"></h2><button id="ledgerInlineAdd">+ 입출금 입력</button></div><div id="ledgerInlineEntries"></div></section></div><div id="statsPage" hidden><section class="panel"><div class="head"><h2>월간 수입·지출 통계 <span id="statsPeriod" style="display:inline-block;font-size:.72em;color:var(--blue);margin-left:8px"></span></h2><div class="ledger-controls"><button class="secondary" id="statsPrev">◀</button><input type="month" lang="ko-KR" id="statsMonth" aria-label="통계 조회 월"><button class="secondary" id="statsNext">▶</button><button class="secondary" id="statsRangeBtn">기간 선택</button><button class="secondary" id="statsResetRange">이번 달</button><button id="statsCsv" type="button">CSV 저장</button></div></div><div class="ledger-summary"><div class="card"><label>총수입</label><strong class="positive" id="statsIncome"></strong></div><div class="card"><label>총지출</label><strong class="negative" id="statsExpense"></strong></div><div class="card"><label>수입 − 지출</label><strong id="statsNet"></strong></div></div><p id="statsChange" class="muted"></p></section><section class="panel"><h2>카테고리별 지출</h2><div id="statsPie" class="expense-chart"></div></section>
+<div class="stats-shortcuts"><button class="secondary" id="openStatsPayment">카드 · 계좌별 거래 통계</button><button class="secondary" id="openStatsCompare">수입지출 비교</button></div><div class="notice">등록된 거래와 완료된 급여·고정비·항목만 집계합니다. 카드와 후불 교통비는 사용일 기준이며 납부 시 중복 집계하지 않습니다. 비상금 이동은 제외합니다. 완료 날짜가 없는 과거 기록은 해당 통계 기간 시작일로 처리합니다. 과거 고정비 금액 및 삭제된 항목의 종류가 저장되지 않은 경우 정확한 복원이 제한됩니다.</div></div><section id="treePage" hidden aria-label="트리머니">
   <section class="panel tree-panel"><div class="actions tree-picker"><select id="treeGoals" aria-label="저축 목표" hidden></select><button id="createTreeGoal" class="secondary">+ 목표 만들기</button><button id="deleteTreeGoal" class="danger" hidden>목표 삭제</button></div><details id="treeScene" open><summary>목표 진행률</summary>
     <div class="tree-heading"><div><h2 id="treeTitle">트리머니</h2><p id="treeProgressLabel" class="muted">저축 목표를 만들어 나무를 키워보세요.</p></div><strong id="treeStage"></strong></div>
     <canvas id="treePicture" width="600" height="380" role="img" aria-label="아직 씨앗을 심지 않은 땅">트리머니 나무</canvas>
@@ -238,7 +254,9 @@ html[data-night=true] .calendar-day.saturday .calendar-day-heading,html[data-nig
 </section></main>
 <div class="modal" id="treeGoalModal"><div class="dialog" aria-labelledby="treeGoalTitle"><div class="dialog-head"><h2 id="treeGoalTitle">저축 목표 설정</h2><footer><button class="secondary" data-close="treeGoalModal">닫기</button><button id="saveTreeGoal">확인</button></footer></div><div class="dialog-body fields"><div class="field"><label for="treeGoalKind">분류</label><select id="treeGoalKind"><option value="travel">여행</option><option value="savings">적금</option><option value="other">기타</option></select></div><div class="field"><label for="treeGoalName">목표 이름</label><input id="treeGoalName" maxlength="40" placeholder="예: 여행 적금"></div><div class="field"><label for="treeGoalAmount">목표 금액</label><input id="treeGoalAmount" inputmode="numeric" data-money-input></div></div></div></div>
 <div class="modal" id="treeDepositModal"><div class="dialog" aria-labelledby="treeDepositTitle"><div class="dialog-head"><h2 id="treeDepositTitle">저축 기록</h2><footer><button class="secondary" data-close="treeDepositModal">닫기</button><button id="saveTreeSavings">저장</button></footer></div><div class="dialog-body fields"><div class="field"><label for="treeDepositDate">입금일</label><input id="treeDepositDate" type="date"></div><div class="field"><label for="treeDepositAmount">저축 금액</label><input id="treeDepositAmount" inputmode="numeric" data-money-input></div><div class="field full"><label for="treeDepositCard">입금한 카드·계좌</label><input id="treeDepositCard" list="treeDepositCards" maxlength="60" placeholder="직접 입력 또는 선택"><datalist id="treeDepositCards"></datalist></div><p class="field full muted" id="treeDepositName"></p></div></div></div>
-<div class="modal" id="flowDetailModal"><div class="dialog" role="dialog" aria-modal="true" aria-labelledby="flowDetailModalTitle"><div class="dialog-head"><h2 id="flowDetailModalTitle">월별 예산</h2><footer><button class="secondary" data-close="flowDetailModal">닫기</button></footer></div><div class="dialog-body"><div id="monthDetail"></div></div></div></div><div class="modal" id="ledgerDayModal"><div class="dialog" role="dialog" aria-modal="true" aria-labelledby="ledgerDayModalTitle"><div class="dialog-head"><h2 id="ledgerDayModalTitle">날짜별 내역</h2><footer><button class="secondary" data-close="ledgerDayModal">닫기</button></footer></div><div class="dialog-body"><div id="ledgerEntries"></div><button id="ledgerAdd">+ 수입·지출 입력</button></div></div></div><div class="modal" id="ledgerMonthModal"><div class="dialog" role="dialog" aria-modal="true" aria-labelledby="ledgerMonthModalTitle"><div class="dialog-head"><h2 id="ledgerMonthModalTitle">달력 이동</h2><footer><button class="secondary" data-close="ledgerMonthModal">닫기</button><button id="ledgerMonthApply">이동</button></footer></div><div class="dialog-body"><label for="ledgerMonth">연월</label><input type="month" id="ledgerMonth" lang="ko-KR"></div></div></div><div class="modal" id="statsRangeModal"><div class="dialog" role="dialog" aria-modal="true" aria-labelledby="statsRangeModalTitle"><div class="dialog-head"><h2 id="statsRangeModalTitle">통계 기간 선택</h2><footer><button class="secondary" data-close="statsRangeModal">닫기</button><button id="statsApplyRange">적용</button></footer></div><div class="dialog-body"><label for="statsFrom">시작일</label><input id="statsFrom" type="date"><label for="statsTo">종료일</label><input id="statsTo" type="date"><p id="statsRangeError" class="error" role="status"></p></div></div></div><div class="modal" id="ledgerModal"><div class="dialog"><div class="dialog-head"><h2>가계부 내역 입력</h2><footer><button class="secondary" data-close="ledgerModal">취소</button><button id="ledgerSave">저장</button></footer></div><div class="dialog-body"><div class="fields"><div class="field"><label for="lDate">날짜</label><input type="date" lang="ko-KR" id="lDate" aria-describedby="ledgerDateDisplay"><small id="ledgerDateDisplay"></small></div><div class="field"><label for="lType">구분</label><select id="lType"><option value="expense">지출</option><option value="income">수입</option></select></div><div class="field" id="lMethodWrap"><label for="lMethod">결제수단</label><select id="lMethod"><option value="debit">체크카드</option><option value="credit">신용카드</option><option value="postpaid">후불 교통카드</option></select></div><div class="field" id="lPaymentMethodWrap"><label for="lPaymentMethod">등록 카드 · 계좌</label><select id="lPaymentMethod"></select></div><div class="field"><label for="lAmount">금액</label><input type="text" inputmode="numeric" data-money-input id="lAmount"></div><div class="field" id="lCategoryWrap"><label for="lCategory">카테고리</label><select id="lCategory"></select></div><div class="field" id="lTransportWrap" style="display:none"><label for="lTransportType">교통비 구분</label><select id="lTransportType"><option value="fuel">기름값</option><option value="postpaid">후불 교통비</option></select></div><div class="field full"><label for="lMemo">내용</label><input id="lMemo" maxlength="120" placeholder="거래 내용 입력 (선택)"></div></div></div></div></div>
+<div class="modal" id="flowDetailModal"><div class="dialog" role="dialog" aria-modal="true" aria-labelledby="flowDetailModalTitle"><div class="dialog-head"><h2 id="flowDetailModalTitle">월별 예산</h2><footer><button class="secondary" data-close="flowDetailModal">닫기</button></footer></div><div class="dialog-body"><div id="monthDetail"></div></div></div></div><div class="modal" id="ledgerDayModal"><div class="dialog" role="dialog" aria-modal="true" aria-labelledby="ledgerDayModalTitle"><div class="dialog-head"><h2 id="ledgerDayModalTitle">날짜별 내역</h2><footer><button class="secondary" data-close="ledgerDayModal">닫기</button></footer></div><div class="dialog-body"><div id="ledgerEntries"></div><button id="ledgerAdd">+ 수입·지출 입력</button></div></div></div><div class="modal" id="ledgerMonthModal"><div class="dialog" role="dialog" aria-modal="true" aria-labelledby="ledgerMonthModalTitle"><div class="dialog-head"><h2 id="ledgerMonthModalTitle">달력 이동</h2><footer><button class="secondary" data-close="ledgerMonthModal">닫기</button><button id="ledgerMonthApply">이동</button></footer></div><div class="dialog-body"><label for="ledgerMonth">연월</label><input type="month" id="ledgerMonth" lang="ko-KR"></div></div></div><div class="modal" id="statsPaymentModal"><div class="dialog" aria-labelledby="statsPaymentTitle"><div class="dialog-head"><h2 id="statsPaymentTitle">카드 · 계좌별 거래 통계</h2><footer><button class="secondary" data-close="statsPaymentModal">닫기</button></footer></div><div class="dialog-body"><p id="statsPaymentPeriod" class="muted"></p><div id="statsPaymentMethods"></div></div></div></div>
+<div class="modal" id="statsCompareModal"><div class="dialog" aria-labelledby="statsCompareTitle"><div class="dialog-head"><h2 id="statsCompareTitle">수입지출 비교</h2><footer><button class="secondary" data-close="statsCompareModal">닫기</button></footer></div><div class="dialog-body"><div class="fields"><div class="field"><label for="statsCompareStart">시작 날짜</label><input id="statsCompareStart" type="date"></div><div class="field"><label for="statsCompareCount">비교 기간</label><select id="statsCompareCount"><option value="6">6개월</option><option value="12">12개월</option></select></div></div><p id="statsComparePeriod" class="muted"></p><div id="statsTrend"></div></div></div></div>
+<div class="modal" id="statsRangeModal"><div class="dialog" role="dialog" aria-modal="true" aria-labelledby="statsRangeModalTitle"><div class="dialog-head"><h2 id="statsRangeModalTitle">통계 기간 선택</h2><footer><button class="secondary" data-close="statsRangeModal">닫기</button><button id="statsApplyRange">적용</button></footer></div><div class="dialog-body"><label for="statsFrom">시작일</label><input id="statsFrom" type="date"><label for="statsTo">종료일</label><input id="statsTo" type="date"><p id="statsRangeError" class="error" role="status"></p></div></div></div><div class="modal" id="ledgerModal"><div class="dialog"><div class="dialog-head"><h2>가계부 내역 입력</h2><footer><button class="secondary" data-close="ledgerModal">취소</button><button id="ledgerSave">저장</button></footer></div><div class="dialog-body"><div class="fields"><div class="field"><label for="lDate">날짜</label><input type="date" lang="ko-KR" id="lDate" aria-describedby="ledgerDateDisplay"><small id="ledgerDateDisplay"></small></div><div class="field"><label for="lType">구분</label><select id="lType"><option value="expense">지출</option><option value="income">수입</option></select></div><div class="field" id="lMethodWrap"><label for="lMethod">결제수단</label><select id="lMethod"><option value="debit">체크카드</option><option value="credit">신용카드</option><option value="postpaid">후불 교통카드</option></select></div><div class="field" id="lPaymentMethodWrap"><label for="lPaymentMethod">등록 카드 · 계좌</label><select id="lPaymentMethod"></select></div><div class="field"><label for="lAmount">금액</label><input type="text" inputmode="numeric" data-money-input id="lAmount"></div><div class="field" id="lCategoryWrap"><label for="lCategory">카테고리</label><select id="lCategory"></select></div><div class="field" id="lTransportWrap" style="display:none"><label for="lTransportType">교통비 구분</label><select id="lTransportType"><option value="fuel">기름값</option><option value="postpaid">후불 교통비</option></select></div><div class="field full"><label for="lMemo">내용</label><input id="lMemo" maxlength="120" placeholder="거래 내용 입력 (선택)"></div></div></div></div></div>
 <div class="modal" id="ledgerCategoriesModal"><div class="dialog" aria-labelledby="ledgerCategoriesModalTitle"><div class="dialog-head"><h2 id="ledgerCategoriesModalTitle">카테고리 지정</h2><footer><button class="secondary" data-close="ledgerCategoriesModal">닫기</button><button id="saveLedgerCategory">저장</button></footer></div><div class="dialog-body"><div id="ledgerCategoryList"></div><div class="fields">
 <div class="field"><label for="categoryParent">대분류</label><select id="categoryParent"></select></div>
 <div class="field" id="categoryParentNameField"><label for="categoryParentName">새 대분류 이름</label><input id="categoryParentName" maxlength="40"></div>
@@ -913,7 +931,7 @@ async function setCloudUser(user){
  state=makeDefault();state.allowanceOverrides={};state.fixedDetails=[];state.fixedPayments={};state.ledgerEntries=[];state.creditPayments={};state.budgetCategories=[];state.emergencyOverrides={};state.emergencyTransfers=[];ensureTransportCategory(state);chosenItemMonths={};editingId=null;receiptDraft=null;
  if(user)authMode(false);$('authForms').hidden=Boolean(user);$('accountName').value=user?.user_metadata?.full_name||'';$('syncSignedOut').style.display=user?'none':'flex';$('syncSignedIn').style.display=user?'flex':'none';$('syncAccount').textContent=user?.email||'';$('gateMessage').textContent=user?'계정 데이터 확인 중…':'이메일로 로그인해 주세요.';
  if(!user){hideStartup();syncStatus(sessionLost?'로그인 연결 끊김 · 다시 로그인해 주세요.':'로그인 필요');return;}
- showStartup();emergencySelecting=false;emergencySelection.clear();emergencyOpenMonths.clear();openPlannedItems.clear();chosenTreeGoal='';treeEdit=null;openTreeMonths.clear();selectedFlowRow='';selectedLedgerDay='';statsRange=null;let meta=null;try{meta=JSON.parse(localStorage.getItem(SYNC_META_KEY+':'+user.id)||'null');let cached=JSON.parse(localStorage.getItem(KEY+':'+user.id)||'null');if(meta?.userId===user.id&&cached?.version===1&&cached.settings&&Array.isArray(cached.items)){state=cached;cloudRevision=Number(meta.revision)||0;cloudDirty=meta.dirty===true;}}catch{}
+ showStartup();emergencySelecting=false;emergencySelection.clear();emergencyOpenMonths.clear();openPlannedItems.clear();chosenTreeGoal='';treeEdit=null;openTreeMonths.clear();selectedStatsCategory='';statsComparison=null;selectedFlowRow='';selectedLedgerDay='';statsRange=null;let meta=null;try{meta=JSON.parse(localStorage.getItem(SYNC_META_KEY+':'+user.id)||'null');let cached=JSON.parse(localStorage.getItem(KEY+':'+user.id)||'null');if(meta?.userId===user.id&&cached?.version===1&&cached.settings&&Array.isArray(cached.items)){state=cached;cloudRevision=Number(meta.revision)||0;cloudDirty=meta.dirty===true;}}catch{}
  selectedMonth=state.settings.baseMonth;$('viewMonth').value=selectedMonth;ledgerViewedMonth=todayMonth();ledgerSelectedDate=statsDate(new Date());statsMonth=statsCurrentMonth();
  syncStatus('클라우드 확인 중…');await syncCloud();
  if(cloudUser?.id===user.id){if(syncHealthy){gate(true);render();}else if(!cloudBusy&&!navigator.onLine)hideStartup();}
@@ -1411,15 +1429,112 @@ function statsDateLabel(date){const [y,m,d]=date.split('-').map(Number);return `
 function statsCurrentMonth(){return todayMonth();}
 let statsMonth=statsCurrentMonth();
 function statsRecordDate(r,month){if(/^\d{4}-\d{2}-\d{2}$/.test(r?.date||''))return r.date;const raw=r?.recordedAt||r?.paidAt;if(raw){const d=new Date(raw);if(!Number.isNaN(d.getTime()))return statsDate(d)}return statsPeriod(month).start}
-function monthlyStats(month,period=statsPeriod(month)){const rows=[];const add=(date,type,category,memo,amount)=>{const n=nonneg(amount);if(n&&date>=period.start&&date<period.next)rows.push({date,type,category,memo,amount:n})};for(const e of state.ledgerEntries||[]){const category=e.categoryName||(e.categoryId?ledgerCategoryLabel(e.categoryId):e.type==='income'?'기타 수입':'용돈');add(e.date,e.type,category,e.memo||'',e.amount)}for(const [key,r] of Object.entries(state.salaryReceipts||{})){add(statsRecordDate(r,key),'income','급여',monthName(key)+' 급여',r.actual)}for(const [key,events] of Object.entries(state.fixedPayments||{})){for(const [id,r] of Object.entries(events||{})){if(!r)continue;const detail=(state.fixedDetails||[]).find(x=>x.id===id);add(statsRecordDate(r,key),'expense','고정비',r.name||detail?.name||'고정비',r.amount??detail?.amount)}}for(const entry of treeLedgerEntries())add(entry.date,'expense','트리머니',entry.memo,entry.amount);for(const [key,events] of Object.entries(state.itemPayments||{})){for(const [m,r] of Object.entries(events||{})){const item=state.items.find(x=>x.id===key),type=r.itemType||item?.type;if(!type)continue;add(statsRecordDate(r,m),isIncomeType(type)?'income':'expense',type==='recurringIncome'?'반복 수입':type==='income'?'기타 수입':type==='debt'?'빚 상환':type==='goal'?'저축·투자':type==='recurring'?'반복 지출':'일회성 지출',r.itemName||item?.name||'',r.actual)}}let income=0,expense=0,groups=new Map();for(const r of rows){if(r.type==='income')income+=r.amount;else{expense+=r.amount;groups.set(r.category,(groups.get(r.category)||0)+r.amount)}}return {income,expense,groups:[...groups].sort((a,b)=>b[1]-a[1]),rows:rows.sort((a,b)=>a.date.localeCompare(b.date))}}
+function monthlyStats(month,period=statsPeriod(month)){const rows=[];const add=(date,type,category,memo,amount,categoryRoot)=>{const n=nonneg(amount);if(n&&date>=period.start&&date<period.next)rows.push({date,type,category,memo,amount:n,categoryRoot})};for(const e of state.ledgerEntries||[]){const category=e.categoryName||(e.categoryId?ledgerCategoryLabel(e.categoryId):e.type==='income'?'기타 수입':'용돈');add(e.date,e.type,category,e.memo||'',e.amount,e.categoryRoot||ledgerCategoryRoot(e.categoryId)?.name)}for(const [key,r] of Object.entries(state.salaryReceipts||{})){add(statsRecordDate(r,key),'income','급여',monthName(key)+' 급여',r.actual)}for(const [key,events] of Object.entries(state.fixedPayments||{})){for(const [id,r] of Object.entries(events||{})){if(!r)continue;const detail=(state.fixedDetails||[]).find(x=>x.id===id);add(statsRecordDate(r,key),'expense','고정비',r.name||detail?.name||'고정비',r.amount??detail?.amount)}}for(const entry of treeLedgerEntries())add(entry.date,'expense','트리머니',entry.memo,entry.amount);for(const [key,events] of Object.entries(state.itemPayments||{})){for(const [m,r] of Object.entries(events||{})){const item=state.items.find(x=>x.id===key),type=r.itemType||item?.type;if(!type)continue;add(statsRecordDate(r,m),isIncomeType(type)?'income':'expense',type==='recurringIncome'?'반복 수입':type==='income'?'기타 수입':type==='debt'?'빚 상환':type==='goal'?'저축·투자':type==='recurring'?'반복 지출':'일회성 지출',r.itemName||item?.name||'',r.actual)}}let income=0,expense=0,groups=new Map();for(const r of rows){if(r.type==='income')income+=r.amount;else{expense+=r.amount;groups.set(r.category,(groups.get(r.category)||0)+r.amount)}}return {income,expense,groups:[...groups].sort((a,b)=>b[1]-a[1]),rows:rows.sort((a,b)=>a.date.localeCompare(b.date))}}
 function exportStatsCsv(){const p=activeStatsPeriod(),a=monthlyStats(statsMonth,p);const cell=v=>{let t=String(v??'');if(typeof v==='string'&&/^[=+@\-\t\r]/.test(t))t="'"+t;return '"'+t.replaceAll('"','""')+'"'};const rows=[['조회 시작일','조회 종료일','총수입','총지출','순수입'],[p.start,p.end,a.income,a.expense,a.income-a.expense],[],['거래일','구분','카테고리','내용','금액'],...a.rows.map(r=>[r.date,r.type==='income'?'수입':'지출',r.category,r.memo,r.amount])];const blob=new Blob(['\uFEFF'+rows.map(r=>r.map(cell).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8;'}),url=URL.createObjectURL(blob),link=document.createElement('a');link.href=url;link.download=`월간통계_${p.start}_${p.end}.csv`;document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)}
 function renderPaymentStats(period){const groups=new Map(),registered=Array.isArray(state.paymentMethods)?state.paymentMethods:[];const labels={credit:'신용카드',debit:'체크카드',account:'은행 계좌',cash:'현금',postpaid:'후불 교통비'};for(const p of registered)groups.set('id:'+p.id,{name:p.name,type:p.type,income:0,expense:0,count:0});for(const e of (state.ledgerEntries||[])){if(e.date<period.start||e.date>=period.next)continue;const key=e.paymentMethodId?'id:'+e.paymentMethodId:'unassigned:'+e.method;let g=groups.get(key);if(!g){g={name:e.paymentMethodId?(e.paymentMethodName||'삭제된 결제수단'):'미지정',type:e.paymentMethodType||e.method,income:0,expense:0,count:0};groups.set(key,g);}g[e.type==='income'?'income':'expense']+=nonneg(e.amount);g.count++;}const rows=[...groups.values()].sort((a,b)=>b.expense-a.expense||b.income-a.income),total=rows.reduce((s,g)=>s+g.expense,0);$('statsPaymentMethods').innerHTML=rows.length?rows.map(g=>`<div style="padding:12px 0;border-bottom:1px solid #e2e8f0"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><strong>${esc(g.name)} · ${esc(labels[g.type]||'기타')}</strong><span>${g.count}건</span></div><div style="margin:6px 0">지출 <b>${won(g.expense)}</b> · 수입 ${won(g.income)}</div><div style="height:8px;background:var(--soft);border-radius:5px"><div style="height:100%;width:${total?g.expense/total*100:0}%;background:#2563eb;border-radius:5px"></div></div></div>`).join('')+`<p><strong>가계부 지출 합계 ${won(total)}</strong></p>`:'<div class="empty">등록된 결제수단 및 거래가 없습니다.</div>';}
-function renderStats(){const m=statsMonth,period=activeStatsPeriod(),a=monthlyStats(m,period),p=monthlyStats(monthAdd(m,-1)),delta=a.expense-p.expense; $('statsMonth').value=m;renderPaymentStats(period);$('statsPeriod').textContent=statsDateLabel(period.start)+' ~ '+statsDateLabel(period.end);$('statsIncome').textContent=won(a.income);$('statsExpense').textContent=won(a.expense);$('statsNet').textContent=formatSigned(a.income-a.expense);$('statsNet').className=a.income<a.expense?'negative':'positive';$('statsChange').hidden=Boolean(statsRange);$('statsChange').textContent='전월 대비 지출 '+formatSigned(delta)+(p.expense?' ('+(delta/p.expense*100).toFixed(1)+'%)':' · 전월 지출 0원');const rootStyle=document.documentElement.style,accent=rootStyle.getPropertyValue('--blue')||'#315ff4';
-const tones=['#14223e','#ffffff','#0a7861','#80633d','#715b9b','#9e3f58','#54738c','#717b84'];
-const colors=tones.map(tone=>mixTheme(accent,tone,.37));let pos=0;const stops=a.groups.map(([name,n],i)=>{const start=pos;pos+=n/a.expense*100;return colors[i%colors.length]+' '+start+'% '+pos+'%'});$('statsPie').innerHTML=a.expense?`<div role="img" aria-label="카테고리별 지출 원형 그래프" style="width:160px;height:160px;border-radius:50%;background:conic-gradient(${stops.join(',')})"></div><div style="flex:1;min-width:180px">${a.groups.map(([name,n],i)=>`<div style="padding:5px 0"><span style="color:${colors[i%colors.length]}">●</span> ${esc(name)} · ${won(n)} (${(n/a.expense*100).toFixed(1)}%)</div>`).join('')}</div>`:'<div class="empty">등록된 지출이 없습니다.</div>';const months=Array.from({length:6},(_,i)=>monthAdd(m,i-5)).map(k=>({k,...monthlyStats(k)})),max=Math.max(1,...months.flatMap(x=>[x.income,x.expense]));$('statsTrendPanel').hidden=Boolean(statsRange);$('statsTrend').innerHTML=months.map(x=>`<div style="margin:14px 0"><strong>${esc(monthName(x.k))}</strong>${[['수입',x.income,'var(--blue)'],['지출',x.expense,'var(--red)']].map(([label,n,color])=>`<div style="font-size:13px;margin:4px 0">${label} ${won(n)}</div><div style="height:9px;background:var(--soft);border-radius:5px"><div style="height:100%;width:${n/max*100}%;background:${color};border-radius:5px"></div></div>`).join('')}</div>`).join('')}
+let selectedStatsCategory='';
+let statsComparison=null;
+function expenseCategories(rows){
+  const groups=new Map();
+  for(const row of rows){
+    if(row.type!=='expense')continue;
+    const split=row.category.indexOf(' / ');
+    const root=row.categoryRoot||(split<0?row.category:row.category.slice(0,split));
+    const prefix=root+' / ';
+    const child=row.category.startsWith(prefix)?row.category.slice(prefix.length):row.memo||'소분류 없음';
+    const group=groups.get(root)||{name:root,total:0,children:new Map()};
+    group.total+=row.amount;group.children.set(child,(group.children.get(child)||0)+row.amount);
+    groups.set(root,group);
+  }
+  return [...groups.values()].sort((a,b)=>b.total-a.total);
+}
+function renderStatsPie(report){
+  const groups=expenseCategories(report.rows);
+  if(!groups.some(group=>group.name===selectedStatsCategory))selectedStatsCategory='';
+  if(!groups.length){$('statsPie').innerHTML='<p class="empty">등록된 지출이 없습니다.</p>';return;}
+  const accent=document.documentElement.style.getPropertyValue('--blue')||'#396345';
+  const tones=['#14223e','#91bd8b','#16876e','#b97430','#715b9b','#a74264','#54738c','#717b84'];
+  const colors=tones.map(tone=>mixTheme(accent,tone,.25));
+  let position=0;
+  const muted='var(--line)';
+  const wedges=groups.map((group,index)=>{
+    const start=position;position+=group.total/report.expense*100;
+    const color=selectedStatsCategory&&group.name!==selectedStatsCategory?muted:colors[index%colors.length];
+    return `${color} ${start}% ${position}%`;
+  });
+  const legend=groups.map((group,index)=>{
+    const selected=group.name===selectedStatsCategory;
+    const children=selected?[...group.children.entries()].sort((a,b)=>b[1]-a[1]):[];
+    return `<div class="expense-legend-row"><button type="button" class="secondary expense-choice" data-expense-index="${index}" aria-pressed="${selected}"><span class="expense-label"><i style="background:${colors[index%colors.length]}" aria-hidden="true"></i>${esc(group.name)}</span><span>${won(group.total)} <small>${(group.total/report.expense*100).toFixed(1)}%</small></span></button>
+    ${children.length?`<div class="expense-subcategories">${children.map(([name,amount])=>`<div class="line"><span>${esc(name)}</span><b>${won(amount)}</b></div>`).join('')}</div>`:''}</div>`;
+  }).join('');
+  const text=selectedStatsCategory?selectedStatsCategory+' 지출 강조':'카테고리별 지출 원형 차트';
+  $('statsPie').innerHTML=`<div class="expense-wheel" role="img" aria-label="${esc(text)}" style="background:conic-gradient(${wedges.join(',')})"></div><div class="expense-legend">${legend}</div>`;
+  $('statsPie').querySelectorAll('[data-expense-index]').forEach(button=>button.onclick=()=>{
+    const index=Number(button.dataset.expenseIndex),name=groups[index].name;
+    selectedStatsCategory=selectedStatsCategory===name?'':name;
+    renderStatsPie(report);
+    $('statsPie').querySelector(`[data-expense-index="${index}"]`)?.focus({preventScroll:true});
+  });
+}
+function comparisonPeriods(start,count){
+  const [year,month,day]=start.split('-').map(Number);
+  const first=`${year}-${String(month).padStart(2,'0')}`;
+  const boundary=offset=>{
+    const key=monthAdd(first,offset),[y,m]=key.split('-').map(Number);
+    return key+'-'+String(Math.min(day,new Date(y,m,0).getDate())).padStart(2,'0');
+  };
+  return Array.from({length:count},(_,i)=>{
+    const from=boundary(i),next=boundary(i+1),end=new Date(next+'T12:00:00');
+    end.setDate(end.getDate()-1);
+    return {start:from,next,end:statsDate(end)};
+  });
+}
+function renderStatsComparison(){
+  const input=$('statsCompareStart'),count=Number($('statsCompareCount').value);
+  if(!input.value||!input.validity.valid||![6,12].includes(count))return;
+  statsComparison={start:input.value,count};
+  const periods=comparisonPeriods(input.value,count);
+  const rows=periods.map(period=>({period,...monthlyStats(period.start.slice(0,7),period)}));
+  const max=Math.max(1,...rows.flatMap(row=>[row.income,row.expense]));
+  const label=period=>statsDateLabel(period.start)+' ~ '+statsDateLabel(period.end);
+  $('statsComparePeriod').textContent=statsDateLabel(periods[0].start)+' ~ '+statsDateLabel(periods.at(-1).end);
+  $('statsTrend').innerHTML=rows.map(({period,income,expense})=>`<section class="stats-comparison-row"><strong>${label(period)}</strong>
+    ${[['수입',income,'var(--blue)'],['지출',expense,'var(--red)']].map(([name,amount,color])=>`<div class="line"><span>${name}</span><b>${won(amount)}</b></div><div class="stats-comparison-bar"><span style="width:${amount/max*100}%;background:${color}"></span></div>`).join('')}</section>`).join('');
+}
+$('openStatsPayment').onclick=()=>{
+  const period=activeStatsPeriod();
+  $('statsPaymentPeriod').textContent=statsDateLabel(period.start)+' ~ '+statsDateLabel(period.end);
+  renderPaymentStats(period);openProtectedModal('statsPaymentModal');
+};
+$('openStatsCompare').onclick=()=>{
+  $('statsCompareStart').value=statsComparison?.start||monthAdd(statsMonth,-5)+'-01';
+  $('statsCompareCount').value=String(statsComparison?.count||6);
+  renderStatsComparison();openProtectedModal('statsCompareModal');
+};
+for(const id of ['statsCompareStart','statsCompareCount'])$(id).onchange=()=>{
+  renderStatsComparison();
+  if($('statsCompareStart').validity.valid&&$('statsCompareStart').value){
+    const modal=$('statsCompareModal');modalDrafts.set(modal,modalSnapshot(modal));
+  }
+};
+function renderStats(){
+  const m=statsMonth,period=activeStatsPeriod(),a=monthlyStats(m,period),p=monthlyStats(monthAdd(m,-1)),delta=a.expense-p.expense;
+  $('statsMonth').value=m;
+  $('statsPeriod').textContent=statsDateLabel(period.start)+' ~ '+statsDateLabel(period.end);
+  $('statsIncome').textContent=won(a.income);
+  $('statsExpense').textContent=won(a.expense);
+  $('statsNet').textContent=formatSigned(a.income-a.expense);
+  $('statsNet').className=a.income<a.expense?'negative':'positive';
+  $('statsChange').hidden=Boolean(statsRange);
+  $('statsChange').textContent='전월 대비 지출 '+formatSigned(delta)+(p.expense?' ('+(delta/p.expense*100).toFixed(1)+'%)':' · 전월 지출 0원');
+  renderStatsPie(a);
+  if($('statsPaymentModal').classList.contains('show'))renderPaymentStats(period);
+  if($('statsCompareModal').classList.contains('show'))renderStatsComparison();
+}
 $('statsCsv').onclick=exportStatsCsv;
 $('statsTab').onclick=()=>showPage('stats');
-function changeStatsMonth(month){statsRange=null;statsMonth=month;renderStats();}
+function changeStatsMonth(month){statsRange=null;selectedStatsCategory='';statsMonth=month;renderStats();}
 $('statsPrev').onclick=()=>changeStatsMonth(monthAdd(statsMonth,-1));
 $('statsNext').onclick=()=>changeStatsMonth(monthAdd(statsMonth,1));
 $('statsMonth').onchange=e=>{if(e.target.value)changeStatsMonth(e.target.value);};
@@ -1433,7 +1548,7 @@ $('statsApplyRange').onclick=()=>{
   const start=$('statsFrom').value,end=$('statsTo').value;
   if(!start||!end||start>end){$('statsRangeError').textContent='시작일과 종료일을 확인해 주세요.';return;}
   const next=new Date(end+'T12:00:00');next.setDate(next.getDate()+1);
-  statsRange={start,end,next:statsDate(next)};
+  statsRange={start,end,next:statsDate(next)};selectedStatsCategory='';
   closeModal($('statsRangeModal'));
   renderStats();
 };
