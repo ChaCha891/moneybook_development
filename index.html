@@ -718,9 +718,10 @@ $('collapseFlow').onclick=()=>{
   setFlowSummary();
   selected?.focus();
 };
+function hasBudgetCarryover(p){return p.key>state.settings.baseMonth&&p.opening>0;}
 function budgetSummaryMarkup(p){
   const {totalIncome,totalExpense}=monthlyBudgetSummary(p.key,p);
-  return `<div class="line"><span>수입</span><b>${won(totalIncome)}</b></div><div class="line"><span>지출</span><b>${won(totalExpense)}</b></div><div class="line"><span>합계</span><b>${formatSigned(totalIncome-totalExpense)}</b></div>`;
+  return `<div class="line"><span>수입</span><b>${won(totalIncome)}</b></div><div class="line"><span>지출</span><b>${won(totalExpense)}</b></div><div class="line"><span>합계</span><b>${formatSigned(totalIncome-totalExpense)}</b></div>${hasBudgetCarryover(p)?`<div class="line"><span>이월금</span><b>${won(p.opening)}</b></div>`:''}`;
 }
 function monthlyBudgetSummary(key,p){
   const plannedSalary=[-1,0,1].map(offset=>monthAdd(key,offset)).filter(month=>{
@@ -757,7 +758,7 @@ function renderDetail(key){
     ${lines([...baseRows,...paymentRows])}
     ${planExpense.length?`<div class="plan-breakdown"><small>입출금 예정 항목</small>${lines(planExpense)}</div>`:''}
   </section>
-  <section class="detail-block"><div class="line"><span>계산 시작 잔액</span><b>${formatSigned(p.opening)}</b></div>
+  <section class="detail-block"><div class="line"><span>${hasBudgetCarryover(p)?'이월금':'계산 시작 잔액'}</span><b>${formatSigned(p.opening)}</b></div>
     ${adjustment?`<div class="line"><span>잔액 반영분·예산 조정</span><b>${formatSigned(adjustment)}</b></div>`:''}
     <p class="cash-formula">${formula}</p><div class="line detail-total"><strong>예상 현금</strong><strong class="${p.closing<0?'negative':''}">${formatSigned(p.closing)}</strong></div>
   </section>`;
