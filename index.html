@@ -1390,8 +1390,9 @@ function renderLedger(){
       return;
     }
     if(date===selectedLedgerDay&&!$('ledgerInline').hidden){
-      renderLedgerDay();
-      openProtectedModal('ledgerDayModal');
+      selectedLedgerDay='';
+      $('ledgerInline').hidden=true;
+      button.setAttribute('aria-pressed','false');
       return;
     }
     ledgerSelectedDate=selectedLedgerDay=date;
