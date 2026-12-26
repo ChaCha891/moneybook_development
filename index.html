@@ -104,7 +104,6 @@ body:has(#startupScreen:not([hidden])) #accountGate{visibility:hidden}
 .calendar-day{min-width:0;min-height:68px;text-align:left;padding:5px 3px;letter-spacing:0;border:1px solid var(--line)}
 .calendar-day .day-number{display:block;font-size:14px;font-weight:750}
 .calendar-day small{display:block;font:650 clamp(8px,2.35vw,12px)/1.3 system-ui,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
-#ledgerAdd{margin-top:10px}
 .notice,.preview,.tag,.status-line,.completed-banner,.mini-note{background:var(--soft);color:var(--ink);border-color:var(--line)}
 .notice.warn,.tag.red,button.danger,.decision-buttons .no{background:var(--soft);color:var(--red)}
 .tag.green,.completed-banner{color:var(--green)}
@@ -142,6 +141,56 @@ button.ghost{color:var(--ink)}
 .calendar-day.holiday .calendar-day-heading,.week-day.holiday{color:var(--red)}
 .calendar-day.saturday .calendar-day-heading,.week-day.saturday{color:#2563eb}
 html[data-night=true] .calendar-day.saturday .calendar-day-heading,html[data-night=true] .week-day.saturday{color:#92baff}
+
+/* Spreadsheet-style daily ledger; all brand colors follow the active theme. */
+.ledger-sheet{padding:14px;min-width:0}
+.ledger-sheet-header{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center;margin-bottom:14px}
+.ledger-sheet-header h2{font-size:clamp(14px,4.1vw,20px);text-align:center;margin:0;line-height:1.3}
+.ledger-sheet-header button{padding:7px 10px;min-height:40px;white-space:nowrap}
+.ledger-day-nav{display:flex;gap:4px}.ledger-day-nav button{min-width:34px;font-size:20px;padding:0}
+.ledger-sheet-toolbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:12px}
+.ledger-sheet-filters{display:flex;gap:5px;flex:1;max-width:340px}
+.ledger-sheet-filters button{flex:1;padding:8px 7px;white-space:nowrap;background:var(--surface,#fff);color:var(--ink);border:1px solid var(--line)}
+.ledger-sheet-filters button[aria-pressed=true]{background:var(--blue);color:#fff;border-color:var(--blue)}
+.ledger-sheet-totals{display:flex;gap:12px;flex-wrap:wrap;justify-content:flex-end;font-weight:750;font-variant-numeric:tabular-nums;font-size:13px}
+.ledger-sheet-scroll{border:1px solid var(--line);border-radius:10px;overflow:auto;max-width:100%}
+.ledger-sheet-table{width:100%;table-layout:fixed;border-collapse:collapse;min-width:310px;font-variant-numeric:tabular-nums}
+.ledger-sheet-table th,.ledger-sheet-table td{border-bottom:1px solid var(--line);border-right:1px solid var(--line);padding:5px 4px;text-align:left;vertical-align:middle;min-width:0}
+.ledger-sheet-table th{font-size:12px;text-align:center;background:var(--soft,var(--light));white-space:nowrap}
+.ledger-sheet-table th:last-child,.ledger-sheet-table td:last-child{border-right:0}
+.ledger-sheet-table tr:last-child td{border-bottom:0}
+.ledger-sheet-table tr[data-dirty=true]{background:var(--light)}
+.ledger-sheet-table tr[data-readonly=true]{background:var(--soft,var(--light))}
+.ledger-sheet-table .sheet-check-col{width:36px}.ledger-sheet-table .sheet-memo-col{width:31%}.ledger-sheet-table .sheet-payment-col{width:25%}.ledger-sheet-table .sheet-category-col{width:23%}
+.ledger-sheet-table input:not([type=checkbox]),.ledger-sheet-table select{border:1px solid transparent;background:transparent;border-radius:5px;min-width:0;width:100%;max-width:100%;padding:7px 4px;min-height:38px;font-size:14px;color:var(--ink);margin:0}
+.ledger-sheet-table select{padding-right:1px;text-overflow:ellipsis}
+.ledger-sheet-table input:focus,.ledger-sheet-table select:focus{outline:2px solid var(--blue);outline-offset:-2px;background:var(--surface,#fff)}
+.ledger-sheet-table .sheet-amount{text-align:right;font-weight:750;font-variant-numeric:tabular-nums}
+.ledger-sheet-table .sheet-type{min-height:23px;font-size:11px;padding:0 1px;font-weight:700}
+.ledger-sheet-table .sheet-amount.negative,.ledger-sheet-table .sheet-type.negative{color:var(--red)}
+.ledger-sheet-table .sheet-amount.positive,.ledger-sheet-table .sheet-type.positive{color:var(--green)}
+.ledger-sheet-table input[type=checkbox]{display:block;width:17px;height:17px;margin:auto;accent-color:var(--blue);cursor:pointer}
+.ledger-sheet-table .sheet-check{text-align:center}
+.ledger-sheet-table .sheet-readonly{overflow-wrap:anywhere;font-size:13px}
+.ledger-sheet-table .sheet-readonly small{display:block;font-size:10px;margin-top:3px}
+.ledger-sheet-table .sheet-readonly button{font-size:10px;padding:4px;margin-top:4px}
+.ledger-sheet-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.ledger-sheet-actions button{flex:1 1 auto;padding:10px 6px;font-size:13px;min-height:40px}
+.ledger-sheet-status{font-size:12px;color:var(--muted);margin:8px 0;min-height:17px}
+#ledgerSheetSave{display:block;width:100%;min-height:48px;font-size:16px}
+@media(max-width:520px){
+ .ledger-sheet{padding:10px 5px}
+ .ledger-sheet-header,.ledger-sheet-toolbar,.ledger-sheet-actions,.ledger-sheet-status,#ledgerSheetSave{margin-left:4px;margin-right:4px}
+ #ledgerSheetSave{width:calc(100% - 8px)}
+ .ledger-sheet-header{gap:4px}.ledger-sheet-header button{padding:5px 6px}.ledger-day-nav button{min-width:31px}
+ .ledger-sheet-table .sheet-check-col{width:26px}.ledger-sheet-table .sheet-memo-col{width:29%}.ledger-sheet-table .sheet-payment-col{width:23%}.ledger-sheet-table .sheet-category-col{width:20%}
+ .ledger-sheet-table th,.ledger-sheet-table td{padding:4px 1px}.ledger-sheet-table th{font-size:11px}
+ .ledger-sheet-table input:not([type=checkbox]),.ledger-sheet-table select{font-size:12px;padding:5px 2px;min-height:38px}
+ .ledger-sheet-table .sheet-type{font-size:11px;min-height:24px;padding:0}
+ .ledger-sheet-table .sheet-readonly{font-size:11px}
+ .ledger-sheet-table input[type=checkbox]{width:16px;height:16px}
+ .ledger-sheet-filters{max-width:none}.ledger-sheet-totals{width:100%}
+}
 </style><style>
 .ledger-calendar .calendar-day{container-type:inline-size}
 .ledger-calendar .calendar-day .calendar-amount{
@@ -249,11 +298,17 @@ html[data-night=true] .calendar-day.saturday .calendar-day-heading,html[data-nig
 <section class="panel"><div class="head"><div><h2><svg class="ui-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h14v18H5zM8 7h8m-8 5h8m-8 5h5"/></svg> 월별 예산</h2><button class="secondary" id="collapseFlow" type="button" hidden>접기</button></div><div class="actions"><input type="month" lang="ko-KR" id="viewMonth" aria-label="조회 시작 월" style="width:155px"><select id="monthsCount" aria-label="표시 개월 수" style="width:115px"><option value="6">6개월</option><option value="12">12개월</option></select></div></div><div class="monthly" id="monthlyTable"></div></section>
 
 <section class="panel"><div class="head"><div><h2>입출금 예정 항목</h2></div><button id="addBtn" class="icon-button"><svg class="ui-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>항목 추가</span></button></div><div class="item-list" id="itemList"></div></section>
-</div><div id="ledgerPage" hidden><section class="panel ledger-month-panel">
+</div><div id="ledgerPage" hidden><section class="panel ledger-month-panel" id="ledgerMonthPanel">
 <div class="calendar-header"><button class="secondary" id="ledgerPrev" aria-label="이전 달">‹</button>
 <button class="ghost" id="ledgerMonthButton" aria-label="달력 연월 선택"></button>
 <button class="secondary" id="ledgerNext" aria-label="다음 달">›</button></div>
-<div class="ledger-calendar" id="ledgerCalendar"></div></section><section class="panel" id="ledgerInline" hidden><div class="head"><h2 id="ledgerInlineTitle"></h2><button id="ledgerInlineAdd">+ 입출금 입력</button></div><div id="ledgerInlineEntries"></div></section></div><div id="statsPage" hidden><section class="panel"><div class="head"><h2>월간 수입·지출 통계 <span id="statsPeriod" style="display:inline-block;font-size:.72em;color:var(--blue);margin-left:8px"></span></h2><div class="ledger-controls"><button class="secondary" id="statsPrev">◀</button><input type="month" lang="ko-KR" id="statsMonth" aria-label="통계 조회 월"><button class="secondary" id="statsNext">▶</button><button class="secondary" id="statsRangeBtn">기간 선택</button><button class="secondary" id="statsResetRange">이번 달</button><button id="statsCsv" type="button">CSV 저장</button></div></div><div class="ledger-summary"><div class="card"><label>총수입</label><strong class="positive" id="statsIncome"></strong></div><div class="card"><label>총지출</label><strong class="negative" id="statsExpense"></strong></div><div class="card"><label>수입 − 지출</label><strong id="statsNet"></strong></div></div><p id="statsChange" class="muted"></p></section><section class="panel"><h2>카테고리별 지출</h2><div id="statsPie" class="expense-chart"></div></section>
+<div class="ledger-calendar" id="ledgerCalendar"></div></section><section class="panel ledger-sheet" id="ledgerInline" hidden>
+<div class="ledger-sheet-header"><button type="button" class="secondary" id="ledgerBack" aria-label="달력으로 돌아가기">‹ 달력</button><h2 id="ledgerInlineTitle"></h2><div class="ledger-day-nav"><button type="button" class="secondary" id="ledgerDayPrev" aria-label="전날">‹</button><button type="button" class="secondary" id="ledgerDayNext" aria-label="다음 날">›</button></div></div>
+<div class="ledger-sheet-toolbar"><div class="ledger-sheet-filters" role="group" aria-label="거래 구분"><button type="button" data-ledger-filter="all">전체</button><button type="button" data-ledger-filter="income">수입</button><button type="button" data-ledger-filter="expense">지출</button></div><div class="ledger-sheet-totals" id="ledgerSheetTotals" aria-live="polite"></div></div>
+<div id="ledgerInlineEntries"></div>
+<div class="ledger-sheet-actions"><button type="button" class="secondary" id="ledgerInlineAdd">＋ 행 추가</button><button type="button" class="danger" id="ledgerSheetDelete" disabled>선택 삭제</button><button type="button" class="secondary" id="ledgerSheetDetail" disabled>상세 수정</button></div>
+<p id="ledgerSheetStatus" role="status" class="ledger-sheet-status"></p><button type="button" id="ledgerSheetSave">✓ 저장</button>
+</section></div><div id="statsPage" hidden><section class="panel"><div class="head"><h2>월간 수입·지출 통계 <span id="statsPeriod" style="display:inline-block;font-size:.72em;color:var(--blue);margin-left:8px"></span></h2><div class="ledger-controls"><button class="secondary" id="statsPrev">◀</button><input type="month" lang="ko-KR" id="statsMonth" aria-label="통계 조회 월"><button class="secondary" id="statsNext">▶</button><button class="secondary" id="statsRangeBtn">기간 선택</button><button class="secondary" id="statsResetRange">이번 달</button><button id="statsCsv" type="button">CSV 저장</button></div></div><div class="ledger-summary"><div class="card"><label>총수입</label><strong class="positive" id="statsIncome"></strong></div><div class="card"><label>총지출</label><strong class="negative" id="statsExpense"></strong></div><div class="card"><label>수입 − 지출</label><strong id="statsNet"></strong></div></div><p id="statsChange" class="muted"></p></section><section class="panel"><h2>카테고리별 지출</h2><div id="statsPie" class="expense-chart"></div></section>
 <div class="stats-shortcuts"><button class="secondary" id="openStatsPayment">카드 · 계좌별 거래 통계</button><button class="secondary" id="openStatsCompare">수입지출 비교</button></div><div class="notice">등록된 거래와 완료된 급여·고정비·항목만 집계합니다. 카드와 후불 교통비는 사용일 기준이며 납부 시 중복 집계하지 않습니다. 비상금 이동은 제외합니다. 완료 날짜가 없는 과거 기록은 해당 통계 기간 시작일로 처리합니다. 과거 고정비 금액 및 삭제된 항목의 종류가 저장되지 않은 경우 정확한 복원이 제한됩니다.</div></div><section id="treePage" hidden aria-label="트리머니">
   <section class="panel tree-panel"><div class="actions tree-picker"><select id="treeGoals" aria-label="저축 목표" hidden></select><button id="createTreeGoal" class="secondary">+ 목표 만들기</button><button id="deleteTreeGoal" class="danger" hidden>목표 삭제</button></div><details id="treeScene" open><summary>목표 진행률</summary>
     <div class="tree-heading"><div><h2 id="treeTitle">트리머니</h2><p id="treeProgressLabel" class="muted">저축 목표를 만들어 나무를 키워보세요.</p></div><strong id="treeStage"></strong></div>
@@ -265,7 +320,7 @@ html[data-night=true] .calendar-day.saturday .calendar-day-heading,html[data-nig
 </section></main>
 <div class="modal" id="treeGoalModal"><div class="dialog" aria-labelledby="treeGoalTitle"><div class="dialog-head"><h2 id="treeGoalTitle">저축 목표 설정</h2><footer><button class="secondary" data-close="treeGoalModal">닫기</button><button id="saveTreeGoal">확인</button></footer></div><div class="dialog-body fields"><div class="field"><label for="treeGoalKind">분류</label><select id="treeGoalKind"><option value="travel">여행</option><option value="savings">적금</option><option value="other">기타</option></select></div><div class="field"><label for="treeGoalName">목표 이름</label><input id="treeGoalName" maxlength="40" placeholder="예: 여행 적금"></div><div class="field"><label for="treeGoalAmount">목표 금액</label><input id="treeGoalAmount" inputmode="numeric" data-money-input></div></div></div></div>
 <div class="modal" id="treeDepositModal"><div class="dialog" aria-labelledby="treeDepositTitle"><div class="dialog-head"><h2 id="treeDepositTitle">저축 기록</h2><footer><button class="secondary" data-close="treeDepositModal">닫기</button><button id="saveTreeSavings">저장</button></footer></div><div class="dialog-body fields"><div class="field"><label for="treeDepositDate">입금일</label><input id="treeDepositDate" type="date"></div><div class="field"><label for="treeDepositAmount">저축 금액</label><input id="treeDepositAmount" inputmode="numeric" data-money-input></div><div class="field full"><label for="treeDepositCard">입금한 카드·계좌</label><input id="treeDepositCard" list="treeDepositCards" maxlength="60" placeholder="직접 입력 또는 선택"><datalist id="treeDepositCards"></datalist></div><p class="field full muted" id="treeDepositName"></p></div></div></div>
-<div class="modal" id="flowDetailModal"><div class="dialog" role="dialog" aria-modal="true" aria-labelledby="flowDetailModalTitle"><div class="dialog-head"><h2 id="flowDetailModalTitle">월별 예산</h2><footer><button class="secondary" data-close="flowDetailModal">닫기</button></footer></div><div class="dialog-body"><div id="monthDetail"></div></div></div></div><div class="modal" id="ledgerDayModal"><div class="dialog" role="dialog" aria-modal="true" aria-labelledby="ledgerDayModalTitle"><div class="dialog-head"><h2 id="ledgerDayModalTitle">날짜별 내역</h2><footer><button class="secondary" data-close="ledgerDayModal">닫기</button></footer></div><div class="dialog-body"><div id="ledgerEntries"></div><button id="ledgerAdd">+ 수입·지출 입력</button></div></div></div><div class="modal" id="ledgerMonthModal"><div class="dialog" role="dialog" aria-modal="true" aria-labelledby="ledgerMonthModalTitle"><div class="dialog-head"><h2 id="ledgerMonthModalTitle">달력 이동</h2><footer><button class="secondary" data-close="ledgerMonthModal">닫기</button><button id="ledgerMonthApply">이동</button></footer></div><div class="dialog-body"><label for="ledgerMonth">연월</label><input type="month" id="ledgerMonth" lang="ko-KR"></div></div></div><div class="modal" id="statsPaymentModal"><div class="dialog" aria-labelledby="statsPaymentTitle"><div class="dialog-head"><h2 id="statsPaymentTitle">카드 · 계좌별 거래 통계</h2><footer><button class="secondary" data-close="statsPaymentModal">닫기</button></footer></div><div class="dialog-body"><p id="statsPaymentPeriod" class="muted"></p><div id="statsPaymentMethods"></div></div></div></div>
+<div class="modal" id="flowDetailModal"><div class="dialog" role="dialog" aria-modal="true" aria-labelledby="flowDetailModalTitle"><div class="dialog-head"><h2 id="flowDetailModalTitle">월별 예산</h2><footer><button class="secondary" data-close="flowDetailModal">닫기</button></footer></div><div class="dialog-body"><div id="monthDetail"></div></div></div></div><div class="modal" id="ledgerMonthModal"><div class="dialog" role="dialog" aria-modal="true" aria-labelledby="ledgerMonthModalTitle"><div class="dialog-head"><h2 id="ledgerMonthModalTitle">달력 이동</h2><footer><button class="secondary" data-close="ledgerMonthModal">닫기</button><button id="ledgerMonthApply">이동</button></footer></div><div class="dialog-body"><label for="ledgerMonth">연월</label><input type="month" id="ledgerMonth" lang="ko-KR"></div></div></div><div class="modal" id="statsPaymentModal"><div class="dialog" aria-labelledby="statsPaymentTitle"><div class="dialog-head"><h2 id="statsPaymentTitle">카드 · 계좌별 거래 통계</h2><footer><button class="secondary" data-close="statsPaymentModal">닫기</button></footer></div><div class="dialog-body"><p id="statsPaymentPeriod" class="muted"></p><div id="statsPaymentMethods"></div></div></div></div>
 <div class="modal" id="statsCompareModal"><div class="dialog" aria-labelledby="statsCompareTitle"><div class="dialog-head"><h2 id="statsCompareTitle">수입지출 비교</h2><footer><button class="secondary" data-close="statsCompareModal">닫기</button></footer></div><div class="dialog-body"><div class="fields"><div class="field"><label for="statsCompareStart">시작 날짜</label><input id="statsCompareStart" type="date"></div><div class="field"><label for="statsCompareCount">비교 기간</label><select id="statsCompareCount"><option value="6">6개월</option><option value="12">12개월</option></select></div></div><p id="statsComparePeriod" class="muted"></p><div id="statsTrend"></div></div></div></div>
 <div class="modal" id="statsRangeModal"><div class="dialog" role="dialog" aria-modal="true" aria-labelledby="statsRangeModalTitle"><div class="dialog-head"><h2 id="statsRangeModalTitle">통계 기간 선택</h2><footer><button class="secondary" data-close="statsRangeModal">닫기</button><button id="statsApplyRange">적용</button></footer></div><div class="dialog-body"><label for="statsFrom">시작일</label><input id="statsFrom" type="date"><label for="statsTo">종료일</label><input id="statsTo" type="date"><p id="statsRangeError" class="error" role="status"></p></div></div></div><div class="modal" id="ledgerModal"><div class="dialog"><div class="dialog-head"><h2>가계부 내역 입력</h2><footer><button class="secondary" data-close="ledgerModal">취소</button><button id="ledgerSave">저장</button></footer></div><div class="dialog-body"><div class="fields"><div class="field"><label for="lDate">날짜</label><input type="date" lang="ko-KR" id="lDate" aria-describedby="ledgerDateDisplay"><small id="ledgerDateDisplay"></small></div><div class="field"><label for="lType">구분</label><select id="lType"><option value="expense">지출</option><option value="income">수입</option></select></div><div class="field" id="lMethodWrap"><label for="lMethod">결제수단</label><select id="lMethod"><option value="debit">체크카드</option><option value="credit">신용카드</option><option value="postpaid">후불 교통카드</option></select></div><div class="field" id="lPaymentMethodWrap"><label for="lPaymentMethod">등록 카드 · 계좌</label><select id="lPaymentMethod"></select></div><div class="field"><label for="lAmount">금액</label><input type="text" inputmode="numeric" data-money-input id="lAmount"></div><div class="field" id="lCategoryWrap"><label for="lCategory">카테고리</label><select id="lCategory"></select></div><div class="field" id="lTransportWrap" style="display:none"><label for="lTransportType">교통비 구분</label><select id="lTransportType"><option value="fuel">기름값</option><option value="postpaid">후불 교통비</option></select></div><div class="field full"><label for="lMemo">내용</label><input id="lMemo" maxlength="120" placeholder="거래 내용 입력 (선택)"></div></div></div></div></div>
 <div class="modal" id="ledgerCategoriesModal"><div class="dialog" aria-labelledby="ledgerCategoriesModalTitle"><div class="dialog-head"><h2 id="ledgerCategoriesModalTitle">카테고리 지정</h2><footer><button class="secondary" data-close="ledgerCategoriesModal">닫기</button><button id="saveLedgerCategory">저장</button></footer></div><div class="dialog-body"><div id="ledgerCategoryList"></div><div class="fields">
@@ -1121,7 +1176,7 @@ async function setCloudUser(user){
  if(!user&&!cloudUser&&$("syncStatus").textContent.startsWith("로그인 연결 끊김"))return;
  const sessionLost=Boolean(!user&&cloudUser&&!explicitSignOut);if(user)explicitSignOut=false;
  closeModal($('autoInboxModal'));$('autoInboxRows').replaceChildren();$('autoInboxStatus').textContent='';
- accountEpoch++;deferredConflictRevision=null;clearTimeout(cloudTimer);gate(false);cloudUser=user||null;cloudUserId=user?.id||null;cloudRevision=0;cloudDirty=false;cloudLinkDecisionPending=false;cloudUploadBlocked=false;cloudPriorUserId=null;
+ resetLedgerSheet();selectedLedgerDay='';accountEpoch++;deferredConflictRevision=null;clearTimeout(cloudTimer);gate(false);cloudUser=user||null;cloudUserId=user?.id||null;cloudRevision=0;cloudDirty=false;cloudLinkDecisionPending=false;cloudUploadBlocked=false;cloudPriorUserId=null;
  state=makeDefault();state.allowanceOverrides={};state.fixedDetails=[];state.fixedPayments={};state.ledgerEntries=[];state.creditPayments={};state.budgetCategories=[];state.emergencyOverrides={};state.emergencyTransfers=[];ensureTransportCategory(state);chosenItemMonths={};editingId=null;receiptDraft=null;
  if(user)authMode(false);$('authForms').hidden=Boolean(user);$('accountName').value=user?.user_metadata?.full_name||'';$('syncSignedOut').style.display=user?'none':'flex';$('syncSignedIn').style.display=user?'flex':'none';$('syncAccount').textContent=user?.email||'';$('gateMessage').textContent=user?'계정 데이터 확인 중…':'이메일로 로그인해 주세요.';
  if(!user){hideStartup();syncStatus(sessionLost?'로그인 연결 끊김 · 다시 로그인해 주세요.':'로그인 필요');return;}
@@ -1299,12 +1354,13 @@ for(const modal of document.querySelectorAll('.modal')){
     backdropPress=false;
   });
 }
-window.addEventListener('beforeunload',e=>{if([...document.querySelectorAll('.modal.show')].some(modalChanged)||cloudDirty){e.preventDefault();e.returnValue='';}});
+window.addEventListener('beforeunload',e=>{if([...document.querySelectorAll('.modal.show')].some(modalChanged)||ledgerSheetDirty()||cloudDirty){e.preventDefault();e.returnValue='';}});
 
 
 let ledgerSelectedDate=new Date().toLocaleDateString('en-CA'),ledgerViewedMonth=todayMonth();
 const pages={home:['homePage','homeTab'],asset:['assetPage','assetTab'],ledger:['ledgerPage','ledgerTab'],stats:['statsPage','statsTab'],tree:['treePage','treeTab']};
 function showPage(page){
+  if(page!=='ledger'&&ledgerSheetDirty()&&!discardLedgerSheet())return;
   if(page!=='home')finishHomeDrag(false);
   $('homeSettingsBtn').hidden=page!=='home';
   $('ledgerSettingsBtn').hidden=page!=='ledger';
@@ -1384,53 +1440,208 @@ function renderLedger(){
     html+=`<button type="button" class="calendar-day ${holiday||weekday===0?'holiday':weekday===6?'saturday':''}" data-ledger-day="${date}" aria-pressed="${date===selectedLedgerDay}" aria-label="${ledgerDateLabel(date)}${holiday?' '+holiday:''}${totals.income?' 수입 '+won(totals.income):''}${totals.expense?' 지출 '+won(totals.expense):''}"><span class="calendar-day-heading"><span class="day-number">${day}</span>${holiday?`<span class="holiday-name" title="${holiday}">${holiday}</span>`:''}</span>${calendarAmountMarkup(totals.income)}${calendarAmountMarkup(totals.expense,true)}</button>`;
   }
   $('ledgerCalendar').innerHTML=html;
-  $('ledgerCalendar').querySelectorAll('[data-ledger-day]').forEach(button=>button.onclick=()=>{
-    const date=button.dataset.ledgerDay;
-    if(!daily.has(date)){
-      ledgerSelectedDate=selectedLedgerDay=date;
-      $('ledgerInline').hidden=true;
-      $('ledgerCalendar').querySelectorAll('[aria-pressed]').forEach(node=>node.setAttribute('aria-pressed',String(node===button)));
-      openLedgerEntry();
-      return;
+  $('ledgerCalendar').querySelectorAll('[data-ledger-day]').forEach(button=>button.onclick=()=>openLedgerSheet(button.dataset.ledgerDay));
+  $('ledgerMonthPanel').hidden=Boolean(selectedLedgerDay);
+  $('ledgerInline').hidden=!selectedLedgerDay;
+  if(selectedLedgerDay)renderLedgerDay();
+}
+// Daily ledger sheet. Drafts never mutate real balances until a single successful save.
+let ledgerSheetDate='',ledgerSheetRows=[],ledgerSheetFilter='all',ledgerSheetRemoved=[];
+const sheetMethodNames={credit:'신용카드',debit:'체크카드',account:'계좌이체',cash:'현금',postpaid:'후불 교통카드'};
+function ledgerSheetLocked(entry){return entry.type==='expense'&&((entry.method==='credit'&&creditEntryPaid(entry))||(entry.method==='postpaid'&&postpaidPosted(entry)));}
+function ledgerSheetFields(row){return [row.type,row.memo,row.payment,row.category,row.amount].join('\u0000');}
+function ledgerSheetRowDirty(row){return row.base?ledgerSheetFields(row)!==row.initial:Boolean(row.memo.trim()||row.payment||row.category||row.amount);}
+function ledgerSheetDirty(){return ledgerSheetRemoved.length>0||ledgerSheetRows.some(ledgerSheetRowDirty);}
+function resetLedgerSheet(){ledgerSheetDate='';ledgerSheetRows=[];ledgerSheetFilter='all';ledgerSheetRemoved=[];}
+function discardLedgerSheet(){if(ledgerSheetDirty()&&!confirm('저장하지 않은 거래 입력이 있습니다. 변경사항을 버릴까요?'))return false;resetLedgerSheet();return true;}
+function createLedgerSheetRow(entry=null,type='expense'){
+  const row={key:entry?'entry:'+entry.id:'draft:'+id(),base:entry?JSON.parse(JSON.stringify(entry)):null,type:entry?.type||type,memo:entry?.memo||'',payment:'',category:entry?.categoryId||'',amount:entry?String(entry.amount):'',checked:false};
+  if(entry){
+    if(entry.paymentMethodId)row.payment='p:'+entry.method+':'+entry.paymentMethodId;
+    else if(entry.paymentMethodType&&entry.paymentMethodName)row.payment='g:'+entry.paymentMethodType;
+    else row.payment='legacy';
+    // Keep historical or removed methods as-is unless the user explicitly changes them.
+    if(!ledgerSheetPaymentChoices(row).some(o=>o.value===row.payment))row.payment='legacy';
+  }
+  row.initial=ledgerSheetFields(row);row.initialPayment=row.payment;return row;
+}
+function sheetCustomPostpaid(row){return row.type==='expense'&&(ledgerCategoryChildren().some(c=>c.id===row.category&&c.groupId==='postpaid')||Boolean(row.base?.categoryId===row.category&&row.base.postpaidDueDate));}
+function sheetTransport(row){return row.type==='expense'&&row.category===transportCategory()?.id;}
+function ledgerSheetPaymentChoices(row){
+  const opts=[new Option('결제수단','')],custom=sheetCustomPostpaid(row),transport=sheetTransport(row),income=row.type==='income';
+  const generic=custom?['postpaid']:income?['cash','account']:transport?['debit','cash','account','postpaid']:['credit','debit','cash','account'];
+  for(const type of generic)opts.push(new Option(sheetMethodNames[type],'g:'+type));
+  for(const p of state.paymentMethods||[]){
+    if(!p?.id||!sheetMethodNames[p.type])continue;
+    if(income&&!['cash','account'].includes(p.type))continue;
+    if(custom&&!['credit','debit'].includes(p.type))continue;
+    if(!custom&&(!transport||p.type!=='credit')){
+      const method=income?'cash':p.type==='credit'?'credit':'debit';
+      opts.push(new Option(p.name+' · '+sheetMethodNames[p.type],'p:'+method+':'+p.id));
     }
-    if(date===selectedLedgerDay&&!$('ledgerInline').hidden){
-      selectedLedgerDay='';
-      $('ledgerInline').hidden=true;
-      button.setAttribute('aria-pressed','false');
-      return;
-    }
-    ledgerSelectedDate=selectedLedgerDay=date;
-    $('ledgerCalendar').querySelectorAll('[aria-pressed]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
-    renderLedgerDay();
-    $('ledgerInline').hidden=false;
-  });
-  $('ledgerInline').hidden=!selectedLedgerDay||!daily.has(selectedLedgerDay);
-  if(!$('ledgerInline').hidden||$('ledgerDayModal').classList.contains('show'))renderLedgerDay();
+    if((custom||transport)&&['credit','debit'].includes(p.type))opts.push(new Option(p.name+' · 후불','p:postpaid:'+p.id));
+  }
+  if(row.base&&row.type===row.base.type&&row.category===(row.base.categoryId||'')){
+    const method=row.base.paymentMethodType||row.base.method;
+    opts.push(new Option(row.base.paymentMethodName||sheetMethodNames[method]||'기존 결제수단','legacy'));
+  }
+  return opts;
+}
+function refreshSheetPayment(row,select,auto=false){
+  const opts=ledgerSheetPaymentChoices(row);select.replaceChildren(...opts);
+  if(!opts.some(o=>o.value===row.payment))row.payment='';
+  if(auto&&sheetCustomPostpaid(row)&&!row.payment)row.payment='g:postpaid';
+  select.value=row.payment;
+}
+function sheetValues(row){
+  let method='debit',paymentId='',genericPayment;
+  if(row.payment==='legacy'&&row.base){
+    method=row.base.method;paymentId=row.base.paymentMethodId;
+    if(!paymentId&&row.base.paymentMethodType&&row.base.paymentMethodName)genericPayment=row.base.paymentMethodType;
+  }else if(row.payment.startsWith('p:')){
+    const parts=row.payment.split(':');method=parts[1];paymentId=parts.slice(2).join(':');
+  }else if(row.payment.startsWith('g:')){
+    genericPayment=row.payment.slice(2);method=genericPayment==='credit'?'credit':genericPayment==='postpaid'?'postpaid':row.type==='income'?'cash':'debit';
+  }else throw Error('결제수단을 선택해 주세요.');
+  return {date:ledgerSheetDate,type:row.type,method,raw:row.amount,categoryId:row.category,paymentId,genericPayment,transportType:method==='postpaid'?'postpaid':'fuel',memo:row.memo,preserveMethod:Boolean(row.base&&row.payment===row.initialPayment&&row.category===(row.base.categoryId||'')&&row.type===row.base.type)};
+}
+function openLedgerSheet(date){
+  if(!discardLedgerSheet())return;
+  ledgerSelectedDate=selectedLedgerDay=date;ledgerViewedMonth=date.slice(0,7);renderLedger();window.scrollTo(0,0);
+}
+function closeLedgerSheet(){
+  if(!discardLedgerSheet())return;
+  selectedLedgerDay='';renderLedger();window.scrollTo(0,0);
+}
+function changeLedgerDay(step){
+  const date=new Date(ledgerSelectedDate+'T12:00:00');date.setDate(date.getDate()+step);openLedgerSheet(statsDate(date));
+}
+function ledgerSheetReadonlyRow(entry){
+  const tr=document.createElement('tr');tr.dataset.readonly='true';
+  const locked=ledgerSheetLocked(entry)&&!entry.fixed&&entry.source!=='plan'&&entry.source!=='tree';
+  const label=entry.source==='tree'?'트리머니':entry.source==='plan'?'예정 항목':entry.fixed?'고정비':locked?'상환·납부 완료':'';
+  tr.innerHTML='<td class="sheet-check">–</td><td class="sheet-readonly"></td><td class="sheet-readonly"></td><td class="sheet-readonly"></td><td class="sheet-readonly"></td>';
+  const cells=tr.cells;cells[1].textContent=entry.memo||'내역';
+  const small=document.createElement('small');small.textContent=label;cells[1].append(small);
+  cells[2].textContent=entry.paymentMethodName||sheetMethodNames[entry.paymentMethodType||entry.method]||'—';
+  cells[3].textContent=entry.categoryName||'—';
+  cells[4].textContent=(entry.type==='income'?'+':'−')+won(entry.amount);cells[4].classList.add(entry.type==='income'?'positive':'negative');
+  if(entry.source==='tree'){const tools=document.createElement('div');tools.innerHTML=treeRecordButtons(entry.goalId,entry.id);cells[1].append(tools);bindTreeRecordButtons(tools);for(const btn of tools.querySelectorAll('button')){const handler=btn.onclick;btn.onclick=()=>{if(ledgerSheetDirty()){alert('가계부 변경사항을 먼저 저장해 주세요.');return;}handler();};}}
+  return tr;
+}
+function sheetVisibleRows(){return ledgerSheetRows.filter(row=>ledgerSheetFilter==='all'||row.type===ledgerSheetFilter);}
+function sheetDerivedEntries(){return calendarLedgerEntries(ledgerSheetDate.slice(0,7)).filter(e=>e.date===ledgerSheetDate&&(e.fixed||e.source==='plan'||e.source==='tree'||ledgerSheetLocked(e)));}
+function sheetCountsAndTotals(){
+  const amounts={income:0,expense:0},counts={income:0,expense:0};
+  for(const row of ledgerSheetRows){
+    const amount=Number(row.amount);if(!row.base&&!ledgerSheetRowDirty(row))continue;
+    counts[row.type]++;if(Number.isSafeInteger(amount)&&amount>0)amounts[row.type]+=amount;
+  }
+  for(const row of sheetDerivedEntries()){
+    // A transaction which became locked while a draft was open is already in the draft.
+    if(ledgerSheetRows.some(r=>r.base?.id&&r.base.id===row.id))continue;
+    amounts[row.type]+=nonneg(row.amount);counts[row.type]++;
+  }
+  return {amounts,counts};
+}
+function updateLedgerSheetToolbar(){
+  const {amounts,counts}=sheetCountsAndTotals();
+  $('ledgerSheetTotals').innerHTML='<span class="positive">수입 '+won(amounts.income)+'</span><span class="negative">지출 '+won(amounts.expense)+'</span>';
+  for(const button of document.querySelectorAll('[data-ledger-filter]')){
+    const f=button.dataset.ledgerFilter;button.textContent=(f==='all'?'전체':f==='income'?'수입':'지출')+' ('+(f==='all'?counts.income+counts.expense:counts[f])+')';button.setAttribute('aria-pressed',String(f===ledgerSheetFilter));
+  }
+  const checked=sheetVisibleRows().filter(r=>r.checked);
+  $('ledgerSheetDelete').disabled=!checked.length;
+  $('ledgerSheetDetail').disabled=checked.length!==1||!checked[0].base||ledgerSheetDirty();
+  $('ledgerSheetSave').disabled=!ledgerSheetDirty()||!accountReady;
+  $('ledgerSheetStatus').textContent=ledgerSheetDirty()?'저장 전 변경사항이 있습니다.':'빈 줄을 선택해 입력하세요.';
+  const all=$('ledgerSheetSelectAll');if(all){const visible=sheetVisibleRows();all.checked=Boolean(visible.length)&&visible.every(r=>r.checked);all.indeterminate=checked.length>0&&checked.length<visible.length;all.disabled=!visible.length;}
+}
+function renderLedgerSheetTable(){
+  const container=$('ledgerInlineEntries');container.innerHTML='<div class="ledger-sheet-scroll"><table class="ledger-sheet-table" aria-label="일별 거래 입력표"><colgroup><col class="sheet-check-col"><col class="sheet-memo-col"><col class="sheet-payment-col"><col class="sheet-category-col"><col></colgroup><thead><tr><th scope="col"><input type="checkbox" id="ledgerSheetSelectAll" aria-label="표시된 행 전체 선택"></th><th scope="col">내용</th><th scope="col">결제수단</th><th scope="col">분류</th><th scope="col">금액</th></tr></thead><tbody></tbody></table></div>';
+  const body=container.querySelector('tbody');
+  for(const entry of sheetDerivedEntries())if((ledgerSheetFilter==='all'||entry.type===ledgerSheetFilter)&&!ledgerSheetRows.some(r=>r.base?.id&&r.base.id===entry.id))body.append(ledgerSheetReadonlyRow(entry));
+  for(const row of sheetVisibleRows()){
+    const tr=document.createElement('tr');tr.dataset.rowKey=row.key;tr.dataset.dirty=String(ledgerSheetRowDirty(row));
+    tr.innerHTML='<td class="sheet-check"><input type="checkbox" aria-label="행 선택"></td><td><input class="sheet-memo" maxlength="120" placeholder="내용" aria-label="거래 내용"></td><td><select class="sheet-payment" aria-label="결제수단"></select></td><td><select class="sheet-category" aria-label="분류"></select></td><td><select class="sheet-type" aria-label="수입 또는 지출"><option value="expense">지출</option><option value="income">수입</option></select><input class="sheet-amount" type="text" inputmode="numeric" data-money-input placeholder="0원" aria-label="금액"></td>';
+    const check=tr.querySelector('[type=checkbox]'),memo=tr.querySelector('.sheet-memo'),payment=tr.querySelector('.sheet-payment'),category=tr.querySelector('.sheet-category'),type=tr.querySelector('.sheet-type'),amount=tr.querySelector('.sheet-amount');
+    check.checked=row.checked;memo.value=row.memo;type.value=row.type;amount.value=formatMoneyInput(row.amount);
+    const categories=()=>{category.replaceChildren(...ledgerCategoryOptions(row.type,row.category));category.options[0].textContent='분류';if(row.base?.categoryId===row.category&&row.base.categoryName){const current=[...category.options].find(o=>o.value===row.category);if(current&&current.textContent==='기존 카테고리')current.textContent=row.base.categoryName;}category.value=row.category;};
+    categories();refreshSheetPayment(row,payment);
+    const update=()=>{tr.dataset.dirty=String(ledgerSheetRowDirty(row));for(const node of [type,amount]){node.classList.toggle('positive',row.type==='income');node.classList.toggle('negative',row.type==='expense');}updateLedgerSheetToolbar();};
+    check.onchange=()=>{row.checked=check.checked;updateLedgerSheetToolbar();};
+    memo.oninput=()=>{row.memo=memo.value;update();};amount.oninput=()=>{row.amount=readMoneyInput(amount);update();};
+    payment.onchange=()=>{row.payment=payment.value;update();};
+    category.onchange=()=>{row.category=category.value;refreshSheetPayment(row,payment,true);update();};
+    type.onchange=()=>{row.type=type.value;row.category='';row.payment='';categories();refreshSheetPayment(row,payment,true);if(ledgerSheetFilter!=='all'){ledgerSheetFilter='all';renderLedgerSheetTable();}else update();};
+    for(const node of [type,amount])node.classList.add(row.type==='income'?'positive':'negative');
+    body.append(tr);
+  }
+  $('ledgerSheetSelectAll').onchange=e=>{for(const row of sheetVisibleRows())row.checked=e.target.checked;renderLedgerSheetTable();};
+  updateLedgerSheetToolbar();
 }
 function renderLedgerDay(){
-  $('ledgerDayModalTitle').textContent=$('ledgerInlineTitle').textContent=ledgerDateLabel(ledgerSelectedDate);
-  const groups=new Map(), methods=state.paymentMethods||[];
-  for(const entry of calendarLedgerEntries(ledgerSelectedDate.slice(0,7))){
-    if(entry.date!==ledgerSelectedDate)continue;
-    const type=entry.type==='income'?'수입':'지출';
-    const card=methods.find(method=>method.id===entry.paymentMethodId&&method.type==='credit');
-    const label=card||entry.method==='credit'||entry.paymentMethodType==='credit'?(card?.name||entry.paymentMethodName||'신용카드')+' · '+type:type;
-    if(!groups.has(label))groups.set(label,[]);
-    groups.get(label).push(entry);
+  const date=ledgerSelectedDate;
+  if(ledgerSheetDate!==date){resetLedgerSheet();ledgerSheetDate=date;}
+  const weekday=new Date(date+'T12:00:00').toLocaleDateString('ko-KR',{weekday:'short'});
+  $('ledgerInlineTitle').textContent=ledgerDateLabel(date)+' ('+weekday+')';
+  if(!ledgerSheetDirty()){
+    const checked=new Set(ledgerSheetRows.filter(r=>r.checked).map(r=>r.key));
+    ledgerSheetRows=ledgerMonthEntries(date.slice(0,7)).filter(e=>e.date===date&&!ledgerSheetLocked(e)).map(e=>createLedgerSheetRow(e));
+    for(const row of ledgerSheetRows)row.checked=checked.has(row.key);
+    for(let i=0;i<3;i++)ledgerSheetRows.push(createLedgerSheetRow(null,ledgerSheetFilter==='income'?'income':'expense'));
+    renderLedgerSheetTable();
   }
-  const groupRank=label=>label==='수입'?0:label==='지출'?1:2;
-  const markup=[...groups].sort(([a],[b])=>groupRank(a)-groupRank(b)).map(([label,rows])=>`<details class="detail-block ledger-group" data-group="${esc(label)}"><summary class="line detail-total"><strong>${esc(label)}</strong><strong>${won(rows.reduce((sum,entry)=>sum+nonneg(entry.amount),0))}</strong></summary>${rows.map(x=>`<div class="ledger-entry"><div><strong>${esc(x.memo||'내역')}</strong>${x.paymentMethodName?`<small> · ${esc(x.paymentMethodName)}</small>`:''}${x.categoryName?`<small> · ${esc(x.categoryName)}</small>`:''}${x.postpaidDueDate?`<small> · ${statsDateLabel(x.postpaidDueDate)} 출금</small>`:''}</div><div><b>${won(x.amount)}</b> ${x.source==='tree'?treeRecordButtons(x.goalId,x.id):x.fixed||x.source==='plan'?'':`<button class="secondary" data-ledger-edit="${esc(x.id)}">수정</button> <button class="danger" data-ledger-delete="${esc(x.id)}">삭제</button>`}</div></div>`).join('')}</details>`).join('')||'<div class="empty">이 날짜에 등록된 내역이 없습니다.</div>';
-  for(const container of [$('ledgerEntries'),$('ledgerInlineEntries')]){
-    const openGroups=new Set();
-    if(container.dataset.date===ledgerSelectedDate){
-      for(const group of container.querySelectorAll('.ledger-group[open]'))openGroups.add(group.dataset.group);
+  // While editing, do not recreate focused cells on background cloud/state renders.
+}
+function addLedgerSheetRow(){
+  const row=createLedgerSheetRow(null,ledgerSheetFilter==='income'?'income':'expense');ledgerSheetRows.push(row);renderLedgerSheetTable();
+  const last=$('ledgerInlineEntries').querySelector('tbody tr:last-child .sheet-memo');last?.focus();last?.scrollIntoView({block:'nearest'});
+}
+function removeLedgerSheetRows(){
+  const selected=sheetVisibleRows().filter(r=>r.checked);if(!selected.length)return;
+  const saved=selected.filter(r=>r.base);if(saved.length&&!confirm(saved.length+'건을 삭제할까요? 저장하면 실제 잔액에도 반영됩니다.'))return;
+  for(const row of saved)ledgerSheetRemoved.push(row.base);
+  ledgerSheetRows=ledgerSheetRows.filter(r=>!selected.includes(r));
+  if(!sheetVisibleRows().some(r=>!r.base))ledgerSheetRows.push(createLedgerSheetRow(null,ledgerSheetFilter==='income'?'income':'expense'));
+  renderLedgerSheetTable();
+}
+function saveLedgerSheet(){
+  if(ledgerSaving||!cloudUser||!accountReady||!ledgerSheetDirty()||ledgerSheetDate!==selectedLedgerDay)return;
+  const changed=ledgerSheetRows.filter(ledgerSheetRowDirty),updates=new Map();let delta=0;
+  const checkCurrent=base=>{const entry=state.ledgerEntries.find(e=>e.id===base.id);if(!entry||JSON.stringify(entry)!==JSON.stringify(base))throw Error('다른 화면 또는 기기에서 거래가 변경되었습니다. 달력으로 돌아가 최신 거래를 다시 확인해 주세요.');if(ledgerSheetLocked(entry))throw Error('상환·납부 완료를 먼저 취소해 주세요.');return entry;};
+  try{
+    for(const base of ledgerSheetRemoved){const old=checkCurrent(base);updates.set(old.id,null);delta-=ledgerCashDelta(old);}
+    for(const row of changed){
+      const old=row.base?checkCurrent(row.base):null;
+      if(!/^\d+$/.test(row.amount)||!Number.isSafeInteger(Number(row.amount))||Number(row.amount)<=0)throw Error((row.memo||'입력한 행')+'의 금액을 확인해 주세요.');
+      if(!ledgerSheetPaymentChoices(row).some(o=>o.value===row.payment))throw Error('결제수단 설정이 변경되었습니다. 다시 선택해 주세요.');
+      const entry=buildLedgerEntry(sheetValues(row),old);
+      updates.set(entry.id,entry);delta+=ledgerCashDelta(entry)-(old?ledgerCashDelta(old):0);
     }
-    container.innerHTML=markup;
-    container.dataset.date=ledgerSelectedDate;
-    for(const group of container.querySelectorAll('.ledger-group'))group.open=openGroups.has(group.dataset.group);
-    bindTreeRecordButtons(container);
-  }
-  document.querySelectorAll('[data-ledger-edit]').forEach(b=>b.onclick=()=>editLedgerEntry(b.dataset.ledgerEdit));document.querySelectorAll('[data-ledger-assign]').forEach(b=>b.onclick=()=>{const e=state.ledgerEntries.find(x=>x.id===b.dataset.ledgerAssign);if(!e||!accountReady)return;if(e.method==='credit'&&creditEntryPaid(e)){alert('상환 완료를 먼저 취소해 주세요.');return}const allowed=e.type==='income'?['account','cash']:e.method==='credit'?['credit']:e.method==='postpaid'?['credit','debit']:['debit','account','cash'];const list=(state.paymentMethods||[]).filter(p=>allowed.includes(p.type));const choice=prompt('결제수단 번호를 입력해 주세요.\\n0. 미지정\\n'+list.map((p,i)=>(i+1)+'. '+p.name).join('\\n'));if(choice===null||!/^\\d+$/.test(choice)||Number(choice)>list.length)return;const p=list[Number(choice)-1];const previous=JSON.parse(JSON.stringify(state));delete e.paymentMethodId;delete e.paymentMethodName;delete e.paymentMethodType;if(p){e.paymentMethodId=p.id;e.paymentMethodName=p.name;e.paymentMethodType=p.type;}saveDestructiveChange(previous);});document.querySelectorAll('[data-ledger-delete]').forEach(b=>b.onclick=()=>{let entry=state.ledgerEntries.find(x=>x.id===b.dataset.ledgerDelete);if(!entry||!confirm(entry.date+' · '+(entry.memo||'거래 내역')+' · '+won(entry.amount)+'\n이 거래를 삭제할까요? 실제 잔액에도 반영됩니다.'))return;const previous=JSON.parse(JSON.stringify(state));if(entry?.method==='postpaid'&&postpaidPosted(entry)){alert('다음 달 후불 교통비 납부 완료를 먼저 취소해 주세요.');return}if(entry?.method==='credit'&&entry.type==='expense'&&creditEntryPaid(entry)){alert('다음 달 카드 상환 완료를 먼저 취소해야 카드 사용 내역을 수정할 수 있습니다.');return}if(entry){const delta=ledgerCashDelta(entry);if(state.settings.balance-delta<0){alert('이 내역을 취소하면 실제 잔액이 음수가 됩니다. 잔액을 확인해 주세요.');return}state.settings.balance-=delta}state.ledgerEntries=state.ledgerEntries.filter(x=>x.id!==b.dataset.ledgerDelete);saveDestructiveChange(previous)})}
+    if(!Number.isSafeInteger(state.settings.balance+delta)||state.settings.balance+delta<0)throw Error('저장 후 실제 잔액이 음수가 됩니다. 금액과 잔액을 확인해 주세요.');
+  }catch(error){alert(error.message);return;}
+  const previous=JSON.stringify(state),previousMonth=selectedMonth,previousView=$('viewMonth').value;
+  const button=$('ledgerSheetSave');ledgerSaving=true;button.disabled=true;button.textContent='저장 중…';
+  try{
+    syncAnchor();state.settings.balance+=delta;
+    state.ledgerEntries=state.ledgerEntries.flatMap(e=>{if(!updates.has(e.id))return [e];const replacement=updates.get(e.id);updates.delete(e.id);return replacement?[replacement]:[];});
+    for(const entry of updates.values())if(entry)state.ledgerEntries.push(entry);
+    try{localStorage.setItem(KEY+':'+cloudUser.id,JSON.stringify(state));}catch(error){state=JSON.parse(previous);selectedMonth=previousMonth;$('viewMonth').value=previousView;alert('기기 저장에 실패했습니다. 입력한 내용은 표에 남아 있습니다.');return;}
+    resetLedgerSheet();queueCloudSave();render();$('ledgerSheetStatus').textContent='저장되었습니다.';
+  }finally{ledgerSaving=false;button.textContent='✓ 저장';button.disabled=!ledgerSheetDirty();}
+}
+$('ledgerBack').onclick=closeLedgerSheet;
+$('ledgerDayPrev').onclick=()=>changeLedgerDay(-1);$('ledgerDayNext').onclick=()=>changeLedgerDay(1);
+for(const button of document.querySelectorAll('[data-ledger-filter]'))button.onclick=()=>{
+  ledgerSheetFilter=button.dataset.ledgerFilter;
+  if(!sheetVisibleRows().some(r=>!r.base))ledgerSheetRows.push(createLedgerSheetRow(null,ledgerSheetFilter==='income'?'income':'expense'));
+  renderLedgerSheetTable();
+};
+$('ledgerSheetDelete').onclick=removeLedgerSheetRows;
+$('ledgerSheetDetail').onclick=()=>{const selected=sheetVisibleRows().filter(r=>r.checked);if(selected.length===1&&selected[0].base&&!ledgerSheetDirty())editLedgerEntry(selected[0].base.id);};
+$('ledgerSheetSave').onclick=saveLedgerSheet;
+
 const postpaidCategoryGroup={id:'postpaid',name:'후불 카드'};
 const livingCategoryGroup={id:'living',name:'생활비'};
 function ledgerCategoryGroups(){
@@ -1530,8 +1741,8 @@ $('saveLedgerCategory').onclick=()=>{
   else if(childName)(state.settings.ledgerCategoryChildren??=[]).push({id:id(),groupId,name:childName,payDay});
   if(saveDestructiveChange(previous))closeModal($('ledgerCategoriesModal'));
 };
-function fillLedgerCategoryOptions(type,selected=''){
-  const options=$('lCategory'),income=type==='income';
+function ledgerCategoryOptions(type,selected=''){
+  const options=document.createElement('select'),income=type==='income';
   options.replaceChildren(new Option('미지정',''));
   if(!income){
     for(const old of state.budgetCategories||[])if(!old.hiddenFromLedger&&!ledgerCategoryGroups().some(group=>group.name===old.name))options.add(new Option(old.name,old.id));
@@ -1547,8 +1758,9 @@ function fillLedgerCategoryOptions(type,selected=''){
     for(const child of children)options.add(new Option(group.name+' / '+child.name,child.id));
   }
   if(selected&&![...options.options].some(option=>option.value===selected))options.add(new Option('기존 카테고리',selected));
-  options.value=selected;
+  options.value=selected;return [...options.options];
 }
+function fillLedgerCategoryOptions(type,selected=''){const select=$('lCategory');select.replaceChildren(...ledgerCategoryOptions(type,selected));select.value=selected;}
 function postpaidDueDate(date,day){
   const key=monthAdd(date.slice(0,7),1),[year,month]=key.split('-').map(Number);
   return key+'-'+String(Math.min(day,new Date(year,month,0).getDate())).padStart(2,'0');
@@ -1595,19 +1807,22 @@ function editLedgerEntry(id){const e=(state.ledgerEntries||[]).find(x=>x.id===id
 function openLedgerEntry(edit=false){editingLedgerId=null;$('lDate').value=ledgerSelectedDate;updateLedgerDateDisplay();$('lType').value='expense';$('lMethod').value='debit';$('lAmount').value='';$('lMemo').value='';fillLedgerCategoryOptions('expense');$('lCategoryWrap').style.display='';$('lMethodWrap').style.display='';$('lTransportType').value='fuel';updateLedgerTransportUI();refreshLedgerPaymentMethods('');openProtectedModal('ledgerModal');if(edit!==true)restoreLedgerDraft()}
 function updateLedgerTransportUI(){const currentCategory=$('lCategory').value,original=(state.ledgerEntries||[]).find(entry=>entry.id===editingLedgerId);const customPostpaid=ledgerCategoryChildren().some(child=>child.id===currentCategory&&child.groupId==='postpaid')||Boolean(original?.categoryId===currentCategory&&original.postpaidDueDate);const isExpense=$('lType').value==='expense',isTransport=isExpense&&$('lCategory').value===transportCategory()?.id;$('lTransportWrap').style.display=isTransport?'':'none';if(isExpense&&customPostpaid){$('lMethod').value='postpaid'}else if(isTransport){$('lMethod').value=$('lTransportType').value==='postpaid'?'postpaid':'debit'}else if($('lMethod').value==='postpaid')$('lMethod').value='debit';$('lMethod').disabled=isExpense&&customPostpaid;[...$('lMethod').options].forEach(o=>o.hidden=o.value==='postpaid'&&!customPostpaid);if(isTransport)$('lTransportType').value=$('lMethod').value==='postpaid'?'postpaid':'fuel';refreshLedgerPaymentMethods()}
 let ledgerSaving=false;
-function saveLedgerEntry(){if(ledgerSaving||!cloudUser||!accountReady||!$('ledgerModal').classList.contains('show'))return;let date=$('lDate').value,type=$('lType').value,method=$('lMethod').value,raw=readMoneyInput($('lAmount')),amount=Number(raw);if(!/^\d{4}-(0[1-9]|1[0-2])-([0-2]\d|3[01])$/.test(date)||Number.isNaN(new Date(date+'T12:00').getTime())||!raw||!Number.isSafeInteger(amount)||amount<=0){alert('올바른 날짜와 1원 이상의 정수 금액을 입력해 주세요.');return}const editingEntry=editingLedgerId?(state.ledgerEntries||[]).find(entry=>entry.id===editingLedgerId):null;const categoryId=$('lCategory').value,child=ledgerCategoryChildren().find(item=>item.id===categoryId);
-if(type==='expense'&&(child?.groupId==='postpaid'||(categoryId===editingEntry?.categoryId&&editingEntry.postpaidDueDate))){method='postpaid'}
-else if(type==='expense'&&categoryId===transportCategory()?.id){method=$('lTransportType').value==='postpaid'?'postpaid':'debit'}else if(method==='postpaid')method='debit';if(type==='expense'&&method==='postpaid'&&child?.groupId!=='postpaid'&&!editingEntry?.postpaidDueDate&&transportPaid(monthAdd(date.slice(0,7),1))){alert('다음 달 후불 교통비가 이미 납부 완료되었습니다.');return}const old=editingLedgerId?(state.ledgerEntries||[]).find(e=>e.id===editingLedgerId):null;if(editingLedgerId&&!old)return;if(old&&old.type==='expense'&&((old.method==='credit'&&creditEntryPaid(old))||(old.method==='postpaid'&&postpaidPosted(old)))){alert('기존 상환 또는 납부 완료를 먼저 취소해 주세요.');return}let entry={id:old?.id||id(),registeredAt:old?(old.registeredAt||old.recordedAt||old.createdAt):new Date().toISOString(),date,type,method:type==='income'?'cash':method,amount,categoryId,categoryName:categoryId?(old?.categoryId===categoryId&&old.categoryName||ledgerCategoryLabel(categoryId)):'',categoryRoot:ledgerCategoryRoot(categoryId)?.name||((old?.categoryId===categoryId&&old.categoryRoot)||''),memo:$('lMemo').value.trim()};
+function buildLedgerEntry(values,old=null){let {date,type,method,raw,categoryId,paymentId,transportType,memo,genericPayment,preserveMethod}=values;const amount=Number(raw);if(!['expense','income'].includes(type)||!['debit','credit','postpaid','cash'].includes(method))throw Error('거래 구분과 결제수단을 확인해 주세요.');if(!/^\d{4}-(0[1-9]|1[0-2])-([0-2]\d|3[01])$/.test(date)||Number.isNaN(new Date(date+'T12:00').getTime())||!/^\d+$/.test(raw)||!Number.isSafeInteger(amount)||amount<=0){throw Error('올바른 날짜와 1원 이상의 정수 금액을 입력해 주세요.')}const editingEntry=old;const child=ledgerCategoryChildren().find(item=>item.id===categoryId);
+if(preserveMethod&&old){method=old.method}else if(type==='expense'&&(child?.groupId==='postpaid'||(categoryId===editingEntry?.categoryId&&editingEntry.postpaidDueDate))){method='postpaid'}
+else if(type==='expense'&&categoryId===transportCategory()?.id){method=transportType==='postpaid'?'postpaid':'debit'}else if(method==='postpaid')method='debit';if(type==='expense'&&method==='postpaid'&&child?.groupId!=='postpaid'&&!editingEntry?.postpaidDueDate&&transportPaid(monthAdd(date.slice(0,7),1))){throw Error('다음 달 후불 교통비가 이미 납부 완료되었습니다.')}if(old&&old.type==='expense'&&((old.method==='credit'&&creditEntryPaid(old))||(old.method==='postpaid'&&postpaidPosted(old)))){throw Error('기존 상환 또는 납부 완료를 먼저 취소해 주세요.')}let entry={...old,id:old?.id||id(),registeredAt:old?(old.registeredAt||old.recordedAt||old.createdAt):new Date().toISOString(),date,type,method:type==='income'?'cash':method,amount,categoryId,categoryName:categoryId?(old?.categoryId===categoryId&&old.categoryName||ledgerCategoryLabel(categoryId)):'',categoryRoot:ledgerCategoryRoot(categoryId)?.name||((old?.categoryId===categoryId&&old.categoryRoot)||''),memo:String(memo||'').trim()};
+delete entry.postpaidDueDate;delete entry.postpaidPayDay;delete entry.creditBillingMonth;delete entry.paymentMethodId;delete entry.paymentMethodName;delete entry.paymentMethodType;
 if(type==='expense'&&method==='postpaid'&&(child?.groupId==='postpaid'||old?.categoryId===categoryId&&old.postpaidDueDate)){
   entry.postpaidDueDate=old?.date===date&&old.categoryId===categoryId&&old.postpaidDueDate||postpaidDueDate(date,child?.payDay||old?.postpaidPayDay||Number(old?.postpaidDueDate?.slice(8))||1);
   entry.postpaidPayDay=child?.payDay||old?.postpaidPayDay||Number(old?.postpaidDueDate?.slice(8))||1;
-  if(postpaidPosted(entry)){alert('이 후불 카드의 납부 완료를 먼저 취소해 주세요.');return;}
-}const payment=(state.paymentMethods||[]).find(p=>p.id===$('lPaymentMethod').value);if(payment){entry.paymentMethodId=payment.id;entry.paymentMethodName=payment.name;entry.paymentMethodType=payment.type;}if(old&&!payment&&old.paymentMethodId===$('lPaymentMethod').value&&old.method===entry.method){entry.paymentMethodId=old.paymentMethodId;entry.paymentMethodName=old.paymentMethodName;entry.paymentMethodType=old.paymentMethodType;}if(entry.method==='credit'){entry.creditBillingMonth=old?.method==='credit'&&old.date===date&&old.paymentMethodId===entry.paymentMethodId?creditMonthFor(old):newCreditMonth(date,payment);}if(entry.method==='credit'&&creditEntryPaid(entry)){alert('이미 상환 처리된 내역입니다.');return}let delta=ledgerCashDelta(entry)-(old?ledgerCashDelta(old):0);if(state.settings.balance+delta<0){alert('현재 잔액보다 체크카드 지출액이 큽니다. 실제 잔액을 확인해 주세요.');return}const previous=JSON.stringify(state),previousMonth=selectedMonth,previousView=$('viewMonth').value,previousLedgerMonth=ledgerViewedMonth,previousLedgerDate=ledgerSelectedDate;const button=$('ledgerSave');ledgerSaving=true;button.disabled=true;button.textContent='저장 중…';try{syncAnchor();state.settings.balance+=delta;if(old)state.ledgerEntries=state.ledgerEntries.map(e=>e.id===old.id?entry:e);else state.ledgerEntries.push(entry);ledgerViewedMonth=date.slice(0,7);ledgerSelectedDate=date;try{localStorage.setItem(KEY+':'+cloudUser.id,JSON.stringify(state));}catch(e){state=JSON.parse(previous);selectedMonth=previousMonth;$('viewMonth').value=previousView;ledgerViewedMonth=previousLedgerMonth;ledgerSelectedDate=previousLedgerDate;persistLedgerDraft();alert('기기 저장에 실패했습니다. 거래는 반영되지 않았습니다. 저장 공간을 확인한 뒤 다시 시도해 주세요.');return;}if(!old)clearLedgerDraft();editingLedgerId=null;selectedLedgerDay=date;closeModal($('ledgerModal'));modalDrafts.delete($('ledgerModal'));queueCloudSave();render();}finally{ledgerSaving=false;button.disabled=false;button.textContent='저장'}}
+  if(postpaidPosted(entry)){throw Error('이 후불 카드의 납부 완료를 먼저 취소해 주세요.');}
+}const payment=(state.paymentMethods||[]).find(p=>p.id===paymentId);if(payment){entry.paymentMethodId=payment.id;entry.paymentMethodName=payment.name;entry.paymentMethodType=payment.type;}if(old&&!payment&&!genericPayment&&(old.paymentMethodId||'')===(paymentId||'')&&old.method===entry.method){entry.paymentMethodId=old.paymentMethodId;entry.paymentMethodName=old.paymentMethodName;entry.paymentMethodType=old.paymentMethodType;}if(!payment&&genericPayment){entry.paymentMethodType=genericPayment;entry.paymentMethodName=({credit:'신용카드',debit:'체크카드',cash:'현금',account:'계좌이체',postpaid:'후불 교통카드'})[genericPayment];}
+if(entry.method==='credit'){entry.creditBillingMonth=old?.method==='credit'&&old.date===date&&old.paymentMethodId===entry.paymentMethodId?creditMonthFor(old):newCreditMonth(date,payment);}if(entry.method==='credit'&&creditEntryPaid(entry)){throw Error('이미 상환 처리된 내역입니다.')}return entry;}
+function saveLedgerEntry(){if(ledgerSaving||!cloudUser||!accountReady||!$('ledgerModal').classList.contains('show'))return;const date=$('lDate').value,old=editingLedgerId?(state.ledgerEntries||[]).find(e=>e.id===editingLedgerId):null;if(editingLedgerId&&!old)return;let entry;try{entry=buildLedgerEntry({date,type:$('lType').value,method:$('lMethod').value,raw:readMoneyInput($('lAmount')),categoryId:$('lCategory').value,paymentId:$('lPaymentMethod').value,transportType:$('lTransportType').value,memo:$('lMemo').value},old)}catch(error){alert(error.message);return}let delta=ledgerCashDelta(entry)-(old?ledgerCashDelta(old):0);if(state.settings.balance+delta<0){alert('현재 잔액보다 체크카드 지출액이 큽니다. 실제 잔액을 확인해 주세요.');return}const previous=JSON.stringify(state),previousMonth=selectedMonth,previousView=$('viewMonth').value,previousLedgerMonth=ledgerViewedMonth,previousLedgerDate=ledgerSelectedDate;const button=$('ledgerSave');ledgerSaving=true;button.disabled=true;button.textContent='저장 중…';try{syncAnchor();state.settings.balance+=delta;if(old)state.ledgerEntries=state.ledgerEntries.map(e=>e.id===old.id?entry:e);else state.ledgerEntries.push(entry);ledgerViewedMonth=date.slice(0,7);ledgerSelectedDate=date;try{localStorage.setItem(KEY+':'+cloudUser.id,JSON.stringify(state));}catch(e){state=JSON.parse(previous);selectedMonth=previousMonth;$('viewMonth').value=previousView;ledgerViewedMonth=previousLedgerMonth;ledgerSelectedDate=previousLedgerDate;persistLedgerDraft();alert('기기 저장에 실패했습니다. 거래는 반영되지 않았습니다. 저장 공간을 확인한 뒤 다시 시도해 주세요.');return;}if(!old)clearLedgerDraft();editingLedgerId=null;selectedLedgerDay=date;closeModal($('ledgerModal'));modalDrafts.delete($('ledgerModal'));queueCloudSave();render();}finally{ledgerSaving=false;button.disabled=false;button.textContent='저장'}}
 $('homeTab').onclick=()=>showPage('home');
 $('assetTab').onclick=()=>showPage('asset');
 $('ledgerTab').onclick=()=>showPage('ledger');
 function changeLedgerMonth(month){
-  if(!month)return;
+  if(!month||!discardLedgerSheet())return;
   ledgerViewedMonth=month;ledgerSelectedDate=month+'-01';selectedLedgerDay='';
   renderLedger();
 }
@@ -1619,7 +1834,7 @@ $('ledgerMonthApply').onclick=()=>{
   if(!month)return;
   changeLedgerMonth(month);closeModal($('ledgerMonthModal'));
 };
-$('ledgerAdd').onclick=$('ledgerInlineAdd').onclick=()=>openLedgerEntry();
+$('ledgerInlineAdd').onclick=addLedgerSheetRow;
 $('ledgerSave').onclick=saveLedgerEntry;$('lType').onchange=()=>{$('lMethodWrap').style.display=$('lType').value==='income'?'none':'';fillLedgerCategoryOptions($('lType').value);$('lCategoryWrap').style.display='';updateLedgerTransportUI()};$('lMethod').onchange=refreshLedgerPaymentMethods.bind(null,undefined);$('lCategory').onchange=updateLedgerTransportUI;$('lTransportType').onchange=updateLedgerTransportUI;
 
 
@@ -1636,7 +1851,7 @@ let statsMonth=statsCurrentMonth();
 function statsRecordDate(r,month){if(/^\d{4}-\d{2}-\d{2}$/.test(r?.date||''))return r.date;const raw=r?.recordedAt||r?.paidAt;if(raw){const d=new Date(raw);if(!Number.isNaN(d.getTime()))return statsDate(d)}return statsPeriod(month).start}
 function monthlyStats(month,period=statsPeriod(month)){const rows=[];const add=(date,type,category,memo,amount,categoryRoot)=>{const n=nonneg(amount);if(n&&date>=period.start&&date<period.next)rows.push({date,type,category,memo,amount:n,categoryRoot})};for(const e of state.ledgerEntries||[]){const category=e.categoryName||(e.categoryId?ledgerCategoryLabel(e.categoryId):e.type==='income'?'기타 수입':'용돈');add(e.date,e.type,category,e.memo||'',e.amount,e.categoryRoot||ledgerCategoryRoot(e.categoryId)?.name)}for(const [key,r] of Object.entries(state.salaryReceipts||{})){add(statsRecordDate(r,key),'income','급여',monthName(key)+' 급여',r.actual)}for(const [key,events] of Object.entries(state.fixedPayments||{})){for(const [id,r] of Object.entries(events||{})){if(!r)continue;const detail=(state.fixedDetails||[]).find(x=>x.id===id);add(statsRecordDate(r,key),'expense','고정비',r.name||detail?.name||'고정비',r.amount??detail?.amount)}}for(const entry of treeLedgerEntries())add(entry.date,'expense','트리머니',entry.memo,entry.amount);for(const [key,events] of Object.entries(state.itemPayments||{})){for(const [m,r] of Object.entries(events||{})){const item=state.items.find(x=>x.id===key),type=r.itemType||item?.type;if(!type)continue;add(statsRecordDate(r,m),isIncomeType(type)?'income':'expense',type==='recurringIncome'?'반복 수입':type==='income'?'기타 수입':type==='debt'?'빚 상환':type==='goal'?'저축·투자':type==='recurring'?'반복 지출':'일회성 지출',r.itemName||item?.name||'',r.actual)}}let income=0,expense=0,groups=new Map();for(const r of rows){if(r.type==='income')income+=r.amount;else{expense+=r.amount;groups.set(r.category,(groups.get(r.category)||0)+r.amount)}}return {income,expense,groups:[...groups].sort((a,b)=>b[1]-a[1]),rows:rows.sort((a,b)=>a.date.localeCompare(b.date))}}
 function exportStatsCsv(){const p=activeStatsPeriod(),a=monthlyStats(statsMonth,p);const cell=v=>{let t=String(v??'');if(typeof v==='string'&&/^[=+@\-\t\r]/.test(t))t="'"+t;return '"'+t.replaceAll('"','""')+'"'};const rows=[['조회 시작일','조회 종료일','총수입','총지출','순수입'],[p.start,p.end,a.income,a.expense,a.income-a.expense],[],['거래일','구분','카테고리','내용','금액'],...a.rows.map(r=>[r.date,r.type==='income'?'수입':'지출',r.category,r.memo,r.amount])];const blob=new Blob(['\uFEFF'+rows.map(r=>r.map(cell).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8;'}),url=URL.createObjectURL(blob),link=document.createElement('a');link.href=url;link.download=`월간통계_${p.start}_${p.end}.csv`;document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)}
-function renderPaymentStats(period){const groups=new Map(),registered=Array.isArray(state.paymentMethods)?state.paymentMethods:[];const labels={credit:'신용카드',debit:'체크카드',account:'은행 계좌',cash:'현금',postpaid:'후불 교통비'};for(const p of registered)groups.set('id:'+p.id,{name:p.name,type:p.type,income:0,expense:0,count:0});for(const e of (state.ledgerEntries||[])){if(e.date<period.start||e.date>=period.next)continue;const key=e.paymentMethodId?'id:'+e.paymentMethodId:'unassigned:'+e.method;let g=groups.get(key);if(!g){g={name:e.paymentMethodId?(e.paymentMethodName||'삭제된 결제수단'):'미지정',type:e.paymentMethodType||e.method,income:0,expense:0,count:0};groups.set(key,g);}g[e.type==='income'?'income':'expense']+=nonneg(e.amount);g.count++;}const rows=[...groups.values()].sort((a,b)=>b.expense-a.expense||b.income-a.income),total=rows.reduce((s,g)=>s+g.expense,0);$('statsPaymentMethods').innerHTML=rows.length?rows.map(g=>`<div style="padding:12px 0;border-bottom:1px solid #e2e8f0"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><strong>${esc(g.name)} · ${esc(labels[g.type]||'기타')}</strong><span>${g.count}건</span></div><div style="margin:6px 0">지출 <b>${won(g.expense)}</b> · 수입 ${won(g.income)}</div><div style="height:8px;background:var(--soft);border-radius:5px"><div style="height:100%;width:${total?g.expense/total*100:0}%;background:#2563eb;border-radius:5px"></div></div></div>`).join('')+`<p><strong>가계부 지출 합계 ${won(total)}</strong></p>`:'<div class="empty">등록된 결제수단 및 거래가 없습니다.</div>';}
+function renderPaymentStats(period){const groups=new Map(),registered=Array.isArray(state.paymentMethods)?state.paymentMethods:[];const labels={credit:'신용카드',debit:'체크카드',account:'은행 계좌',cash:'현금',postpaid:'후불 교통비'};for(const p of registered)groups.set('id:'+p.id,{name:p.name,type:p.type,income:0,expense:0,count:0});for(const e of (state.ledgerEntries||[])){if(e.date<period.start||e.date>=period.next)continue;const key=e.paymentMethodId?'id:'+e.paymentMethodId:'unassigned:'+(e.paymentMethodType||e.method);let g=groups.get(key);if(!g){g={name:e.paymentMethodId?(e.paymentMethodName||'삭제된 결제수단'):(e.paymentMethodName||'미지정'),type:e.paymentMethodType||e.method,income:0,expense:0,count:0};groups.set(key,g);}g[e.type==='income'?'income':'expense']+=nonneg(e.amount);g.count++;}const rows=[...groups.values()].sort((a,b)=>b.expense-a.expense||b.income-a.income),total=rows.reduce((s,g)=>s+g.expense,0);$('statsPaymentMethods').innerHTML=rows.length?rows.map(g=>`<div style="padding:12px 0;border-bottom:1px solid #e2e8f0"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><strong>${esc(g.name)} · ${esc(labels[g.type]||'기타')}</strong><span>${g.count}건</span></div><div style="margin:6px 0">지출 <b>${won(g.expense)}</b> · 수입 ${won(g.income)}</div><div style="height:8px;background:var(--soft);border-radius:5px"><div style="height:100%;width:${total?g.expense/total*100:0}%;background:#2563eb;border-radius:5px"></div></div></div>`).join('')+`<p><strong>가계부 지출 합계 ${won(total)}</strong></p>`:'<div class="empty">등록된 결제수단 및 거래가 없습니다.</div>';}
 let selectedStatsCategory='';
 let statsComparison=null;
 function expenseCategories(rows){
